@@ -1,0 +1,18 @@
+{
+  "people": [],
+  "street": [
+    "File:Bolivia, La Paz; Illimani in background LCCN2016821765 (cropped).tif"
+  ],
+  "building": [],
+  "canvas": [],
+  "interior": [],
+  "book": [
+    "File:Diccionario Histórico del Departamento de La Paz.jpg"
+  ],
+  "famous": [
+    "File:SAAVEDRA B.jpg|Bautista Saavedra",
+    "File:José Gutiérrez Guerra, 1917.jpg|José Gutiérrez Guerra",
+    "File:Arguedas, Alcides 06.jpg|Alcides Arguedas"
+  ],
+  "notes": "only 4 pictures; Illimani city view 1909-1920 (File:Bolivia, La Paz; Illimani in background LCCN2016821765 (cropped).tif) fits street but its name has both , and ; so pick.js cannot write it / street added manually (name has , and ;)"
+}

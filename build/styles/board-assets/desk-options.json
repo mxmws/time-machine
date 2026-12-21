@@ -1,0 +1,190 @@
+{
+  "palettes": {
+    "N": [
+      "midnight blue",
+      "#192f46",
+      "#131f31",
+      "#efc889",
+      "#e9bb80"
+    ],
+    "T": [
+      "deep teal",
+      "#254a47",
+      "#152e2d",
+      "#e9c78e",
+      "#e8ba85"
+    ],
+    "H": [
+      "tobacco brown",
+      "#493b32",
+      "#30231e",
+      "#edca96",
+      "#ffd095"
+    ],
+    "W": [
+      "burgundy",
+      "#4b2d3a",
+      "#321d2b",
+      "#f3c29c",
+      "#efb79b"
+    ],
+    "S": [
+      "slate blue",
+      "#314653",
+      "#1c2b39",
+      "#efd5ad",
+      "#dce2cd"
+    ],
+    "O": [
+      "olive",
+      "#404b3a",
+      "#252e24",
+      "#e8cc93",
+      "#e8c591"
+    ],
+    "U": [
+      "muted indigo",
+      "#332f4d",
+      "#231e36",
+      "#ead0a3",
+      "#cbbbe9"
+    ],
+    "R": [
+      "terracotta dusk",
+      "#584038",
+      "#382722",
+      "#ffce95",
+      "#ffd1a0"
+    ]
+  },
+  "fabrics": {
+    "0": "canvas",
+    "1": "grid",
+    "2": "mosaic",
+    "3": "lotus",
+    "4": "stars",
+    "5": "mudcloth",
+    "6": "steps",
+    "7": "waves",
+    "8": "damask",
+    "9": "copacabana"
+  },
+  "type": {
+    "R": "Marcellus",
+    "C": "Cinzel",
+    "G": "Cormorant Garamond",
+    "S": "Stardos Stencil",
+    "P": "Playfair Display",
+    "F": "Federo",
+    "E": "Special Elite",
+    "D": "DM Serif Display",
+    "J": "Jost",
+    "B": "Archivo Black",
+    "Q": "Josefin Sans",
+    "M": "Shippori Mincho"
+  },
+  "light": {
+    "a": [
+      23,
+      22,
+      63
+    ],
+    "b": [
+      63,
+      26,
+      70
+    ],
+    "c": [
+      37,
+      16,
+      51
+    ],
+    "d": [
+      77,
+      21,
+      76
+    ]
+  },
+  "placement": {
+    "l": [
+      "left",
+      45,
+      -6,
+      100
+    ],
+    "r": [
+      "right",
+      45,
+      6,
+      100
+    ],
+    "L": [
+      "left",
+      59,
+      7,
+      100
+    ],
+    "R": [
+      "right",
+      59,
+      -7,
+      100
+    ]
+  },
+  "kits": {
+    "A": [
+      "basket",
+      "terracotta",
+      "reed",
+      "shells"
+    ],
+    "B": [
+      "tealBowl",
+      "blueLotus",
+      "nile",
+      "reed"
+    ],
+    "C": [
+      "tealBook",
+      "blackInk",
+      "brush",
+      "paperFan"
+    ],
+    "D": [
+      "umberBook",
+      "lapisInk",
+      "pen",
+      "laurel"
+    ],
+    "E": [
+      "tea",
+      "pencil",
+      "ivy",
+      "tealBook"
+    ],
+    "F": [
+      "flatWhite",
+      "shades",
+      "headphones",
+      "pencil"
+    ],
+    "G": [
+      "basket",
+      "tea",
+      "pen",
+      "jasmine"
+    ],
+    "H": [
+      "orange",
+      "tropical",
+      "shades",
+      "pencil"
+    ],
+    "J": [
+      "astronomy",
+      "lapisInk",
+      "reed",
+      "astrolabe"
+    ]
+  }
+}

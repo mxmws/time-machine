@@ -1,0 +1,78 @@
+paris-1900.grandpalais|Grand Palais 1900;Grand Palais Paris exposition 1900|1896|1906
+paris-1900.pontalex|Pont Alexandre III 1900;Pont Alexandre III exposition|1896|1906
+paris-1900.expo|Exposition universelle 1900 pavillon;Exposition universelle 1900 rue des nations;Exposition 1900 palais|1899|1901
+paris-1900.eiffel|Tour Eiffel 1900;Eiffel tower 1900|1898|1902
+paris-1925.expo|Exposition arts décoratifs 1925 pavillon;Exposition internationale des arts décoratifs 1925|1925|1925
+paris-1925.lachamps|Théâtre des Champs-Élysées 1913;Théâtre des Champs-Élysées 1920s|1913|1930
+paris-1925.laroche|Villa La Roche 1925;Pavillon de l'Esprit Nouveau 1925|1923|1928
+paris-1966.radio|Maison de la Radio 1963;Maison de la Radio 1960s;Maison de l'ORTF 1965|1960|1972
+paris-1966.cnit|CNIT 1958;CNIT La Défense 1960s;CNIT 1965|1958|1972
+paris-1966.unesco|UNESCO Paris 1958;UNESCO building 1960s;Maison de l'UNESCO 1958|1958|1972
+paris-1966.montparnasse|Tour Montparnasse 1970;Tour Montparnasse construction 1971|1969|1973
+london-1900.towerbridge|Tower Bridge 1900;Tower Bridge 1895;Tower Bridge 1905|1894|1908
+london-1900.harrods|Harrods 1900;Harrods 1909;Harrods 1905|1898|1912
+london-1900.ritz|Ritz Hotel London 1906;Ritz London 1910;Piccadilly 1906 Ritz|1905|1912
+london-1900.parliament|Houses of Parliament 1900;Westminster 1900 photograph|1895|1906
+london-1925.bush|Bush House 1925;Bush House 1930|1923|1932
+london-1925.selfridges|Selfridges 1909;Selfridges 1920s;Selfridges 1925|1909|1930
+london-1925.wembley|Wembley Stadium 1923;Wembley 1924 British Empire Exhibition;Empire Stadium Wembley 1924|1922|1930
+london-1966.post|Post Office Tower 1965;Post Office Tower 1966;GPO Tower 1965|1964|1970
+london-1966.centrepoint|Centre Point 1966;Centre Point London 1967;Centre Point 1970|1965|1972
+london-1966.barbican|Barbican 1960s;Golden Lane Estate 1962;Alton Estate 1960s;Trellick Tower 1972|1958|1972
+new-york-1900.flatiron|Flatiron Building 1902;Flatiron Building 1903;Flatiron building 1905|1902|1908
+new-york-1900.brooklyn|Brooklyn Bridge 1900;Brooklyn Bridge 1899;Brooklyn bridge 1903|1895|1906
+new-york-1900.ellis|Ellis Island 1900;Ellis Island 1905;Ellis Island immigration station 1902|1900|1908
+new-york-1925.radiator|American Radiator Building 1924;Radiator building 1925|1924|1932
+new-york-1925.woolworth|Woolworth Building 1913;Woolworth Building 1920s;Woolworth building 1925|1913|1930
+new-york-1925.chrysler|Chrysler Building 1930;Chrysler Building 1932|1929|1932
+new-york-1966.panam|Pan Am Building 1963;Pan Am Building 1965|1962|1970
+new-york-1966.lincoln|Lincoln Center 1966;Lincoln Center 1965;Metropolitan Opera House 1966|1962|1970
+new-york-1966.seagram|Seagram Building 1958;Seagram Building 1960s|1957|1970
+new-york-1966.guggenheim|Guggenheim Museum 1959;Guggenheim 1960s|1959|1970
+berlin-1900.dom|Berliner Dom 1905;Berliner Dom 1900;Berlin Dom 1906|1898|1910
+berlin-1900.reichstag|Reichstag 1900;Reichstagsgebäude 1895;Reichstag Berlin 1905|1894|1910
+berlin-1900.kadewe|KaDeWe 1907;Kaufhaus des Westens 1907;Kaufhaus Wertheim Leipziger Straße 1900|1897|1910
+berlin-1925.hufeisen|Hufeisensiedlung 1927;Hufeisensiedlung 1928;Hufeisensiedlung 1930|1925|1932
+berlin-1925.einstein|Einsteinturm 1921;Einsteinturm 1920s;Einstein Tower 1921|1920|1932
+berlin-1925.shell|Shell-Haus 1932;Shellhaus Berlin 1931|1930|1933
+berlin-1925.funkturm|Funkturm Berlin 1926;Funkturm 1928|1925|1932
+berlin-1966.wall|Berliner Mauer 1961;Berlin Wall 1962;Berliner Mauer 1965|1961|1970
+berlin-1966.philharmonie|Philharmonie Berlin 1963;Berliner Philharmonie 1964|1963|1970
+berlin-1966.tvtower|Fernsehturm Berlin 1969;Fernsehturm Berlin 1968;Fernsehturm Bau 1967|1966|1972
+berlin-1966.europa|Europa-Center 1965;Europa-Center 1966;Kaiser-Wilhelm-Gedächtniskirche 1962|1961|1970
+vienna-1900.secession|Secession Wien 1898;Secessionsgebäude 1900;Wiener Secession 1899|1897|1908
+vienna-1900.karlsplatz|Stadtbahn Karlsplatz 1899;Karlsplatz Stadtbahn 1900;Stadtbahnstation Karlsplatz|1897|1910
+vienna-1900.looshaus|Looshaus 1911;Looshaus 1912;Postsparkasse Wien 1906|1904|1914
+vienna-1925.karlmarx|Karl-Marx-Hof 1930;Karl-Marx-Hof 1931|1929|1934
+vienna-1925.gemeindebau|Reumannhof 1925;Gemeindebau 1925;Metzleinstaler Hof 1924;Rabenhof 1928|1922|1930
+vienna-1925.amalienbad|Amalienbad 1926;Amalienbad 1927|1925|1932
+vienna-1966.stadthalle|Wiener Stadthalle 1958;Stadthalle Wien 1960s|1958|1970
+vienna-1966.donauturm|Donauturm 1964;Donauturm 1965|1963|1970
+vienna-1966.wien|Wien 1966 Gebäude;Ringturm 1955;Ringturm 1960s|1955|1970
+tokyo-1900.rokumeikan|Rokumeikan;鹿鳴館|1883|1910
+tokyo-1900.ryounkaku|Ryōunkaku;凌雲閣;Asakusa Ryounkaku|1890|1923
+tokyo-1900.nikolai|Nikolai Cathedral Tokyo 1900;Tokyo Station 1914;Mitsubishi Ichigokan 1900|1890|1914
+tokyo-1925.imperial|Imperial Hotel Tokyo 1923;Imperial Hotel Wright 1920s;帝国ホテル 1923|1922|1932
+tokyo-1925.station|Tokyo Station 1920s;Tokyo Station 1925;東京駅 大正|1914|1932
+tokyo-1925.maru|Marunouchi Building 1923;丸ビル 1923;Marunouchi 1925|1922|1932
+tokyo-1966.yoyogi|Yoyogi National Gymnasium 1964;Yoyogi gymnasium 1964|1964|1970
+tokyo-1966.tower|Tokyo Tower 1958;Tokyo Tower 1960s;Tokyo Tower 1965|1958|1970
+tokyo-1966.budokan|Nippon Budokan 1964;Kasumigaseki Building 1968;Hotel New Otani 1964|1964|1970
+buenos-aires-1900.colon|Teatro Colón 1908;Teatro Colón 1910|1905|1914
+buenos-aires-1900.rosada|Casa Rosada 1900;Casa Rosada 1905;Casa de Gobierno 1900|1894|1910
+buenos-aires-1900.congreso|Congreso Nacional 1906;Congreso Buenos Aires 1910;Palacio del Congreso 1906|1900|1914
+buenos-aires-1925.barolo|Palacio Barolo 1923;Palacio Barolo 1920s|1922|1932
+buenos-aires-1925.guemes|Galería Güemes 1915;Galería Güemes 1916|1914|1930
+buenos-aires-1925.kavanagh|Edificio Kavanagh 1936;Kavanagh 1936|1935|1940
+buenos-aires-1966.obelisco|Obelisco Buenos Aires 1966;Obelisco 1960s;Obelisco de Buenos Aires 1965|1960|1972
+buenos-aires-1966.sanmartin|Teatro General San Martín 1960;Teatro San Martín 1960s|1960|1972
+buenos-aires-1966.londres|Banco de Londres 1966;Banco de Londres Buenos Aires 1967|1965|1970
+cairo-1900.museum|Egyptian Museum 1902;Cairo museum 1905;Egyptian museum Cairo 1900|1900|1910
+cairo-1900.shepheard|Shepheard's Hotel 1900;Shepheard's Hotel 1905;Shepheard hotel Cairo|1890|1912
+cairo-1900.opera|Khedivial Opera House;Cairo Opera 1900;Opera House Cairo 1905|1880|1912
+cairo-1925.empain|Baron Empain Palace 1911;Baron palace Heliopolis 1920s|1910|1932
+cairo-1925.heliopolis|Heliopolis 1920s;Heliopolis Palace Hotel 1910;Heliopolis 1925|1908|1932
+cairo-1925.university|Cairo University 1930s;Cairo University 1935;Bank Misr 1927|1925|1938
+cairo-1966.tower|Cairo Tower 1961;Cairo Tower 1960s|1960|1972
+cairo-1966.mogamma|Mogamma 1950s;Tahrir Square 1960s;Midan Tahrir 1965|1950|1972
+cairo-1966.hilton|Nile Hilton 1959;Nile Hilton 1960s;Nile Hilton 1965|1958|1972

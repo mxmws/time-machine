@@ -1,0 +1,34 @@
+Paris|巴黎|पेरिस|París|Paris|باريس|প্যারিস|Paris|Париж|پیرس
+London|伦敦|लंदन|Londres|Londres|لندن|লন্ডন|Londres|Лондон|لندن
+New York|纽约|न्यूयॉर्क|Nueva York|New York|نيويورك|নিউ ইয়র্ক|Nova York|Нью-Йорк|نیویارک
+Berlin|柏林|बर्लिन|Berlín|Berlin|برلين|বার্লিন|Berlim|Берлин|برلن
+Vienna|维也纳|वियना|Viena|Vienne|فيينا|ভিয়েনা|Viena|Вена|ویانا
+Tokyo|东京|टोक्यो|Tokio|Tokyo|طوكيو|টোকিও|Tóquio|Токио|ٹوکیو
+Buenos Aires|布宜诺斯艾利斯|ब्यूनस आयर्स|Buenos Aires|Buenos Aires|بوينس آيرس|বুয়েনোস আইরেস|Buenos Aires|Буэнос-Айрес|بیونس آئرس
+Cairo|开罗|काहिरा|El Cairo|Le Caire|القاهرة|কায়রো|Cairo|Каир|قاہرہ
+Luxor|卢克索|लक्सर|Luxor|Louxor|الأقصر|লুক্সর|Luxor|Луксор|اقصر
+Alexandria|亚历山大|अलेक्ज़ान्द्रिया|Alejandría|Alexandrie|الإسكندرية|আলেকজান্দ্রিয়া|Alexandria|Александрия|اسکندریہ
+Rome|罗马|रोम|Roma|Rome|روما|রোম|Roma|Рим|روم
+Amsterdam|阿姆斯特丹|एम्स्टर्डम|Ámsterdam|Amsterdam|أمستردام|আমস্টারডাম|Amsterdã|Амстердам|ایمسٹرڈیم
+Madrid|马德里|मैड्रिड|Madrid|Madrid|مدريد|মাদ্রিদ|Madri|Мадрид|میڈرڈ
+Istanbul|伊斯坦布尔|इस्तांबुल|Estambul|Istanbul|إسطنبول|ইস্তানবুল|Istambul|Стамбул|استنبول
+Prague|布拉格|प्राग|Praga|Prague|براغ|প্রাগ|Praga|Прага|پراگ
+Moscow|莫斯科|मॉस्को|Moscú|Moscou|موسكو|মস্কো|Moscou|Москва|ماسکو
+Chișinău|基希讷乌|किशिनाउ|Chisináu|Chișinău|كيشيناو|কিশিনাউ|Chișinău|Кишинёв|کیشیناؤ
+Athens|雅典|एथेंस|Atenas|Athènes|أثينا|এথেন্স|Atenas|Афины|ایتھنز
+St. Petersburg|圣彼得堡|सेंट पीटर्सबर्ग|San Petersburgo|Saint-Pétersbourg|سانت بطرسبرغ|সেন্ট পিটার্সবার্গ|São Petersburgo|Санкт-Петербург|سینٹ پیٹرزبرگ
+Shanghai|上海|शंघाई|Shanghái|Shanghai|شنغهاي|সাংহাই|Xangai|Шанхай|شنگھائی
+Mumbai|孟买|मुंबई|Mumbai|Mumbai|مومباي|মুম্বই|Mumbai|Мумбаи|ممبئی
+Mexico City|墨西哥城|मेक्सिको सिटी|Ciudad de México|Mexico|مكسيكو سيتي|মেক্সিকো সিটি|Cidade do México|Мехико|میکسیکو سٹی
+Rio de Janeiro|里约热内卢|रियो डी जनेरियो|Río de Janeiro|Rio de Janeiro|ريو دي جانيرو|রিও ডি জেনেইরো|Rio de Janeiro|Рио-де-Жанейро|ریو ڈی جنیرو
+Baghdad|巴格达|बग़दाद|Bagdad|Bagdad|بغداد|বাগদাদ|Bagdá|Багдад|بغداد
+Edo|江户|एदो|Edo|Edo|إيدو|এদো|Edo|Эдо|ایدو
+Memphis|孟菲斯|मेम्फ़िस|Menfis|Memphis|منف|মেমফিস|Mênfis|Мемфис|منف
+Thebes|底比斯|थीब्स|Tebas|Thèbes|طيبة|থিবস|Tebas|Фивы|طیبہ
+Roma|罗马|रोमा|Roma|Roma|روما|রোমা|Roma|Рома|روما
+Constantinople|君士坦丁堡|कुस्तुंतुनिया|Constantinopla|Constantinople|القسطنطينية|কনস্টান্টিনোপল|Constantinopla|Константинополь|قسطنطنیہ
+Kishinev|基希讷乌|किशिनेव|Kishiniov|Kichinev|كيشينيف|কিশিনেভ|Kishinev|Кишинёв|کیشینیف
+Petrograd|彼得格勒|पेत्रोग्राद|Petrogrado|Petrograd|بتروغراد|পেত্রোগ্রাদ|Petrogrado|Петроград|پیٹروگراڈ
+Leningrad|列宁格勒|लेनिनग्राद|Leningrado|Leningrad|لينينغراد|লেনিনগ্রাদ|Leningrado|Ленинград|لینن گراڈ
+Bombay|孟买|बंबई|Bombay|Bombay|بومباي|বোম্বাই|Bombaim|Бомбей|بمبئی
+Tenochtitlan|特诺奇蒂特兰|तेनोच्तितलान|Tenochtitlan|Tenochtitlan|تينوتشتيتلان|তেনোচতিৎলান|Tenochtitlán|Теночтитлан|تینوچتیتلان

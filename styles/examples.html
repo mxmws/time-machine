@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Machine · Eight scenes</title>
+<link rel="icon" href="art/needle.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#ffefcf;background:#101d2d;min-height:100vh;font:500 16px/1.35 "Jost",sans-serif;
+  background-image:radial-gradient(ellipse at 50% 0%,#26445b,transparent 58%),linear-gradient(115deg,#101d2d,#1c2034)}
+main{max-width:1730px;margin:auto;padding:clamp(22px,3vw,54px) 4vw}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:clamp(24px,3vw,48px)}
+h1{font:400 clamp(32px,3.8vw,62px)/1.1 "DM Serif Display",Georgia,serif;margin:0 0 .24em;letter-spacing:-.03em}
+p{margin:0;font-size:clamp(15px,1.14vw,19px);color:#ede3cf}
+.home{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;color:#ffe4a3;border:1px solid #d5ad63;border-radius:32px;padding:.65em 1.15em}
+.home img{width:26px;height:26px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #ffe4a3;outline-offset:6px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,2.4vw,48px) clamp(18px,1.8vw,35px)}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1.6;border-radius:9px;box-shadow:0 0 0 1px #ffefa947,0 6px 20px #0004}
+figcaption{display:flex;align-items:baseline;gap:.45em;font:400 clamp(21px,1.75vw,32px)/1.2 "DM Serif Display",Georgia,serif;padding-top:.57em}
+time{font:400 .67em/1.1 "Marcellus",serif;color:#ffdb97}
+figcaption::after{content:"↗";font:400 .68em/1 sans-serif;margin-left:auto;color:#dfbd82}
+@media (hover:hover){.grid a:hover img{box-shadow:0 0 0 2px #ffd787,0 10px 24px #0006;transform:translateY(-3px)}.home:hover{background:#ffdf9321}}
+@media(prefers-reduced-motion:no-preference){figure img{transition:transform .24s,box-shadow .24s}}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){header{flex-wrap:wrap}.home{padding:.37em .8em}.grid{grid-template-columns:1fr}main{padding:26px 6vw}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Time Machine</h1><p>Choose a scene. Use the sliders beside Scenes to change the light, landscape and controls.</p></div>
+<a class="home" href="atlas.html"><img src="art/needle.svg" alt="">Start near me</a>
+</header>
+<section class="grid" aria-label="Eight examples">
+<a href="atlas.html#paris-1900s"><figure><img src="previews/atlas-paris-1900s.jpg" alt="Sunlit rooftops and rose vines"><figcaption>Paris <time>1900s</time></figcaption></figure></a>
+<a href="atlas.html#paris-1920s"><figure><img src="previews/atlas-paris-1920s.jpg" alt="Plum twilight on the Seine"><figcaption>Paris <time>1920s</time></figcaption></figure></a>
+<a href="atlas.html#berlin-1920s"><figure><img src="previews/atlas-berlin-1920s.jpg" alt="Moonlight over the Brandenburg Gate"><figcaption>Berlin <time>1920s</time></figcaption></figure></a>
+<a href="atlas.html#london-1900s"><figure><img src="previews/atlas-london-1900s.jpg" alt="Fog, lamplight and a clock tower"><figcaption>London <time>1900s</time></figcaption></figure></a>
+<a href="atlas.html#tokyo-1850"><figure><img src="previews/atlas-tokyo-1850.jpg" alt="Cherry blossom and a pagoda in Edo"><figcaption>Tokyo <time>1850</time></figcaption></figure></a>
+<a href="atlas.html#tokyo-1980s"><figure><img src="previews/atlas-tokyo-1980s.jpg" alt="Tokyo Tower surrounded by neon at night"><figcaption>Tokyo <time>1980s</time></figcaption></figure></a>
+<a href="atlas.html#cairo-2500-bc"><figure><img src="previews/atlas-cairo-2500-bc.jpg" alt="The ancient city of Memphis among palms and pyramids"><figcaption>Memphis <time>2500 BC</time></figcaption></figure></a>
+<a href="atlas.html#new-york-1930s"><figure><img src="previews/atlas-new-york-1930s.jpg" alt="Art Deco towers reflected in the water"><figcaption>New York <time>1930s</time></figcaption></figure></a>
+</section>
+</main>
+<script>
+const lang=new URLSearchParams(location.search).get("lang");
+if(lang && /^[a-z]{2}$/.test(lang))for(const a of document.links)a.search="?lang="+lang;
+</script>
+</body></html>

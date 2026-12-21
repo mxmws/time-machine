@@ -1,0 +1,12 @@
+london-1900|Tower Bridge photochrom;Houses of Parliament photochrom;St Paul's Cathedral photochrom;Piccadilly Circus photochrom
+london-1925|Bush House 1920s photograph;55 Broadway 1929;Daily Express Building 1932;Battersea Power Station 1930s
+paris-1966|Parijs 1966 gebouw;Maison de la Radio Nationaal Archief;La Défense 1966;Front de Seine 1970 Paris
+new-york-1966|Seagram Building 1958 photograph;Lincoln Center 1966 photograph;World Trade Center construction 1968
+berlin-1925|Bundesarchiv Shell-Haus;Bundesarchiv Funkturm Berlin;Bundesarchiv Hufeisensiedlung;Bundesarchiv Einsteinturm;Karstadt Hermannplatz 1929
+berlin-1966|Bundesarchiv Philharmonie Berlin;Bundesarchiv Fernsehturm Berlin;Bundesarchiv Europa-Center;Bundesarchiv Kongresshalle Berlin;Bundesarchiv Hansaviertel
+vienna-1900|Postsparkasse Wien historisch;Secession Wien historische Aufnahme;Stadtbahn Karlsplatz historisch;Kirche am Steinhof 1907
+vienna-1966|Wien 1960er Jahre Gebäude;Wiener Stadthalle 1958 photograph;Ringturm Wien 1955;Donauturm 1964 Eröffnung
+tokyo-1966|Yoyogi National Gymnasium 1964 photograph;Tokyo Tower 1959 photograph;Nippon Budokan 1964 photograph;Tokyo 1964 Olympic buildings
+buenos-aires-1925|Palacio Barolo AGN;Buenos Aires 1925 edificio;Confitería del Molino antigua;Edificio Kavanagh 1936 fotografía
+cairo-1925|Heliopolis Palace Hotel old;Baron Empain Palace old photograph;Cairo 1920s building photograph;Bank Misr building Cairo old
+cairo-1966|Cairo Tower 1961 photograph;Nile Hilton 1959;Cairo 1960s building;Mogamma old photograph

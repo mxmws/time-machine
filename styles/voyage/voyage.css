@@ -1,0 +1,120 @@
+/* Ten fixed desks share the physical controls and the photo packing algorithm. */
+.voyage { --u:min(calc(100vw / 1440),calc(100dvh / 900)); background:#0b1528 }
+.setting,.setting>div,.pattern,.sunlight,.material::after { position:absolute; inset:0 }
+.setting .material { background:var(--surface); overflow:hidden; contain:paint }
+.pattern {
+  opacity:calc(.29 * var(--relief));
+}
+.setting[data-fabric=lotus] .pattern { background-image:url(patterns/lotus.svg); background-size:54px auto }
+.setting[data-fabric=mosaic] .pattern { background-image:url(patterns/mosaic.svg); background-size:62px auto }
+.setting[data-fabric=stars] .pattern { background-image:url(patterns/stars.svg); background-size:132px auto }
+.setting[data-fabric=mudcloth] .pattern { background-image:url(patterns/mudcloth.svg); background-size:90px auto }
+.setting[data-fabric=steps] .pattern { background-image:url(patterns/steps.svg); background-size:84px auto }
+.setting[data-fabric=waves] .pattern { background-image:url(patterns/waves.svg); background-size:86px auto }
+.setting[data-fabric=damask] .pattern { background-image:url(patterns/damask.svg); background-size:99px auto }
+.setting[data-fabric=copacabana] .pattern { background-image:url(patterns/copacabana.svg); background-size:77px auto }
+.setting[data-fabric=grid] .pattern { background-image:url(patterns/grid.svg); background-size:82px auto }
+.setting[data-fabric=canvas] .pattern { background-image:url(patterns/canvas.svg); background-size:61px auto }
+.sunlight {
+  background:radial-gradient(ellipse 62% 89% at var(--at) 7%,color-mix(in srgb,var(--sun) 30%,transparent),transparent 92%),
+    radial-gradient(ellipse 46% 79% at 90% 60%,#70b3d339,transparent 90%),
+    radial-gradient(ellipse 47% 47% at 12% 89%,#ffb34e2c,transparent);
+  opacity:var(--light);
+}
+.material::after { content:""; opacity:.078; background:url(patterns/grain.webp) repeat }
+.setting .rules {
+  z-index:1; inset:5.1% 3.4% 5.2%; border:1px solid #d6ae6e77; outline:1px solid #e6c38050; outline-offset:5px;
+  clip-path:polygon(-2% -2%,102% -2%,102% 102%,78% 102%,78% 95%,22% 95%,22% 102%,-2% 102%);
+}
+.setting .decor { z-index:2 }
+.setting .decor img { position:absolute; height:auto }
+.setting .shade { z-index:3; background:radial-gradient(ellipse 77% 86% at 47% 42%,transparent 50%,#080d1a26 80%,#060b1e80 112%) }
+.board-wrap { position:relative }
+.sailing .board { pointer-events:none }
+.sailing .board .content { will-change:transform,opacity }
+.sailing .setting.leaving { z-index:1 }
+/* The whole hand travels together. Re-dealing on arrival would flash the photos. */
+.voyage ~ .board-wrap .pile { animation:none }
+.sailing .piece,.sailing .pile,.sailing .piece img,.sailing .map { transition:none !important }
+.sailing .piece img.ok { opacity:1 }
+.sailing .map * { transition:none !important }
+.sailing .map .trip.go { animation-play-state:paused }
+.sailing .board .piece:not(:first-child) { visibility:hidden }
+.sailing .board .pile .piece { filter:none }
+.sailing .board .pile:not(.cover) .piece:first-child .paper { box-shadow:0 3px 8px #0006,0 1px 0 #5c402c }
+.sailing .board .pile .piece img {box-shadow:0 0 0 1px #73563d5c}
+.leaving { pointer-events:none }
+[data-desk=midnight] .board .title .place { font-family:var(--heading); font-size:4.7cqw; font-weight:400; line-height:1.04 }
+[data-desk=midnight] .board.tall .title .place { font-size:8.45cqw }
+[data-desk=midnight] .board .title .year { color:var(--title-gold) }
+[data-desk=midnight] .board .title .local { font:400 1.45cqw/1.1 var(--ui); margin-top:.5cqw; color:#f6ead7; opacity:.87 }
+[data-desk=midnight] .board.tall .title .local { font-size:3.42cqw }
+[data-desk=midnight] .board .title .sub { font-size:1.95cqw }
+[data-desk=midnight] .board.tall .title .sub { font-size:4.25cqw }
+[data-desk=midnight] .board:is([data-stop=new-york-1980s],[data-stop=sydney-2020s]) .title .sub { font-family:var(--ui); font-weight:400; font-style:normal; font-size:1.6cqw }
+[data-desk=midnight] .board:is([data-stop=new-york-1980s],[data-stop=sydney-2020s]).tall .title .sub {font-size:3.75cqw}
+[data-desk=midnight] .board[data-stop=sydney-2020s] .title .place { font-weight:600 }
+[data-desk=midnight] .board[data-stop=tokyo-1700] .title .place { font-weight:bold }
+:root[data-desk=midnight] { --inked:color-mix(in srgb,var(--local-ink),#091123 25%);--sign-shape:calc(.26em + var(--round) * .55); }
+[data-desk=midnight] .dial .odo:not(.m-roll) {
+  --dcol:#ffebbe; --dfont:"Marcellus",serif;
+  --drum:linear-gradient(180deg,#131721,#1f2c38 30%,#2c3b48 63%,#171c26);
+}
+[data-desk=midnight] .dial .odo:not(.m-roll) .d { background:var(--drum) }
+[data-desk=midnight] .dial .odo:not(.m-roll) .strip span { font-family:var(--dfont);color:var(--dcol);text-shadow:none }
+[data-desk=midnight] .dial .odo.m-led { --dfont:"VT323",monospace; --dcol:#ffac79 }
+[data-desk=midnight] .dial .odo.m-fade { --dfont:"Jost",sans-serif }
+[data-desk=midnight] .dial .odo.m-carve { --dfont:"Cinzel",serif;--dcol:#392617;--drum:linear-gradient(#ceb08a,#ffeac1,#e8ca9d) }
+[data-desk=midnight] .dial .odo.m-ink { --dfont:"IM Fell English",serif }
+[data-desk=midnight] .dial .odo.m-type { --dfont:"Della Respira",serif }
+#navs .nav .t { font-size:1.03em }
+#navs .nav .t small { font-size:.705em }
+#navs .nav .body { padding:.68em .99em }
+#navs .nav .head::before { background:url(../art/compass.svg) center/contain no-repeat }
+.tools { white-space:nowrap; }
+#index,#tune { display:flex; background:#0d192cab; gap:.46em; align-items:center; box-shadow:inset 0 0 0 1px #e6c1777a }
+#index svg { width:1.12em;height:1.12em }
+#counter { margin-left:.15em; font-variant-numeric:tabular-nums; color:#e7c68e; font-size:.9em }
+#stops { display:flex; margin:0 .23em }
+#stops button { padding:0; width:clamp(14px,1.3vw,20px); height:34px; display:grid;place-items:center; }
+#stops button::after { content:""; width:6px; height:6px; rotate:45deg; background:#f6e1ba7d; border:1px solid #fff3cc6b; border-radius:1px }
+#stops button[aria-current]::after { background:#ffdf95; box-shadow:0 0 0 2px #121e2c,0 0 0 3px #f4c985; }
+#stops button:hover::after { background:white }
+#boards {
+  width:min(1220px,94vw); max-height:88dvh; padding:clamp(14px,2.1vw,36px);
+  border:1px solid #ebc587; border-radius:18px; color:#fbeac8; background:linear-gradient(130deg,#203950,#101d30 68%);
+  box-shadow:inset 0 0 0 4px #0a1626,inset 0 0 0 5px #ab925b,0 14px 90px #070d18b3;
+}
+#boards::backdrop { background:#070b14c2; backdrop-filter:blur(5px) }
+#boards .panel-top { margin-bottom:1.3em }
+#boards h2 { font:400 clamp(22px,2.5vw,39px)/1.15 "Marcellus",serif; margin:0 }
+#dismiss { background:none; border:none; font:400 2em/1 var(--ui); color:#f8deb3;cursor:pointer }
+#gallery { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(10px,1.4vw,25px) }
+#gallery button {
+  background:#0b152369; border:1px solid #e3c88e54; padding:0; overflow:hidden; cursor:pointer;
+  border-radius:8px; color:inherit; font:400 clamp(15px,1.38vw,22px)/1.2 "Marcellus",serif;
+  transition:background .22s,transform .28s,border-color .22s;
+}
+#gallery :is(button:hover,button[aria-current]) { background:#345275; border-color:#ffd892; transform:translateY(-2px) }
+#gallery button:focus-visible { outline:2px solid #ffdc99; outline-offset:3px }
+#gallery img { display:block; width:100%;aspect-ratio:1.6; margin-bottom:.65em; }
+#gallery b { font-weight:400; display:block; padding:0 .35em }
+#gallery span { display:block; font:400 .82em/1.2 var(--ui); color:#f1ce94; margin:.18em 0 .76em; }
+@media(max-aspect-ratio:3/2){ .setting .decor {inset-inline:-4%} }
+@media(max-width:1060px) {
+  #stops { display:none }
+  #gallery { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:920px),(max-aspect-ratio:9/10){
+  .setting .decor { inset-inline:-7% }
+  .setting .rules { border-block:0; outline:none }
+  #navs .nav .body { font-size:calc(var(--scale)*.96); padding:.58em .82em }
+}
+@media(max-width:620px){
+  .voyage { --u:calc(100vw / 1060) }
+  .setting .decor { inset-inline:-9% }
+  #gallery { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #index { padding:.62em .69em }
+  #tune { margin-left:.5em }
+}
+@media(max-width:390px){ #counter {display:none} }

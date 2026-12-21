@@ -1,0 +1,317 @@
+{
+ "Paris|1900s": {
+  "place": "Paris",
+  "year": "1900s",
+  "title": "La Belle Époque",
+  "font": "Playfair Display",
+  "colors": {
+   "paper": "#f4ead8",
+   "ink": "#2b1d16",
+   "accent": "#b5473a",
+   "accent2": "#4f6d4a",
+   "gold": "#c9a24a"
+  }
+ },
+ "Paris|1920s": {
+  "place": "Paris",
+  "year": "1920s",
+  "title": "Les Années Folles",
+  "font": "Poiret One",
+  "colors": {
+   "paper": "#efe6d4",
+   "ink": "#1d1a17",
+   "accent": "#c8452c",
+   "accent2": "#1f3b57",
+   "gold": "#c9a227"
+  }
+ },
+ "Paris|1960s": {
+  "place": "Paris",
+  "year": "1960s",
+  "title": "Yé-yé & Barricades",
+  "font": "Archivo Black",
+  "colors": {
+   "paper": "#f2efe9",
+   "ink": "#151515",
+   "accent": "#e63022",
+   "accent2": "#1d4ed8",
+   "gold": "#e0b400"
+  }
+ },
+ "London|1900s": {
+  "place": "London",
+  "year": "1900s",
+  "title": "Edwardian London",
+  "font": "Abril Fatface",
+  "colors": {
+   "paper": "#e9e2d0",
+   "ink": "#1e1a17",
+   "accent": "#6b2737",
+   "accent2": "#2e4b5f",
+   "gold": "#b9a37e"
+  }
+ },
+ "London|1920s": {
+  "place": "London",
+  "year": "1920s",
+  "title": "Bright Young Things",
+  "font": "Limelight",
+  "colors": {
+   "paper": "#f1ece2",
+   "ink": "#1a1a1a",
+   "accent": "#b23a48",
+   "accent2": "#2d4a3e",
+   "gold": "#c9a227"
+  }
+ },
+ "London|1960s": {
+  "place": "London",
+  "year": "1960s",
+  "title": "Swinging London",
+  "font": "Shrikhand",
+  "colors": {
+   "paper": "#fbeef2",
+   "ink": "#1b1033",
+   "accent": "#e8336f",
+   "accent2": "#00a6a6",
+   "gold": "#e0b400"
+  }
+ },
+ "New York|1900s": {
+  "place": "New York",
+  "year": "1900s",
+  "title": "The Gilded Age",
+  "font": "DM Serif Display",
+  "colors": {
+   "paper": "#efe8da",
+   "ink": "#1f1b16",
+   "accent": "#8a2c2c",
+   "accent2": "#2f4f6f",
+   "gold": "#c2a15a"
+  }
+ },
+ "New York|1920s": {
+  "place": "New York",
+  "year": "1920s",
+  "title": "The Jazz Age",
+  "font": "Limelight",
+  "colors": {
+   "paper": "#ece6da",
+   "ink": "#161616",
+   "accent": "#2f8f7c",
+   "accent2": "#13202a",
+   "gold": "#c9a227"
+  }
+ },
+ "New York|1960s": {
+  "place": "New York",
+  "year": "1960s",
+  "title": "Pop & Protest",
+  "font": "Permanent Marker",
+  "colors": {
+   "paper": "#f5f1e8",
+   "ink": "#111111",
+   "accent": "#e8336f",
+   "accent2": "#2b5d8a",
+   "gold": "#e0b400"
+  }
+ },
+ "Berlin|1900s": {
+  "place": "Berlin",
+  "year": "1900s",
+  "title": "Imperial Berlin",
+  "font": "Cinzel",
+  "colors": {
+   "paper": "#ece6d6",
+   "ink": "#1d1d1d",
+   "accent": "#8b1e1e",
+   "accent2": "#2e3b4e",
+   "gold": "#b89a4e"
+  }
+ },
+ "Berlin|1920s": {
+  "place": "Berlin",
+  "year": "1920s",
+  "title": "Weimar Berlin",
+  "font": "Bebas Neue",
+  "colors": {
+   "paper": "#e9e4d8",
+   "ink": "#111111",
+   "accent": "#d62718",
+   "accent2": "#1b3d8f",
+   "gold": "#e0b400"
+  }
+ },
+ "Berlin|1960s": {
+  "place": "Berlin",
+  "year": "1960s",
+  "title": "The Divided City",
+  "font": "Archivo Black",
+  "colors": {
+   "paper": "#e6e4df",
+   "ink": "#1a1a1a",
+   "accent": "#e2611f",
+   "accent2": "#3c5a6e",
+   "gold": "#c9a227"
+  }
+ },
+ "Vienna|1900s": {
+  "place": "Vienna",
+  "year": "1900s",
+  "title": "Fin-de-Siècle Vienna",
+  "font": "Italiana",
+  "colors": {
+   "paper": "#f1ebdc",
+   "ink": "#1d1a14",
+   "accent": "#b8902e",
+   "accent2": "#3a3a3a",
+   "gold": "#c9a227"
+  }
+ },
+ "Vienna|1920s": {
+  "place": "Vienna",
+  "year": "1920s",
+  "title": "Red Vienna",
+  "font": "Josefin Sans",
+  "colors": {
+   "paper": "#f0e9e0",
+   "ink": "#1c1c1c",
+   "accent": "#c0392b",
+   "accent2": "#2f4858",
+   "gold": "#d4a72c"
+  }
+ },
+ "Vienna|1960s": {
+  "place": "Vienna",
+  "year": "1960s",
+  "title": "Waltz & Concrete",
+  "font": "Marcellus",
+  "colors": {
+   "paper": "#f2eee6",
+   "ink": "#1e1e1e",
+   "accent": "#7d2e68",
+   "accent2": "#2d6a6a",
+   "gold": "#c9a227"
+  }
+ },
+ "Tokyo|1900s": {
+  "place": "Tokyo",
+  "year": "1900s",
+  "title": "Meiji Tokyo",
+  "font": "Shippori Mincho",
+  "colors": {
+   "paper": "#f3ece0",
+   "ink": "#22201c",
+   "accent": "#b0353b",
+   "accent2": "#2d4e7a",
+   "gold": "#c9a24a"
+  }
+ },
+ "Tokyo|1920s": {
+  "place": "Tokyo",
+  "year": "1920s",
+  "title": "Taishō Roman",
+  "font": "Shippori Mincho",
+  "colors": {
+   "paper": "#efe8de",
+   "ink": "#1b1b1b",
+   "accent": "#c2453a",
+   "accent2": "#1f4e5f",
+   "gold": "#c9a227"
+  }
+ },
+ "Tokyo|1960s": {
+  "place": "Tokyo",
+  "year": "1960s",
+  "title": "Olympic Tokyo",
+  "font": "Archivo Black",
+  "colors": {
+   "paper": "#f4f1ea",
+   "ink": "#121212",
+   "accent": "#e2231a",
+   "accent2": "#1d4ed8",
+   "gold": "#e0b400"
+  }
+ },
+ "Buenos Aires|1900s": {
+  "place": "Buenos Aires",
+  "year": "1900s",
+  "title": "La Gran Aldea",
+  "font": "Playfair Display",
+  "colors": {
+   "paper": "#f2eadb",
+   "ink": "#231c16",
+   "accent": "#7a3b2e",
+   "accent2": "#2f5d8a",
+   "gold": "#c2a15a"
+  }
+ },
+ "Buenos Aires|1920s": {
+  "place": "Buenos Aires",
+  "year": "1920s",
+  "title": "Tango Porteño",
+  "font": "Limelight",
+  "colors": {
+   "paper": "#efe7dc",
+   "ink": "#191919",
+   "accent": "#a3263a",
+   "accent2": "#25425f",
+   "gold": "#c9a227"
+  }
+ },
+ "Buenos Aires|1960s": {
+  "place": "Buenos Aires",
+  "year": "1960s",
+  "title": "Di Tella & the Obelisk",
+  "font": "Righteous",
+  "colors": {
+   "paper": "#f5f0e6",
+   "ink": "#141414",
+   "accent": "#e8336f",
+   "accent2": "#3aa0d8",
+   "gold": "#e0b400"
+  }
+ },
+ "Cairo|1900s": {
+  "place": "Cairo",
+  "year": "1900s",
+  "title": "Khedivial Cairo",
+  "font": "Amiri",
+  "colors": {
+   "paper": "#f1e7d3",
+   "ink": "#2a2118",
+   "accent": "#a4452c",
+   "accent2": "#2c6a6a",
+   "gold": "#c9a24a"
+  }
+ },
+ "Cairo|1920s": {
+  "place": "Cairo",
+  "year": "1920s",
+  "title": "Nahda Cairo",
+  "font": "Marcellus",
+  "colors": {
+   "paper": "#efe6d6",
+   "ink": "#1e1a16",
+   "accent": "#b5532e",
+   "accent2": "#1f5b5b",
+   "gold": "#c9a227"
+  }
+ },
+ "Cairo|1960s": {
+  "place": "Cairo",
+  "year": "1960s",
+  "title": "Nasser's Cairo",
+  "font": "Archivo Black",
+  "colors": {
+   "paper": "#f2ede3",
+   "ink": "#161616",
+   "accent": "#c8302a",
+   "accent2": "#2b5d6e",
+   "gold": "#d8b23a"
+  }
+ },
+ "Athens|400 BC": {
+  "theme": "classical"
+ }
+}

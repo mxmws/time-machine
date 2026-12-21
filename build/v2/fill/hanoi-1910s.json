@@ -1,0 +1,26 @@
+{
+  "people": [
+    "File:Un agent de police annamite, vêtu d'un uniforme bleu avec bandes molletières - A7618.jpg",
+    "File:Un artisan au travail dans sa boutique d'images peintes, au n° 24 de la rue Jules Ferry - A9977.jpg",
+    "File:4 phot. de Hanoï en 1911. Don du comte M. de Périgny. Enregistré en 1933 - btv1b532289245 (2 of 4).jpg"
+  ],
+  "street": [
+    "File:Dans le quartier de la Concession, la rue Paul Bert prise de la Place du Theâtre - A5522.jpg",
+    "File:Des boutiques et des flamboyants en fleurs dans la \" rue des Paniers \" - A5571.jpg",
+    "File:Des flamboyants en fleurs, un pousse-pousse et des passants devant le bazar japonais \" Yamada \" dans la \" rue des Tasses \" - A6691.jpg"
+  ],
+  "building": [
+    "File:Dans le quartier de la concession, une vue partielle du théâtre municipal et sur la droite un pousse-pousse - A5524.jpg",
+    "File:Hanoï - Gare, façade extérieure.jpg",
+    "File:Hanoï - Théâtre rue Paul Bert.jpg"
+  ],
+  "canvas": [],
+  "interior": [],
+  "book": [],
+  "famous": [
+    "File:Portrait of Nguyễn Văn Vĩnh.jpg|Nguyễn Văn Vĩnh",
+    "File:Portrait of Đông Châu Nguyễn Hữu Tiến (cropped).jpg|Nguyễn Hữu Tiến",
+    "File:Portrait of Mr. Phan Văn Trường (cropped).png|Phan Văn Trường"
+  ],
+  "notes": "weak: no canvas/book/interior; Leon Busy photos skipped (date uncertain), used Kahn/Passet autochromes / famous revised to avoid file reuse"
+}

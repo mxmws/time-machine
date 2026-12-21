@@ -1,0 +1,1248 @@
+{
+ "titles": {
+  "La Belle Époque": {
+   "de": "La Belle Époque",
+   "ex": "Paris 1900s"
+  },
+  "Ballets Russes & the Great War": {
+   "de": "Ballets Russes & Großer Krieg",
+   "ex": "Paris 1910s"
+  },
+  "Les Années Folles": {
+   "de": "Les Années Folles",
+   "ex": "Paris 1920s"
+  },
+  "Front Populaire": {
+   "de": "Front Populaire",
+   "ex": "Paris 1930s"
+  },
+  "Occupation & Liberation": {
+   "de": "Besatzung & Befreiung",
+   "ex": "Paris 1940s"
+  },
+  "Existentialist Saint-Germain": {
+   "de": "Existenzialistisches Saint-Germain",
+   "ex": "Paris 1950s"
+  },
+  "Yé-yé & Barricades": {
+   "de": "Yé-yé & Barrikaden",
+   "ex": "Paris 1960s"
+  },
+  "Pompidou's Paris": {
+   "de": "Pompidous Paris",
+   "ex": "Paris 1970s"
+  },
+  "Grands Projets": {
+   "de": "Grands Projets",
+   "ex": "Paris 1980s"
+  },
+  "French Touch": {
+   "de": "French Touch",
+   "ex": "Paris 1990s"
+  },
+  "Vélib' & Banlieue": {
+   "de": "Vélib' & Banlieue",
+   "ex": "Paris 2000s"
+  },
+  "Canal Saint-Martin": {
+   "de": "Canal Saint-Martin",
+   "ex": "Paris 2010s"
+  },
+  "Olympic Paris": {
+   "de": "Olympisches Paris",
+   "ex": "Paris 2020s"
+  },
+  "Paris of the Très Riches Heures": {
+   "de": "Paris der Très Riches Heures",
+   "ex": "Paris 1400"
+  },
+  "Napoleonic Paris": {
+   "de": "Napoleons Paris",
+   "ex": "Paris 1800"
+  },
+  "Haussmann's Paris": {
+   "de": "Haussmanns Paris",
+   "ex": "Paris 1850"
+  },
+  "Edwardian London": {
+   "de": "Edwardianisches London",
+   "ex": "London 1900s"
+  },
+  "Suffragettes & Wartime": {
+   "de": "Suffragetten & Krieg",
+   "ex": "London 1910s"
+  },
+  "Bright Young Things": {
+   "de": "Bright Young Things",
+   "ex": "London 1920s"
+  },
+  "Art Deco Metroland": {
+   "de": "Art-déco-Metroland",
+   "ex": "London 1930s"
+  },
+  "The Blitz": {
+   "de": "Der Blitz",
+   "ex": "London 1940s"
+  },
+  "Festival of Britain": {
+   "de": "Festival of Britain",
+   "ex": "London 1950s"
+  },
+  "Swinging London": {
+   "de": "Swinging London",
+   "ex": "London 1960s"
+  },
+  "Punk London": {
+   "de": "Punk-London",
+   "ex": "London 1970s"
+  },
+  "Docklands & New Romantics": {
+   "de": "Docklands & New Romantics",
+   "ex": "London 1980s"
+  },
+  "Cool Britannia": {
+   "de": "Cool Britannia",
+   "ex": "London 1990s"
+  },
+  "Millennium London": {
+   "de": "Millennium-London",
+   "ex": "London 2000s"
+  },
+  "Olympic London": {
+   "de": "Olympisches London",
+   "ex": "London 2010s"
+  },
+  "London Now": {
+   "de": "London heute",
+   "ex": "London 2020s"
+  },
+  "Shakespeare's London": {
+   "de": "Shakespeares London",
+   "ex": "London 1600"
+  },
+  "Dickens's London": {
+   "de": "Dickens' London",
+   "ex": "London 1850"
+  },
+  "The Gilded Age": {
+   "de": "Das vergoldete Zeitalter",
+   "ex": "New York 1900s"
+  },
+  "Ellis Island & Ragtime": {
+   "de": "Ellis Island & Ragtime",
+   "ex": "New York 1910s"
+  },
+  "The Jazz Age": {
+   "de": "Das Jazz-Zeitalter",
+   "ex": "New York 1920s"
+  },
+  "Skyscrapers & Depression": {
+   "de": "Wolkenkratzer & Depression",
+   "ex": "New York 1930s"
+  },
+  "Big Band & Broadway": {
+   "de": "Big Band & Broadway",
+   "ex": "New York 1940s"
+  },
+  "Madison Avenue": {
+   "de": "Madison Avenue",
+   "ex": "New York 1950s"
+  },
+  "Pop & Protest": {
+   "de": "Pop & Protest",
+   "ex": "New York 1960s"
+  },
+  "Disco & Blackout": {
+   "de": "Disco & Blackout",
+   "ex": "New York 1970s"
+  },
+  "Wall Street & Graffiti": {
+   "de": "Wall Street & Graffiti",
+   "ex": "New York 1980s"
+  },
+  "Hip-Hop's Golden Age": {
+   "de": "Goldene Ära des Hip-Hop",
+   "ex": "New York 1990s"
+  },
+  "After the Towers": {
+   "de": "Nach den Türmen",
+   "ex": "New York 2000s"
+  },
+  "High Line & Brooklyn": {
+   "de": "High Line & Brooklyn",
+   "ex": "New York 2010s"
+  },
+  "New York Now": {
+   "de": "New York heute",
+   "ex": "New York 2020s"
+  },
+  "Imperial Berlin": {
+   "de": "Kaiserliches Berlin",
+   "ex": "Berlin 1900s"
+  },
+  "Expressionist Berlin": {
+   "de": "Expressionistisches Berlin",
+   "ex": "Berlin 1910s"
+  },
+  "Weimar Berlin": {
+   "de": "Berlin der Weimarer Republik",
+   "ex": "Berlin 1920s"
+  },
+  "The Dark Thirties": {
+   "de": "Die dunklen Dreißiger",
+   "ex": "Berlin 1930s"
+  },
+  "Rubble Berlin": {
+   "de": "Trümmer-Berlin",
+   "ex": "Berlin 1940s"
+  },
+  "Stalinallee & Wirtschaftswunder": {
+   "de": "Stalinallee & Wirtschaftswunder",
+   "ex": "Berlin 1950s"
+  },
+  "The Divided City": {
+   "de": "Die geteilte Stadt",
+   "ex": "Berlin 1960s"
+  },
+  "West Berlin Underground": {
+   "de": "West-Berliner Untergrund",
+   "ex": "Berlin 1970s"
+  },
+  "Punks & the Wall": {
+   "de": "Punks & Mauer",
+   "ex": "Berlin 1980s"
+  },
+  "Techno & Reunification": {
+   "de": "Techno & Wiedervereinigung",
+   "ex": "Berlin 1990s"
+  },
+  "Poor but Sexy": {
+   "de": "Arm, aber sexy",
+   "ex": "Berlin 2000s"
+  },
+  "Start-up Berlin": {
+   "de": "Start-up-Berlin",
+   "ex": "Berlin 2010s"
+  },
+  "Berlin Now": {
+   "de": "Berlin heute",
+   "ex": "Berlin 2020s"
+  },
+  "Fin-de-Siècle Vienna": {
+   "de": "Wien um 1900",
+   "ex": "Vienna 1900s"
+  },
+  "Last Days of the Empire": {
+   "de": "Die letzten Tage des Reichs",
+   "ex": "Vienna 1910s"
+  },
+  "Red Vienna": {
+   "de": "Das Rote Wien",
+   "ex": "Vienna 1920s"
+  },
+  "Vienna Between the Wars": {
+   "de": "Wien zwischen den Kriegen",
+   "ex": "Vienna 1930s"
+  },
+  "The Third Man's Vienna": {
+   "de": "Das Wien des Dritten Mannes",
+   "ex": "Vienna 1940s"
+  },
+  "Occupied & Free": {
+   "de": "Besetzt & frei",
+   "ex": "Vienna 1950s"
+  },
+  "Waltz & Concrete": {
+   "de": "Walzer & Beton",
+   "ex": "Vienna 1960s"
+  },
+  "Kreisky's Vienna": {
+   "de": "Kreiskys Wien",
+   "ex": "Vienna 1970s"
+  },
+  "Hundertwasser & New Wave": {
+   "de": "Hundertwasser & Neue Welle",
+   "ex": "Vienna 1980s"
+  },
+  "Café & Club": {
+   "de": "Café & Club",
+   "ex": "Vienna 1990s"
+  },
+  "MuseumsQuartier": {
+   "de": "MuseumsQuartier",
+   "ex": "Vienna 2000s"
+  },
+  "Most Liveable City": {
+   "de": "Lebenswerteste Stadt",
+   "ex": "Vienna 2010s"
+  },
+  "Vienna Now": {
+   "de": "Wien heute",
+   "ex": "Vienna 2020s"
+  },
+  "Beethoven's Vienna": {
+   "de": "Beethovens Wien",
+   "ex": "Vienna 1800"
+  },
+  "Meiji Tokyo": {
+   "de": "Meiji-Tokio",
+   "ex": "Tokyo 1900s"
+  },
+  "Taishō Democracy": {
+   "de": "Taishō-Demokratie",
+   "ex": "Tokyo 1910s"
+  },
+  "Taishō Roman": {
+   "de": "Taishō-Romantik",
+   "ex": "Tokyo 1920s"
+  },
+  "Modern Girls & Militarism": {
+   "de": "Modern Girls & Militarismus",
+   "ex": "Tokyo 1930s"
+  },
+  "War & Ruins": {
+   "de": "Krieg & Ruinen",
+   "ex": "Chișinău 1940s"
+  },
+  "Rebuilding Tokyo": {
+   "de": "Wiederaufbau",
+   "ex": "Tokyo 1950s"
+  },
+  "Olympic Tokyo": {
+   "de": "Olympisches Tokio",
+   "ex": "Tokyo 1960s"
+  },
+  "Economic Miracle": {
+   "de": "Wirtschaftswunder",
+   "ex": "Tokyo 1970s"
+  },
+  "Bubble Tokyo": {
+   "de": "Bubble-Tokio",
+   "ex": "Tokyo 1980s"
+  },
+  "Harajuku Kawaii": {
+   "de": "Harajuku Kawaii",
+   "ex": "Tokyo 1990s"
+  },
+  "Neon Akihabara": {
+   "de": "Neon-Akihabara",
+   "ex": "Tokyo 2000s"
+  },
+  "Under the Skytree": {
+   "de": "Unter dem Skytree",
+   "ex": "Tokyo 2010s"
+  },
+  "Olympics, Again": {
+   "de": "Wieder Olympia",
+   "ex": "Tokyo 2020s"
+  },
+  "Edo of the Floating World": {
+   "de": "Edo der fließenden Welt",
+   "ex": "Tokyo 1700"
+  },
+  "Edo at the Opening": {
+   "de": "Edo bei der Öffnung",
+   "ex": "Tokyo 1850"
+  },
+  "La Gran Aldea": {
+   "de": "La Gran Aldea",
+   "ex": "Buenos Aires 1900s"
+  },
+  "Centenario": {
+   "de": "Centenario",
+   "ex": "Buenos Aires 1910s"
+  },
+  "Tango Porteño": {
+   "de": "Tango Porteño",
+   "ex": "Buenos Aires 1920s"
+  },
+  "Década Infame": {
+   "de": "Década Infame",
+   "ex": "Buenos Aires 1930s"
+  },
+  "Perón & Evita": {
+   "de": "Perón & Evita",
+   "ex": "Buenos Aires 1940s"
+  },
+  "Nueva Ola": {
+   "de": "Nueva Ola",
+   "ex": "Buenos Aires 1950s"
+  },
+  "Di Tella & the Obelisk": {
+   "de": "Di Tella & der Obelisk",
+   "ex": "Buenos Aires 1960s"
+  },
+  "Rock Nacional": {
+   "de": "Rock Nacional",
+   "ex": "Buenos Aires 1970s"
+  },
+  "Return of Democracy": {
+   "de": "Rückkehr der Demokratie",
+   "ex": "Buenos Aires 1980s"
+  },
+  "Pizza con Champán": {
+   "de": "Pizza con Champán",
+   "ex": "Buenos Aires 1990s"
+  },
+  "Crisis & Recovery": {
+   "de": "Krise & Erholung",
+   "ex": "Buenos Aires 2000s"
+  },
+  "Palermo Soho": {
+   "de": "Palermo Soho",
+   "ex": "Buenos Aires 2010s"
+  },
+  "Buenos Aires Now": {
+   "de": "Buenos Aires heute",
+   "ex": "Buenos Aires 2020s"
+  },
+  "Khedivial Cairo": {
+   "de": "Khedivisches Kairo",
+   "ex": "Cairo 1900s"
+  },
+  "Protectorate Cairo": {
+   "de": "Kairo unter dem Protektorat",
+   "ex": "Cairo 1910s"
+  },
+  "Nahda Cairo": {
+   "de": "Kairo der Nahda",
+   "ex": "Cairo 1920s"
+  },
+  "Belle Époque on the Nile": {
+   "de": "Belle Époque am Nil",
+   "ex": "Cairo 1930s"
+  },
+  "Wartime Cairo": {
+   "de": "Kairo im Krieg",
+   "ex": "Cairo 1940s"
+  },
+  "Revolution Cairo": {
+   "de": "Kairo der Revolution",
+   "ex": "Cairo 1950s"
+  },
+  "Nasser's Cairo": {
+   "de": "Nassers Kairo",
+   "ex": "Cairo 1960s"
+  },
+  "Infitah": {
+   "de": "Infitah",
+   "ex": "Cairo 1970s"
+  },
+  "Mega-City": {
+   "de": "Megastadt",
+   "ex": "Cairo 1980s"
+  },
+  "Mahfouz's Cairo": {
+   "de": "Machfus' Kairo",
+   "ex": "Cairo 1990s"
+  },
+  "Satellite Cairo": {
+   "de": "Satelliten-Kairo",
+   "ex": "Cairo 2000s"
+  },
+  "Tahrir": {
+   "de": "Tahrir",
+   "ex": "Cairo 2010s"
+  },
+  "New Capital": {
+   "de": "Neue Hauptstadt",
+   "ex": "Cairo 2020s"
+  },
+  "The Pyramid Age": {
+   "de": "Das Zeitalter der Pyramiden",
+   "ex": "Cairo 2500 BC"
+  },
+  "The Age of Amarna": {
+   "de": "Die Amarnazeit",
+   "ex": "Luxor 1350 BC"
+  },
+  "Cleopatra's Alexandria": {
+   "de": "Kleopatras Alexandria",
+   "ex": "Alexandria 50 BC"
+  },
+  "Imperial Rome": {
+   "de": "Das kaiserliche Rom",
+   "ex": "Rome 100"
+  },
+  "Renaissance Rome": {
+   "de": "Rom der Renaissance",
+   "ex": "Rome 1500"
+  },
+  "Umbertine Rome": {
+   "de": "Umbertinisches Rom",
+   "ex": "Rome 1900s"
+  },
+  "Rome Between the Wars": {
+   "de": "Rom zwischen den Kriegen",
+   "ex": "Rome 1920s"
+  },
+  "La Dolce Vita": {
+   "de": "La Dolce Vita",
+   "ex": "Rome 1950s"
+  },
+  "Years of Lead": {
+   "de": "Die bleiernen Jahre",
+   "ex": "Rome 1970s"
+  },
+  "Jubilee Rome": {
+   "de": "Rom im Heiligen Jahr",
+   "ex": "Rome 1990s"
+  },
+  "The Golden Age": {
+   "de": "Das Goldene Zeitalter",
+   "ex": "Amsterdam 1650"
+  },
+  "Berlage's Amsterdam": {
+   "de": "Berlages Amsterdam",
+   "ex": "Amsterdam 1900s"
+  },
+  "The Amsterdam School": {
+   "de": "Die Amsterdamer Schule",
+   "ex": "Amsterdam 1920s"
+  },
+  "Rebuilding Amsterdam": {
+   "de": "Wiederaufbau",
+   "ex": "Amsterdam 1950s"
+  },
+  "Squatters & Bicycles": {
+   "de": "Hausbesetzer & Fahrräder",
+   "ex": "Amsterdam 1970s"
+  },
+  "Coffeeshops & Canals": {
+   "de": "Coffeeshops & Grachten",
+   "ex": "Amsterdam 1990s"
+  },
+  "Restoration Madrid": {
+   "de": "Madrid der Restauration",
+   "ex": "Madrid 1900s"
+  },
+  "Gran Vía": {
+   "de": "Gran Vía",
+   "ex": "Madrid 1920s"
+  },
+  "Franco's Madrid": {
+   "de": "Francos Madrid",
+   "ex": "Madrid 1950s"
+  },
+  "The Transition": {
+   "de": "Die Transición",
+   "ex": "Madrid 1970s"
+  },
+  "Madrid '92": {
+   "de": "Madrid '92",
+   "ex": "Madrid 1990s"
+  },
+  "Justinian's City": {
+   "de": "Justinians Stadt",
+   "ex": "Istanbul 550"
+  },
+  "Süleyman's Istanbul": {
+   "de": "Süleymans Istanbul",
+   "ex": "Istanbul 1550"
+  },
+  "Ottoman Constantinople": {
+   "de": "Osmanisches Konstantinopel",
+   "ex": "Istanbul 1900s"
+  },
+  "The Republic Begins": {
+   "de": "Die junge Republik",
+   "ex": "Istanbul 1920s"
+  },
+  "Beyoğlu Nights": {
+   "de": "Nächte in Beyoğlu",
+   "ex": "Istanbul 1950s"
+  },
+  "Arabesk": {
+   "de": "Arabesk",
+   "ex": "Istanbul 1970s"
+  },
+  "Bosphorus Boom": {
+   "de": "Boom am Bosporus",
+   "ex": "Istanbul 1990s"
+  },
+  "Art Nouveau Prague": {
+   "de": "Prag im Jugendstil",
+   "ex": "Prague 1900s"
+  },
+  "First Republic": {
+   "de": "Erste Republik",
+   "ex": "Prague 1920s"
+  },
+  "Stalinist Prague": {
+   "de": "Stalinistisches Prag",
+   "ex": "Prague 1950s"
+  },
+  "Normalization": {
+   "de": "Normalisierung",
+   "ex": "Prague 1970s"
+  },
+  "Velvet Prague": {
+   "de": "Samtenes Prag",
+   "ex": "Prague 1990s"
+  },
+  "Merchant Moscow": {
+   "de": "Kaufmannsmoskau",
+   "ex": "Moscow 1900s"
+  },
+  "Constructivist Moscow": {
+   "de": "Konstruktivistisches Moskau",
+   "ex": "Moscow 1920s"
+  },
+  "Stalin's Skyscrapers": {
+   "de": "Stalins Hochhäuser",
+   "ex": "Moscow 1950s"
+  },
+  "Brezhnev's Moscow": {
+   "de": "Breschnews Moskau",
+   "ex": "Moscow 1970s"
+  },
+  "The Wild Nineties": {
+   "de": "Die wilden Neunziger",
+   "ex": "Moscow 1990s"
+  },
+  "Provincial Bessarabia": {
+   "de": "Provinz Bessarabien",
+   "ex": "Chișinău 1900s"
+  },
+  "Romanian Chișinău": {
+   "de": "Rumänisches Chișinău",
+   "ex": "Chișinău 1920s"
+  },
+  "Soviet Kishinev": {
+   "de": "Sowjetisches Kischinjow",
+   "ex": "Chișinău 1950s"
+  },
+  "Boulevards & Blocks": {
+   "de": "Boulevards & Plattenbauten",
+   "ex": "Chișinău 1970s"
+  },
+  "Independent Moldova": {
+   "de": "Unabhängiges Moldau",
+   "ex": "Chișinău 1990s"
+  },
+  "Futurist Rome": {
+   "de": "Futuristisches Rom",
+   "ex": "Rome 1910s"
+  },
+  "Fascist Monuments": {
+   "de": "Faschistische Monumente",
+   "ex": "Rome 1930s"
+  },
+  "Open City": {
+   "de": "Offene Stadt",
+   "ex": "Rome 1940s"
+  },
+  "Cinecittà": {
+   "de": "Cinecittà",
+   "ex": "Rome 1960s"
+  },
+  "Craxi's Rome": {
+   "de": "Craxis Rom",
+   "ex": "Rome 1980s"
+  },
+  "Architects' Rome": {
+   "de": "Rom der Architekten",
+   "ex": "Rome 2000s"
+  },
+  "The Great Beauty": {
+   "de": "La grande bellezza",
+   "ex": "Rome 2010s"
+  },
+  "Rome Now": {
+   "de": "Rom heute",
+   "ex": "Rome 2020s"
+  },
+  "Neutral Amsterdam": {
+   "de": "Neutrales Amsterdam",
+   "ex": "Amsterdam 1910s"
+  },
+  "Crisis Years": {
+   "de": "Krisenjahre",
+   "ex": "Amsterdam 1930s"
+  },
+  "Occupation & Hunger Winter": {
+   "de": "Besatzung & Hungerwinter",
+   "ex": "Amsterdam 1940s"
+  },
+  "Provo": {
+   "de": "Provo",
+   "ex": "Amsterdam 1960s"
+  },
+  "Coronation Riots": {
+   "de": "Krönungskrawalle",
+   "ex": "Amsterdam 1980s"
+  },
+  "Eastern Docklands": {
+   "de": "Östliche Docklands",
+   "ex": "Amsterdam 2000s"
+  },
+  "Bicycle Capital": {
+   "de": "Fahrradhauptstadt",
+   "ex": "Amsterdam 2010s"
+  },
+  "Amsterdam Now": {
+   "de": "Amsterdam heute",
+   "ex": "Amsterdam 2020s"
+  },
+  "Belle Époque Madrid": {
+   "de": "Madrid der Belle Époque",
+   "ex": "Madrid 1910s"
+  },
+  "Republic & Siege": {
+   "de": "Republik & Belagerung",
+   "ex": "Madrid 1930s"
+  },
+  "Hunger Years": {
+   "de": "Hungerjahre",
+   "ex": "Madrid 1940s"
+  },
+  "Desarrollismo": {
+   "de": "Desarrollismo",
+   "ex": "Madrid 1960s"
+  },
+  "La Movida": {
+   "de": "La Movida",
+   "ex": "Madrid 1980s"
+  },
+  "Four Towers": {
+   "de": "Vier Türme",
+   "ex": "Madrid 2000s"
+  },
+  "15-M": {
+   "de": "15-M",
+   "ex": "Madrid 2010s"
+  },
+  "Madrid Now": {
+   "de": "Madrid heute",
+   "ex": "Madrid 2020s"
+  },
+  "Last Years of the Sultans": {
+   "de": "Letzte Jahre der Sultane",
+   "ex": "Istanbul 1910s"
+  },
+  "Republican Istanbul": {
+   "de": "Republikanisches Istanbul",
+   "ex": "Istanbul 1930s"
+  },
+  "Neutral Istanbul": {
+   "de": "Neutrales Istanbul",
+   "ex": "Istanbul 1940s"
+  },
+  "Istanbul Melancholy": {
+   "de": "Istanbuler Melancholie",
+   "ex": "Istanbul 1960s"
+  },
+  "Özal's Boom": {
+   "de": "Özals Boom",
+   "ex": "Istanbul 1980s"
+  },
+  "New Skyline": {
+   "de": "Neue Skyline",
+   "ex": "Istanbul 2000s"
+  },
+  "Gezi": {
+   "de": "Gezi",
+   "ex": "Istanbul 2010s"
+  },
+  "Istanbul Now": {
+   "de": "Istanbul heute",
+   "ex": "Istanbul 2020s"
+  },
+  "Kafka's Prague": {
+   "de": "Kafkas Prag",
+   "ex": "Prague 1910s"
+  },
+  "Functionalist Prague": {
+   "de": "Funktionalistisches Prag",
+   "ex": "Prague 1930s"
+  },
+  "Protectorate & Liberation": {
+   "de": "Protektorat & Befreiung",
+   "ex": "Prague 1940s"
+  },
+  "Prague Spring": {
+   "de": "Prager Frühling",
+   "ex": "Prague 1960s"
+  },
+  "Before the Velvet": {
+   "de": "Vor dem Samt",
+   "ex": "Prague 1980s"
+  },
+  "Prague Rediscovered": {
+   "de": "Wiederentdecktes Prag",
+   "ex": "Prague 2000s"
+  },
+  "Hipster Žižkov": {
+   "de": "Hipster-Žižkov",
+   "ex": "Prague 2010s"
+  },
+  "Prague Now": {
+   "de": "Prag heute",
+   "ex": "Prague 2020s"
+  },
+  "Silver Age Moscow": {
+   "de": "Moskau des Silbernen Zeitalters",
+   "ex": "Moscow 1910s"
+  },
+  "Metro & Purges": {
+   "de": "Metro & Säuberungen",
+   "ex": "Moscow 1930s"
+  },
+  "Moscow at War": {
+   "de": "Moskau im Krieg",
+   "ex": "Moscow 1940s"
+  },
+  "The Thaw": {
+   "de": "Tauwetter",
+   "ex": "Moscow 1960s"
+  },
+  "Perestroika": {
+   "de": "Perestroika",
+   "ex": "Moscow 1980s"
+  },
+  "Oil Boom Moscow": {
+   "de": "Ölboom-Moskau",
+   "ex": "Moscow 2000s"
+  },
+  "Moscow City Towers": {
+   "de": "Türme von Moskau-City",
+   "ex": "Moscow 2010s"
+  },
+  "Moscow Now": {
+   "de": "Moskau heute",
+   "ex": "Moscow 2020s"
+  },
+  "Bessarabian Kishinev": {
+   "de": "Bessarabisches Kischinjow",
+   "ex": "Chișinău 1910s"
+  },
+  "Interwar Chișinău": {
+   "de": "Chișinău zwischen den Kriegen",
+   "ex": "Chișinău 1930s"
+  },
+  "Khrushchev Blocks": {
+   "de": "Chruschtschow-Bauten",
+   "ex": "Chișinău 1960s"
+  },
+  "Singing Revolution": {
+   "de": "Singende Revolution",
+   "ex": "Chișinău 1980s"
+  },
+  "Moldova in Transition": {
+   "de": "Moldau im Wandel",
+   "ex": "Chișinău 2000s"
+  },
+  "Europe's Edge": {
+   "de": "Am Rand Europas",
+   "ex": "Chișinău 2010s"
+  },
+  "Chișinău Now": {
+   "de": "Chișinău heute",
+   "ex": "Chișinău 2020s"
+  },
+  "Enlightenment Berlin": {
+   "de": "Berlin der Aufklärung",
+   "ex": "Berlin 1800"
+  },
+  "Rudolfine Prague": {
+   "de": "Rudolfinisches Prag",
+   "ex": "Prague 1600"
+  },
+  "Before the Fire": {
+   "de": "Vor dem Brand",
+   "ex": "Moscow 1800"
+  },
+  "Velázquez's Madrid": {
+   "de": "Madrid des Velázquez",
+   "ex": "Madrid 1650"
+  },
+  "Gaslight New York": {
+   "de": "New York im Gaslicht",
+   "ex": "New York 1850"
+  },
+  "Rosas's Buenos Aires": {
+   "de": "Buenos Aires unter Rosas",
+   "ex": "Buenos Aires 1850"
+  },
+  "Pericles' Athens": {
+   "de": "Athen des Perikles",
+   "ex": "Athens 400 BC"
+  },
+  "Othonian Athens": {
+   "de": "Athen unter König Otto",
+   "ex": "Athens 1850"
+  },
+  "Royal Athens": {
+   "de": "Königliches Athen",
+   "ex": "Athens 1900s"
+  },
+  "Balkan Wars & Schism": {
+   "de": "Balkankriege & Spaltung",
+   "ex": "Athens 1910s"
+  },
+  "Refugees from Asia Minor": {
+   "de": "Flüchtlinge aus Kleinasien",
+   "ex": "Athens 1920s"
+  },
+  "The Metaxas Years": {
+   "de": "Die Metaxas-Jahre",
+   "ex": "Athens 1930s"
+  },
+  "Occupation & Famine": {
+   "de": "Besatzung & Hunger",
+   "ex": "Athens 1940s"
+  },
+  "Rebuilding Athens": {
+   "de": "Wiederaufbau Athens",
+   "ex": "Athens 1950s"
+  },
+  "Polykatoikia Boom": {
+   "de": "Polykatoikia-Boom",
+   "ex": "Athens 1960s"
+  },
+  "Junta & Metapolitefsi": {
+   "de": "Junta & Metapolitefsi",
+   "ex": "Athens 1970s"
+  },
+  "PASOK Athens": {
+   "de": "PASOK-Athen",
+   "ex": "Athens 1980s"
+  },
+  "Pre-Olympic Athens": {
+   "de": "Vor-olympisches Athen",
+   "ex": "Athens 1990s"
+  },
+  "Olympic Athens": {
+   "de": "Olympisches Athen",
+   "ex": "Athens 2000s"
+  },
+  "Crisis Athens": {
+   "de": "Athen in der Krise",
+   "ex": "Athens 2010s"
+  },
+  "Athens Now": {
+   "de": "Athen heute",
+   "ex": "Athens 2020s"
+  },
+  "Imperial Petersburg": {
+   "de": "Kaiserliches Petersburg",
+   "ex": "St. Petersburg 1800"
+  },
+  "Silver Age Petersburg": {
+   "de": "Petersburg im Silbernen Zeitalter",
+   "ex": "St. Petersburg 1900s"
+  },
+  "Petrograd in Revolution": {
+   "de": "Petrograd in der Revolution",
+   "ex": "St. Petersburg 1910s"
+  },
+  "Leningrad Avant-Garde": {
+   "de": "Leningrader Avantgarde",
+   "ex": "St. Petersburg 1920s"
+  },
+  "Kirov's Leningrad": {
+   "de": "Kirows Leningrad",
+   "ex": "St. Petersburg 1930s"
+  },
+  "The Siege": {
+   "de": "Die Blockade",
+   "ex": "St. Petersburg 1940s"
+  },
+  "Postwar Leningrad": {
+   "de": "Leningrad nach dem Krieg",
+   "ex": "St. Petersburg 1950s"
+  },
+  "Leningrad Thaw": {
+   "de": "Leningrader Tauwetter",
+   "ex": "St. Petersburg 1960s"
+  },
+  "Underground Leningrad": {
+   "de": "Leningrader Untergrund",
+   "ex": "St. Petersburg 1970s"
+  },
+  "Leningrad Rock": {
+   "de": "Leningrader Rock",
+   "ex": "St. Petersburg 1980s"
+  },
+  "Bandit Petersburg": {
+   "de": "Banditen-Petersburg",
+   "ex": "St. Petersburg 1990s"
+  },
+  "Tercentenary Petersburg": {
+   "de": "Petersburg zum 300.",
+   "ex": "St. Petersburg 2000s"
+  },
+  "White Nights & Lakhta": {
+   "de": "Weiße Nächte & Lachta",
+   "ex": "St. Petersburg 2010s"
+  },
+  "Petersburg Now": {
+   "de": "Petersburg heute",
+   "ex": "St. Petersburg 2020s"
+  },
+  "Treaty Port Shanghai": {
+   "de": "Vertragshafen Shanghai",
+   "ex": "Shanghai 1850"
+  },
+  "The Bund Rises": {
+   "de": "Der Bund entsteht",
+   "ex": "Shanghai 1900s"
+  },
+  "Republican Shanghai": {
+   "de": "Republikanisches Shanghai",
+   "ex": "Shanghai 1910s"
+  },
+  "Paris of the East": {
+   "de": "Paris des Ostens",
+   "ex": "Shanghai 1920s"
+  },
+  "Art Deco Shanghai": {
+   "de": "Art-déco-Shanghai",
+   "ex": "Shanghai 1930s"
+  },
+  "Occupied Shanghai": {
+   "de": "Besetztes Shanghai",
+   "ex": "Shanghai 1940s"
+  },
+  "People's Shanghai": {
+   "de": "Shanghai des Volkes",
+   "ex": "Shanghai 1950s"
+  },
+  "Cultural Revolution": {
+   "de": "Kulturrevolution",
+   "ex": "Shanghai 1960s"
+  },
+  "Mao Suits & Bicycles": {
+   "de": "Mao-Anzüge & Fahrräder",
+   "ex": "Shanghai 1970s"
+  },
+  "Opening Up": {
+   "de": "Öffnung",
+   "ex": "Shanghai 1980s"
+  },
+  "Pudong Rising": {
+   "de": "Pudong wächst",
+   "ex": "Shanghai 1990s"
+  },
+  "Expo Shanghai": {
+   "de": "Expo-Shanghai",
+   "ex": "Shanghai 2000s"
+  },
+  "Megacity": {
+   "de": "Megastadt",
+   "ex": "Shanghai 2010s"
+  },
+  "Shanghai Now": {
+   "de": "Shanghai heute",
+   "ex": "Shanghai 2020s"
+  },
+  "Company Bombay": {
+   "de": "Bombay der Kompanie",
+   "ex": "Mumbai 1850"
+  },
+  "Gothic Bombay": {
+   "de": "Gotisches Bombay",
+   "ex": "Mumbai 1900s"
+  },
+  "Gateway of India": {
+   "de": "Gateway of India",
+   "ex": "Mumbai 1910s"
+  },
+  "Swadeshi Bombay": {
+   "de": "Swadeshi-Bombay",
+   "ex": "Mumbai 1920s"
+  },
+  "Art Deco Bombay": {
+   "de": "Art-déco-Bombay",
+   "ex": "Mumbai 1930s"
+  },
+  "Quit India": {
+   "de": "Quit India",
+   "ex": "Mumbai 1940s"
+  },
+  "Golden Age of Hindi Film": {
+   "de": "Goldenes Zeitalter des Hindi-Films",
+   "ex": "Mumbai 1950s"
+  },
+  "Mill City": {
+   "de": "Stadt der Spinnereien",
+   "ex": "Mumbai 1960s"
+  },
+  "Angry Young Man": {
+   "de": "Angry Young Man",
+   "ex": "Mumbai 1970s"
+  },
+  "Mill Strikes": {
+   "de": "Streik in den Spinnereien",
+   "ex": "Mumbai 1980s"
+  },
+  "Becoming Mumbai": {
+   "de": "Aus Bombay wird Mumbai",
+   "ex": "Mumbai 1990s"
+  },
+  "Maximum City": {
+   "de": "Maximum City",
+   "ex": "Mumbai 2000s"
+  },
+  "Sea Link Mumbai": {
+   "de": "Mumbai der Sea Link",
+   "ex": "Mumbai 2010s"
+  },
+  "Mumbai Now": {
+   "de": "Mumbai heute",
+   "ex": "Mumbai 2020s"
+  },
+  "Tenochtitlan": {
+   "de": "Tenochtitlan",
+   "ex": "Mexico City 1500"
+  },
+  "Porfirian Mexico City": {
+   "de": "Mexiko-Stadt unter Porfirio Díaz",
+   "ex": "Mexico City 1900s"
+  },
+  "Revolution": {
+   "de": "Revolution",
+   "ex": "Mexico City 1910s"
+  },
+  "The Muralists": {
+   "de": "Die Muralisten",
+   "ex": "Mexico City 1920s"
+  },
+  "Cárdenas Years": {
+   "de": "Die Cárdenas-Jahre",
+   "ex": "Mexico City 1930s"
+  },
+  "Golden Age of Cinema": {
+   "de": "Goldenes Zeitalter des Kinos",
+   "ex": "Mexico City 1940s"
+  },
+  "University City": {
+   "de": "Ciudad Universitaria",
+   "ex": "Mexico City 1950s"
+  },
+  "Olympic Mexico": {
+   "de": "Olympisches Mexiko",
+   "ex": "Mexico City 1960s"
+  },
+  "The Metro Era": {
+   "de": "Die Metro-Ära",
+   "ex": "Mexico City 1970s"
+  },
+  "Earthquake": {
+   "de": "Das Erdbeben",
+   "ex": "Mexico City 1980s"
+  },
+  "NAFTA City": {
+   "de": "NAFTA-Stadt",
+   "ex": "Mexico City 1990s"
+  },
+  "Reforma Towers": {
+   "de": "Türme an der Reforma",
+   "ex": "Mexico City 2000s"
+  },
+  "CDMX": {
+   "de": "CDMX",
+   "ex": "Mexico City 2010s"
+  },
+  "Mexico City Now": {
+   "de": "Mexiko-Stadt heute",
+   "ex": "Mexico City 2020s"
+  },
+  "Imperial Rio": {
+   "de": "Kaiserliches Rio",
+   "ex": "Rio de Janeiro 1850"
+  },
+  "Pereira Passos": {
+   "de": "Pereira Passos",
+   "ex": "Rio de Janeiro 1900s"
+  },
+  "Belle Époque Rio": {
+   "de": "Rio der Belle Époque",
+   "ex": "Rio de Janeiro 1910s"
+  },
+  "Copacabana Palace": {
+   "de": "Copacabana Palace",
+   "ex": "Rio de Janeiro 1920s"
+  },
+  "Samba Schools": {
+   "de": "Sambaschulen",
+   "ex": "Rio de Janeiro 1930s"
+  },
+  "Carmen Miranda's Rio": {
+   "de": "Rio der Carmen Miranda",
+   "ex": "Rio de Janeiro 1940s"
+  },
+  "Bossa Nova": {
+   "de": "Bossa Nova",
+   "ex": "Rio de Janeiro 1950s"
+  },
+  "The Capital Moves": {
+   "de": "Die Hauptstadt zieht um",
+   "ex": "Rio de Janeiro 1960s"
+  },
+  "Disco & Dictatorship": {
+   "de": "Disco & Diktatur",
+   "ex": "Rio de Janeiro 1970s"
+  },
+  "Rock in Rio": {
+   "de": "Rock in Rio",
+   "ex": "Rio de Janeiro 1980s"
+  },
+  "Earth Summit Rio": {
+   "de": "Rio des Erdgipfels",
+   "ex": "Rio de Janeiro 1990s"
+  },
+  "Favela Funk": {
+   "de": "Favela-Funk",
+   "ex": "Rio de Janeiro 2000s"
+  },
+  "Olympic Rio": {
+   "de": "Olympisches Rio",
+   "ex": "Rio de Janeiro 2010s"
+  },
+  "Rio Now": {
+   "de": "Rio heute",
+   "ex": "Rio de Janeiro 2020s"
+  },
+  "Harun al-Rashid's Baghdad": {
+   "de": "Bagdad des Harun ar-Raschid",
+   "ex": "Baghdad 800"
+  }
+ },
+ "cities": [
+  "Paris",
+  "London",
+  "New York",
+  "Berlin",
+  "Vienna",
+  "Tokyo",
+  "Buenos Aires",
+  "Cairo",
+  "Luxor",
+  "Alexandria",
+  "Rome",
+  "Amsterdam",
+  "Madrid",
+  "Istanbul",
+  "Prague",
+  "Moscow",
+  "Chișinău",
+  "Athens",
+  "St. Petersburg",
+  "Shanghai",
+  "Mumbai",
+  "Mexico City",
+  "Rio de Janeiro",
+  "Baghdad",
+  "Edo",
+  "Memphis",
+  "Thebes",
+  "Roma",
+  "Constantinople",
+  "Kishinev",
+  "Petrograd",
+  "Leningrad",
+  "Bombay",
+  "Tenochtitlan"
+ ]
+}

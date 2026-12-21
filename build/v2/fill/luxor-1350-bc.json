@@ -1,0 +1,10 @@
+{
+  "people": ["File:British Museum - Room 61 (21367344445).jpg", "File:Theban region, Deir el-Medina, TT1, tomb of Sennedjem, 1905-1914, photo 6 of 9 - Archivio fotografico Museo Egizio, Turin C00079.jpg", "File:British Museum 2024-10-03zzf.jpg"],
+  "street": ["File:Deir el-Medina, Luxor, Egipto, 2022-04-03, DD 18.jpg"],
+  "building": ["File:1550 bis 1070 v. Chr. ca. wurde der Tempel von Luxor erbaut. 01.jpg", "File:Templo de Karnak, Luxor, Egipto, 2022-04-03, DD 148.jpg", "File:Colossi of Memnon May 2015 2.JPG"],
+  "canvas": ["File:Tomb of Nebamun.jpg", "File:TombofNebamunCat.jpg", "File:Relief Amarna Period.jpg"],
+  "interior": ["File:Deir el-Medina-08-Grab 1-Sennedjem-18.-20.Dyn-1982-gje.jpg", "File:By ovedc - Tomb of Menna - 10.jpg", "File:Luxor, Egypt, Karnak, Great Hypostyle Hall.jpg"],
+  "book": ["File:Book of the Dead of Kha, papyrus - Museo Egizio, Turin S 8316-03 S8438 p13.jpg|Book of the Dead", "File:El pesado del corazón en el Papiro de Hunefer.jpg|Papyrus of Hunefer", "File:Five Amarna letters on display at the British Museum, LondonA.jpg|Amarna letters"],
+  "famous": ["File:GD-EG-Caire-Musée061.JPG|Akhenaten", "File:Nofretete Neues Museum.jpg|Nefertiti", "File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg|Tutankhamun"],
+  "notes": "street is only an aerial view of the Deir el-Medina workers' village ruins; Hunefer papyrus is c.1300 BC (slightly later)"
+}

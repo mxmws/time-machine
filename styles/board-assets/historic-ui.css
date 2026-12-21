@@ -1,0 +1,270 @@
+/* Historic instrument and printed work surface. Geometry stays shared with the board. */
+:root[data-historic] #navs .nav .body {
+  color:var(--fg,#f8eaca); background:var(--bg,var(--sign));
+  border:var(--bd2,1px solid var(--trim)); border-radius:var(--rad,.28em);
+  box-shadow:var(--sh,0 3px 8px #1118); gap:.56em; padding:.52em .82em;
+  font-family:var(--af,var(--sign-font)); text-shadow:none;
+  filter:drop-shadow(0 3px 4px #070d164f);
+}
+:root[data-historic] #navs .nav .t {
+  color:inherit; font-family:var(--af,var(--sign-font)); line-height:1.04;
+  letter-spacing:normal; text-transform:none; font-weight:500;
+}
+:root[data-historic] #navs .nav .t small {
+  color:inherit; font-family:var(--sf,var(--ui)); font-weight:500;
+  letter-spacing:.03em; opacity:.87; margin-top:.26em;
+}
+:root[data-historic] #navs .nav .t .alt {
+  display:block; font-size:.74em; line-height:1.03; unicode-bidi:plaintext;
+}
+:root[data-historic] #navs .nav .head {
+  width:1.34em; height:1.34em; color:var(--hc,currentColor); border-radius:0;
+}
+:root[data-historic] #navs .nav .head::before {
+  width:95%; height:95%; background:currentColor;
+  clip-path:var(--hp,polygon(0 34%,55% 34%,55% 7%,100% 50%,55% 93%,55% 66%,0 66%));
+}
+:root[data-historic] #navs .nav.hg .head { width:auto; height:auto; font-size:1.15em }
+:root[data-historic] #navs .nav.hg .head::before {
+  content:var(--glyph,"☞"); width:auto; height:auto; background:none; clip-path:none;
+}
+:root[data-historic] #navs .nav.jump .body { outline-color:currentColor; outline-offset:-.21em }
+:root[data-historic] #navs .nav .tj {
+  color:var(--fg); background:var(--bg); box-shadow:0 2px 6px #09111a61;
+}
+@media (max-width:760px),(max-height:490px) {
+  :root[data-historic] #navs .nav .t .alt { display:none }
+  :root[data-historic] #navs .nav .body { gap:.47em; padding:.46em .62em }
+}
+
+:root[data-historic] .machine {
+  --period-drum:var(--drum,#2d333e); --period-color:var(--dcol,#fcf0cf);
+  --period-font:var(--dfont,Marcellus); --period-glow:var(--dglow,none); --period-shade:var(--shade,.3);
+  --flank-ink:var(--ltc,#e9e1d2); --flank-date:var(--lta,#e8cd90);
+  --flank-bg:color-mix(in srgb,var(--inked),#131c24 20%);
+  --flank-edge:var(--trim,#c2a371); --flank-radius:var(--sign-shape,.3em);
+}
+:root[data-historic] .machine::before { background:none; box-shadow:none }
+:root[data-historic] .machine .lever {
+  background:var(--flank-bg); color:var(--flank-ink); border-radius:var(--flank-radius);
+  box-shadow:inset 0 0 0 1px var(--flank-edge),0 3px 7px #1415146b;
+  text-shadow:none; padding:.34em .59em;
+}
+:root[data-historic] .machine .lever .lt small { font-family:var(--ltf,var(--ui)) }
+:root[data-historic] .machine .lever .lt b {
+  color:var(--flank-date); font-family:var(--ltbf,var(--ltf,var(--text))); font-variant-numeric:tabular-nums;
+}
+:root[data-historic] .machine .stick i { background:var(--stick,#ba9667) }
+:root[data-historic] .machine .stick i::before { background:var(--knob,#bd945b) }
+:root[data-historic] .machine .stick::after { background:var(--base,#5b4b37); box-shadow:none }
+:root[data-historic] .dial .odo:is(.m-roll,.m-ink,.m-carve,.m-type,.m-led,.m-lcd,.m-flap,.m-slide,.m-fade) {
+  --dfont:var(--period-font); --dcol:var(--period-color); --drum:var(--period-drum);
+  --shade:var(--period-shade); --dglow:var(--period-glow);
+  border:0; border-radius:var(--dial-r,.32em); background:var(--dial,#171b21);
+  box-shadow:inset 0 1px 5px #0005,var(--ring,0 0 0 2px var(--flank-edge)),0 5px 13px #1317187b;
+}
+:root[data-historic] .dial .odo .d { background:var(--drum) }
+:root[data-historic] .dial .odo .d::before { opacity:var(--shade) }
+:root[data-historic] .dial .odo .strip span,
+:root[data-historic] .dial .odo .sfx {
+  font-family:var(--dfont); color:var(--dcol); text-shadow:var(--dglow);
+}
+:root[data-historic] .dial .odo .sfx:not(:empty) {
+  background:var(--period-drum); align-self:center;
+  margin-left:.15em; padding:.15em .24em; border-radius:.18em;
+}
+
+:root:is([data-historic=faience],[data-historic=marble],[data-historic=mosaic],[data-historic=vellum],[data-historic=bistre],[data-historic=codex],[data-historic=woodblock],[data-historic=leather]) {
+  & .machine .lever .stick { display:none }
+  & .machine .lever { padding:.51em .81em }
+  & .dial .odo { gap:.08em }
+}
+:root[data-historic=faience] {
+  & #navs .nav .body, & .machine .lever {
+    background:linear-gradient(180deg,#266b85,#10405b); color:#f9e3b2;
+    border:2px solid #b89a58; box-shadow:inset 0 0 0 2px #163c55,inset 0 0 0 3px #75aeae,0 3px 8px #1117;
+  }
+  & .machine { --flank-date:#f9df9e; --period-font:Cinzel,Georgia,serif }
+  & .dial .odo { background:linear-gradient(#ddc9a0,#baa274); border-radius:.18em }
+}
+:root[data-historic=marble] {
+  & .machine { --flank-bg:#e7dbc8; --flank-ink:#412420; --flank-date:#612e2a; --flank-edge:#9f654d }
+  & .dial .odo { background:#ded4bd; box-shadow:0 0 0 2px #805143,0 3px 7px #16120d7d }
+}
+:root[data-historic=bistre] {
+  & .machine { --flank-bg:#ac804d; --flank-ink:#2a2216; --flank-date:#26190d; --flank-edge:#8f6633;
+    --period-font:"Della Respira",Georgia,serif; --period-color:#32302a; --period-drum:#eee1b9 }
+  & .dial .odo { background:#ddd0a4; box-shadow:0 0 0 1px #9f732f,0 0 0 4px #382819,0 3px 7px #08080ca8 }
+  & #navs .nav .body {
+    --af:"Della Respira","Amiri",serif; --hc:#e1c683; color:#f5e1b4; background:radial-gradient(ellipse at 30% 0%,#765328,#3e2918);
+    box-shadow:inset 0 0 0 1px #b58b46,inset 0 0 0 3px #57391c;
+  }
+}
+:root[data-historic=woodblock] {
+  & .machine {
+    --flank-bg:#eee0bc; --flank-ink:#203048; --flank-date:#25304a; --flank-edge:#303e58;
+    --period-drum:#eddfbd; --period-color:#242a3d; --period-font:"Shippori Mincho","Noto Serif",serif;
+  }
+  & .dial .odo { background:#dccc9f; box-shadow:0 0 0 2px #2c3554,0 3px 9px #1118; border-radius:0 }
+  & #navs .nav .body {
+    --af:"Shippori Mincho","Noto Serif",serif; --hc:#923d37; color:#273047;
+    background:#e9dcb7; border:1px solid #3e4c71; border-radius:0; box-shadow:inset 0 0 0 2px #d5c695;
+  }
+}
+:root[data-historic=rubric] {
+  & .machine { --flank-bg:#783e36; --flank-date:#f4dba3; --flank-edge:#b78c52;
+    --period-drum:#e7d0a5; --period-color:#4b3023; --period-font:Marcellus,Georgia,serif }
+  & .machine .lever .stick { display:none }
+  & .dial .odo { background:#a9684e; box-shadow:0 0 0 2px #a77a4f,0 3px 7px #14101595 }
+  & #navs .nav .body { --af:Marcellus,serif; --hc:#9e4b38; color:#4b3023; background:#eacda0;
+    border:2px solid #9a5743; box-shadow:inset 0 0 0 2px #d5ab7d }
+}
+:root[data-historic=woven-band] {
+  & .machine { --flank-bg:#63322a; --flank-date:#f4d89a; --flank-edge:#c28d50 }
+  & #navs .nav .body { --af:Marcellus,serif; --hc:#edba6d; color:#ffdfab; background:#673527; border:2px double #c89351 }
+}
+:root[data-historic=codex] {
+  & .machine { --flank-bg:#303c34; --flank-ink:#f4dfae; --flank-date:#f7d17e;
+    --period-drum:#eed4a3; --period-color:#604034; --period-font:Marcellus,Georgia,serif }
+  & #navs .nav .body { background:#344c41; color:#ffdf9a; border:2px double #c19a60; border-radius:.1em; --hc:#e7ac60 }
+}
+:root[data-historic=metro-iron] {
+  & .machine { --flank-bg:#31513d; --flank-ink:#f0e3c2; --flank-date:#fff1ce; --flank-edge:#aa975c; --flank-radius:1em .77em .3em .3em }
+}
+:root[data-historic=blue-enamel] {
+  & .machine { --flank-bg:#152c5e; --flank-date:#fff7e2; --flank-edge:#efdbbf; --flank-radius:.37em }
+}
+:root[data-historic=ink-enamel] {
+  & .machine { --flank-bg:#ede3c6; --flank-ink:#233544; --flank-date:#8d3c36;
+    --flank-edge:#58616b; --period-font:"Shippori Mincho",Georgia,serif;
+    --period-color:#1d3046; --period-drum:#f3ebd5 }
+  & #navs .nav .body { --af:"Shippori Mincho",Georgia,serif; --hc:#913c38; color:#2b3c52; background:#e9dfc2; border:1px solid #6f7372; border-radius:.42em }
+}
+:root[data-historic=copper-enamel] {
+  & .machine { --flank-bg:#234b4d; --flank-edge:#c28c54; --flank-date:#ffe7b0 }
+  & #navs .nav .body { background:#234f50; color:#ffe7b0; border:2px solid #b9844e; --af:"Amiri",Marcellus,serif }
+}
+:root[data-historic=lacquer] {
+  & .machine { --flank-bg:#141616; --flank-date:#f7db9a; --flank-edge:#bd9b50; --flank-radius:.08em }
+  & .machine .lever { box-shadow:inset 0 0 0 1px #caa24f,inset 0 0 0 3px #151719,inset 0 0 0 4px #917140,0 5px 7px #0e0e2170 }
+}
+:root[data-historic=letterpress] {
+  & .machine { --flank-bg:#d7c9a7; --flank-ink:#3b3024; --flank-date:#772e23; --flank-edge:#3c392c; --flank-radius:.06em }
+  & #navs .nav .body { box-shadow:0 2px 5px #090e166c; filter:none }
+}
+:root[data-historic=rio-print] {
+  & .machine { --flank-bg:#e7d9a8; --flank-date:#194e53; --flank-ink:#234c4e; --flank-edge:#32836d; --flank-radius:.44em;
+    --period-drum:#e7dfb9; --period-color:#1b5253; --period-font:"Josefin Sans",Arial,sans-serif }
+  & .dial .odo { background:#e1cc8b; box-shadow:0 0 0 2px #267e69,0 0 0 5px #e4d49b,0 5px 9px #343d285d }
+  & #navs .nav .body { --af:"Josefin Sans",Arial,sans-serif; --hc:#9e3b35; color:#123e44; background:#e8dcb3; border:1px solid #297b66; box-shadow:0 3px 0 #297b66 }
+}
+:root:is([data-historic=translucent],[data-historic=wayfinding],[data-historic=vector],[data-historic=flat]) {
+  & .machine .lever .stick { display:none }
+  & .machine .lever { padding:.45em .78em }
+}
+:root[data-historic=wayfinding] {
+  & .machine { --flank-bg:#2c3457; --flank-edge:#9fd4c7; --flank-date:#f4ffed }
+  & #navs .nav .body { color:#eff6e7; background:#29385e; border:1px solid #70b9ae; --af:Jost,Arial,sans-serif; --hc:#b7e5cd }
+}
+
+/* The inherited map colors, frame and label face belong to the same period as the controls. */
+:root[data-historic] .board .map { border-color:var(--frame,var(--trim)); rotate:0deg }
+:root[data-historic] .board .map .mlb { font-family:var(--mfont,var(--ui)); letter-spacing:0 }
+:root[data-historic] .board[data-finish=bistre] .map {
+  --sea:#b59a68; --land:#e5d7a8; --ink:#492f1c; --halo:#eee2b6; --dot:#654b35;
+  --here:#852b2b; --coast:#775733; --frame:#9f793f; --mfont:"Della Respira",Georgia,serif;
+}
+:root[data-historic] .board[data-finish=woodblock] .map {
+  --sea:#2b466e; --land:#e6d9aa; --coast:#564b45; --frame:#414260;
+  --ink:#eee9c9; --halo:#2b466e; --dot:#523c41; --here:#b84f39; --mfont:"Shippori Mincho",serif;
+}
+:root[data-historic] .board[data-finish=rio-print] .map {
+  --sea:#79aea5; --land:#f2e7b9; --coast:#539382; --frame:#ebdb9e; --dot:#2e5e58; --here:#ab4d37; --mfont:"Josefin Sans",sans-serif;
+}
+:root[data-historic] .board[data-finish=codex] .map {
+  --sea:#37746d; --land:#e6c891; --coast:#80553f; --ink:#58412a; --halo:#f2d5a5;
+  --dot:#493924; --here:#b94532; --frame:#986446;
+}
+
+/* Place-specific ornamental printing under the photographs, above the grain. */
+.setting[data-finish] .historic-finish {
+  position:absolute; inset:0; pointer-events:none; opacity:.19;
+  background:var(--old-patina,none); mix-blend-mode:soft-light;
+}
+.setting[data-finish] .historic-finish::before {
+  content:""; position:absolute; inset:0; background:var(--old-city-cloth,none) center/84px auto repeat;
+  mask-image:radial-gradient(ellipse at 50% 48%,transparent 28%,#0007 60%,#000 102%);
+  opacity:.26;
+}
+.setting[data-finish] .historic-finish .motif {
+  position:absolute; inset:0; width:100%; height:100%; display:block; opacity:.73; pointer-events:none;
+}
+.setting[data-finish=lacquer] .material {
+  background:linear-gradient(142deg,color-mix(in srgb,var(--desk-surface),#60503d 14%),var(--desk-surface) 44%,color-mix(in srgb,var(--desk-surface),#12191e 17%));
+}
+.setting[data-finish=bistre] .material {
+  background:linear-gradient(132deg,color-mix(in srgb,var(--desk-surface),#785435 21%),var(--desk-surface) 48%,color-mix(in srgb,var(--desk-surface),#253132 16%));
+}
+.setting[data-finish=woodblock] .material {
+  background:linear-gradient(140deg,color-mix(in srgb,var(--desk-surface),#544e5c 22%),color-mix(in srgb,var(--desk-surface),#223858 25%) 58%,color-mix(in srgb,var(--desk-surface),#172647 36%));
+}
+.setting[data-finish] .rules::before {
+  content:""; position:absolute; inset:0; opacity:.42;
+  background:linear-gradient(var(--city-tone) 0 0) 0 0 / 19px 2px no-repeat,
+             linear-gradient(var(--city-tone) 0 0) 0 0 / 2px 19px no-repeat,
+             linear-gradient(var(--city-tone) 0 0) 100% 100% / 19px 2px no-repeat,
+             linear-gradient(var(--city-tone) 0 0) 100% 100% / 2px 19px no-repeat;
+}
+.setting[data-finish=faience] .rules {
+  border-style:solid; border-width:1px 0;
+  background:linear-gradient(90deg,transparent 11%,#d1a84c84 19% 23%,#a32e2a65 23% 26%,#5fabc56d 26% 32%,transparent 42%) 0 top / 100% 5px no-repeat;
+}
+.setting[data-finish=faience] .historic-finish::after {
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 9px,#5fb8b15e 9px 22px,#cba85b72 22px 24px,#8d46363d 24px 35px) 0 100% / 100% 1.8% no-repeat;
+}
+.setting[data-finish=marble] .historic-finish::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(114deg,transparent 3% 6%,#ae765557 7%,transparent 7.6% 14%,#f3d9b046 15.3%,transparent 15.8%),
+      linear-gradient(63deg,transparent 72%,#ccb49365 73%,transparent 74.4% 91%,#d1a88846 91.8%,transparent 92.4%);
+}
+.setting[data-finish=bistre] .historic-finish::after {
+  content:""; position:absolute; inset:0; opacity:.30;
+  background:url(../voyage/patterns/stars.svg) left bottom / 144px auto repeat;
+  mask-image:radial-gradient(ellipse at 50% 46%,transparent 25%,#0007 68%,black 100%);
+}
+.setting[data-finish=codex] .rules {
+  clip-path:none; outline:0; border-style:double; border-width:4px;
+  inset:5.7% 3.2%; border-color:#c3a25d63;
+}
+.setting[data-finish=woodblock] .rules {
+  inset:4.7% 3.3%; border-width:1px 0; border-color:#c7c5a065; outline:0;
+  background:linear-gradient(90deg,transparent,#a8715657 20% 60%,transparent) 0 100% / 100% 5px no-repeat;
+}
+.setting[data-finish=woodblock] .historic-finish::after {
+  content:""; position:absolute; inset:0; opacity:.32;
+  background:url(../voyage/patterns/fan-arcs.svg) left bottom / 156px auto repeat;
+  mask-image:linear-gradient(135deg,#000 0%,transparent 39%,transparent 70%,black 107%);
+}
+.setting[data-finish=rubric] .rules { border-width:3px 0; border-style:double; border-color:#cb91556b; outline:0 }
+.setting[data-finish=woven-band] .historic-finish::after {
+  content:""; position:absolute; inset:0;
+  background:var(--city-pattern) left bottom / 100px auto repeat-x;
+  mask-image:linear-gradient(transparent 89%,#000 100%);
+}
+.setting[data-finish=lacquer] .rules {
+  outline:3px double #dac08057; outline-offset:8px;
+  border-color:#d0ad606d;
+}
+.setting[data-finish=letterpress] .rules { outline:0; border-style:dashed; border-color:#cbb7824b }
+.setting[data-finish=rio-print] .historic-finish::after {
+  content:""; position:absolute; inset:0; opacity:.23;
+  background:linear-gradient(90deg,#2c8887 0 13%,transparent 13% 51%,#eac576 51% 67%,transparent 67%) 0 0 / 100% 1.15% no-repeat,
+    linear-gradient(90deg,transparent 0 65%,#578b77 65% 83%,#dd7956 83% 86%,transparent 86%) 0 100% / 100% 1.4% no-repeat;
+}
+.setting[data-finish=translucent] .rules { border-radius:18px; border-color:#e4edf466; outline:0 }
+.setting:is([data-finish=flat],[data-finish=vector]) .rules { border-radius:8px; border-color:#bfd2ce66; outline:0 }
+@media (max-width:620px) {
+  .setting[data-finish] .historic-finish { opacity:.14 }
+  .setting[data-finish] .rules::before { opacity:.26 }
+}

@@ -1,0 +1,17 @@
+{
+  "street": [
+    "File:Doma-laukums-(Riga)01(js).jpg",
+    "File:Doma-laukums-(Riga)03(js).jpg",
+    "File:Doma-laukums-(Riga)02(js).jpg"
+  ],
+  "canvas": [
+    "File:Commemorative medal. Latvian Soviet Socialist Republic.png",
+    "File:Riga-metro-station-central.jpg",
+    "File:Medal. Gorky Bridge. Riga. Obverse.png"
+  ],
+  "famous": [
+    "File:Mikhail Tal 1982.jpg|Mikhail Tal",
+    "File:Flickr - Saeima - 9.Saeimas deputāts Raimonds Pauls.jpg|Raimonds Pauls"
+  ],
+  "notes": "canvas = medals and unbuilt metro designs; no people/building/interior/book"
+}

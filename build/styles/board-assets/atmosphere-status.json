@@ -1,0 +1,21 @@
+{
+  "models": {
+    "city": "claude-sonnet-5-5",
+    "scene": "claude-haiku-5-5",
+    "anchor": "claude-sonnet-5-5"
+  },
+  "state": "complete",
+  "saved": {
+    "city": 149,
+    "scene": 1614,
+    "anchor": 32
+  },
+  "totals": {
+    "city": 149,
+    "scene": 1614,
+    "anchor": 32
+  },
+  "active": [],
+  "attempts": {},
+  "pause_epoch": 0
+}

@@ -1,0 +1,284 @@
+:root[data-atmosphere], .setting[data-lighting] {
+  --desk-object-tone:saturate(.55) contrast(.88) brightness(.76);
+}
+:root[data-atmosphere=day], .setting:is([data-lighting=C],[data-lighting=D]) {
+  --desk-object-tone:saturate(.58) contrast(.73) brightness(1.05);
+}
+#featured-prop {
+  --prop-display:clamp(44px,calc(var(--desk-unit) * var(--prop-span,150) * var(--prop-size,1) * .86),min(39dvh,540px));
+  --prop-inset:max(calc(var(--prop-display) * -.23),calc((var(--desk-gutter,144px) - var(--prop-display)) * .42));
+  position:absolute; z-index:0; top:var(--prop-height,48%); left:var(--prop-inset);
+  width:var(--prop-display); aspect-ratio:1; margin:0; padding:0;
+  transform:translateY(-50%); background:transparent; color:inherit; border:0;
+  pointer-events:none; display:grid; place-items:center;
+}
+#featured-prop[data-side=right] { left:auto; right:var(--prop-inset) }
+#featured-prop[hidden] { display:none }
+#featured-prop img {
+  display:block; width:100%; height:100%; object-fit:contain; pointer-events:none;
+  rotate:var(--prop-turn,0deg);
+  filter:var(--desk-object-tone,brightness(1)) drop-shadow(1px 2px 3px #06090a62);
+}
+:root[data-atmosphere] .board-wrap { overflow:clip }
+:root[data-atmosphere] .board-wrap .board { z-index:1; pointer-events:none }
+:root[data-atmosphere]:not(.sailing) #board :is(.piece,.map) { pointer-events:auto }
+
+:root[data-atmosphere] .board:not(.tall) { width:min(79cqw,160cqh,2640px) }
+:root[data-atmosphere] { --desk-unit:calc(100dvh / 360) }
+:root[data-atmosphere] .voyage {
+  --u:var(--desk-unit);
+  --layout-u:calc(var(--desk-gutter,144px) / 148);
+}
+.setting[data-lighting] { --desk-surface:color-mix(in srgb,var(--surface) 77%,#292b30) }
+.setting:is([data-lighting=C],[data-lighting=D]) { --desk-surface:color-mix(in srgb,var(--surface) 70%,#bdb8ac) }
+.setting[data-lighting] .decor { inset-inline:0 }
+.setting[data-lighting] .decor img { translate:var(--object-x,0px) var(--object-y,0px) }
+.setting[data-lighting] .decor img[data-placed=false] { visibility:hidden }
+.setting[data-lighting] .decor img[data-flat=false] { z-index:1 }
+.setting[data-lighting].leaving .decor { visibility:hidden }
+.setting[data-lighting] .material {
+  background:linear-gradient(138deg,color-mix(in srgb,var(--desk-surface),var(--sun) 5%) 2%,var(--desk-surface) 30% 68%,
+    color-mix(in srgb,var(--desk-surface),var(--ambient-ink) 19%) 100%);
+}
+.setting[data-lighting] .sunlight {
+  --inner-glow:54%; --middle-glow:16%; --far-glow:7%;
+  opacity:calc(var(--light) * .46);
+  background:
+    radial-gradient(ellipse 66% 80% at var(--at) var(--light-y,8%),
+      color-mix(in srgb,var(--sun) var(--inner-glow),transparent),
+      color-mix(in srgb,var(--sun) var(--middle-glow),transparent) 46%,transparent 84%),
+    radial-gradient(ellipse 38% 52% at calc(100% - var(--at)) 82%,
+      color-mix(in srgb,var(--city-tone) var(--far-glow),transparent),transparent 90%);
+}
+.setting[data-lighting] .sunlight::after {
+  content:""; position:absolute; inset:-4%;
+  opacity:.09; filter:blur(7px);
+  background:linear-gradient(var(--beam-angle,126deg),transparent 19%,
+    color-mix(in srgb,var(--sun) 48%,transparent) 23%,transparent 43%,transparent 47%,
+    color-mix(in srgb,var(--sun) 38%,transparent) 52%,transparent 65%);
+  mask-image:radial-gradient(ellipse 60% 83% at var(--at) var(--light-y),black,transparent 90%);
+}
+.setting[data-lighting=A] .sunlight { --inner-glow:51%; --middle-glow:11% }
+.setting[data-lighting=B] .sunlight { --inner-glow:28%; --middle-glow:9%; --far-glow:15% }
+.setting[data-lighting=C] .sunlight { --inner-glow:78%; --middle-glow:33%; --far-glow:9% }
+.setting[data-lighting=D] .sunlight { --inner-glow:68%; --middle-glow:28%; --far-glow:13% }
+.setting[data-lighting=E] .sunlight { --inner-glow:37%; --middle-glow:20%; --far-glow:12% }
+.setting[data-lighting=F] .sunlight { --inner-glow:44%; --middle-glow:15%; --far-glow:19% }
+.setting:is([data-lighting=B],[data-lighting=E]) .sunlight::after { opacity:.06 }
+.setting:is([data-lighting=C],[data-lighting=D]) .sunlight::after { opacity:.12 }
+.setting[data-lighting] .pattern {
+  opacity:min(.085,calc(.21 * var(--relief))); mix-blend-mode:soft-light;
+  mask-image:radial-gradient(ellipse at 50% 46%,#0007 12%,#000b 68%,#000 100%);
+}
+.setting[data-fabric=fan-arcs] .pattern { background-image:url(../voyage/patterns/fan-arcs.svg); background-size:87px auto }
+.setting[data-fabric=vine-curls] .pattern { background-image:url(../voyage/patterns/vine-curls.svg); background-size:106px auto }
+.setting[data-fabric=inlay-dots] .pattern { background-image:url(../voyage/patterns/inlay-dots.svg); background-size:69px auto }
+.setting[data-fabric=step-diamonds] .pattern { background-image:url(../voyage/patterns/step-diamonds.svg); background-size:109px auto }
+.setting[data-fabric=scallop-stitch] .pattern { background-image:url(../voyage/patterns/scallop-stitch.svg); background-size:73px auto }
+.setting[data-fabric=woven-checks] .pattern { background-image:url(../voyage/patterns/woven-checks.svg); background-size:62px auto }
+.setting[data-fabric=book-ribs] .pattern { background-image:url(../voyage/patterns/book-ribs.svg); background-size:92px auto }
+.setting[data-fabric=woven-ribbons] .pattern { background-image:url(../voyage/patterns/woven-ribbons.svg); background-size:101px auto }
+.setting:is([data-lighting=C],[data-lighting=D]) .pattern { mix-blend-mode:multiply; filter:brightness(.38) sepia(.33) }
+.setting[data-lighting] .runner {
+  z-index:1; pointer-events:none; inset:auto -9% -14% auto; width:clamp(245px,34vw,840px); height:69%;
+  transform:rotate(-18deg); transform-origin:bottom right;
+  background:
+    linear-gradient(98deg,#030a1c00,#030a1c2a 3%,#030a1c00 6% 93%,#0d142854 99%),
+    var(--city-pattern) center/61px auto repeat,
+    linear-gradient(155deg,var(--city-tone),var(--ambient-ink) 70%);
+  box-shadow:0 10px 24px #040b13b8,inset 0 0 0 1px #e8c99566,inset 0 0 0 4px #242b333b;
+  opacity:.07; mask-image:radial-gradient(ellipse 96% 95% at 86% 89%,black 37%,transparent 100%);
+}
+.setting[data-arrangement="2"] .runner {
+  inset:10% auto -20% -16%; transform:rotate(12deg); transform-origin:top left;
+  mask-image:radial-gradient(ellipse 96% 95% at 26% 50%,black 40%,transparent 100%);
+}
+.setting[data-arrangement="3"] .runner {
+  inset:-26% -12% auto auto; transform:rotate(18deg);
+  mask-image:radial-gradient(ellipse 96% 95% at 93% 20%,black 30%,transparent 100%);
+}
+.setting[data-arrangement="4"] .runner {
+  inset:auto -6% -33% -6%; width:auto; height:59%; transform:rotate(5deg); transform-origin:bottom left;
+  mask-image:linear-gradient(transparent 8%,black 66%);
+}
+.setting:is([data-lighting=C],[data-lighting=D]) .runner { opacity:.05; mix-blend-mode:multiply }
+.setting[data-lighting] .shade {
+  background:radial-gradient(ellipse 70% 76% at var(--at) 38%,transparent 45%,#080d1729 78%,#070d1d9e 122%);
+}
+.setting:is([data-lighting=C],[data-lighting=D]) .shade {
+  background:radial-gradient(ellipse 88% 94% at var(--at) 30%,transparent 41%,#3825163a 84%,#35241670 122%);
+}
+.setting[data-lighting] .material::after { opacity:.05; mix-blend-mode:multiply }
+.setting[data-lighting] .rules { inset:4.7% 3.1%; outline-offset:8px; opacity:.30 }
+.setting:is([data-lighting=C],[data-lighting=D]) .rules {
+  border-color:#564d3b4f; outline-color:#83674124;
+}
+.setting:is([data-lighting=C],[data-lighting=D]) .rules::after { mix-blend-mode:multiply; opacity:.2 }
+
+.board[data-daylight=true] .title :is(.place,.local,.sub,.year) {
+  color:var(--title-ink); text-shadow:0 1px 3px #f7e4c78c;
+}
+.board[data-daylight=true] .title .year { color:var(--title-gold) }
+.board[data-daylight=true] .title .year::before,
+.board[data-daylight=true] .title .year::after { filter:brightness(.56) saturate(.72) }
+:root[data-desk-era] .board[data-daylight=true] .pile:not(.cover,.cameo) .paper::after {
+  inset:-1px auto auto 36%; width:28%; height:1cqw;
+  background:repeating-linear-gradient(90deg,#bd9a5460 0 1px,#dbc078af 1px 3px);
+  transform:rotate(-3deg); opacity:.91;
+}
+:root[data-atmosphere=day] .tools :is(.lang,.legal) { color:#302b24; text-shadow:0 1px 2px #f5dfaca0 }
+:root[data-atmosphere=day] .tools::before { background:#eee2c87e; filter:blur(11px) }
+:root[data-atmosphere=day] .tools :is(#index,#tune) { background:#294139; color:#fff5da }
+
+/* Finish layers sit beneath the photos. The city pattern is repeated on the desk border. */
+.setting[data-material] { --sheet-grain:none; --sheet-opacity:.19 }
+.setting[data-material] .material::before {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:calc(var(--sheet-opacity) * .39);
+  background-image:var(--sheet-grain);
+}
+.setting[data-material=C] {
+  --sheet-grain:radial-gradient(ellipse at 18% 24%,#f7dfa15a,transparent 58%),
+    radial-gradient(ellipse at 82% 61%,#27140975,transparent 52%),
+    repeating-linear-gradient(3deg,transparent 0 27px,#dbb58936 28px,#2a1a1b52 29px,transparent 31px);
+  --sheet-opacity:.53;
+}
+.setting[data-material=P] {
+  --sheet-grain:radial-gradient(ellipse at 35% 20%,#fff5cd80,transparent 72%),
+    repeating-linear-gradient(168deg,transparent 0 4px,#d8c79237 5px,transparent 6px 11px);
+  --sheet-opacity:.46;
+}
+.setting[data-material=T] {
+  --sheet-grain:repeating-linear-gradient(0deg,#ebd1a42b 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(90deg,transparent 0 2px,#0b0b183d 2px 3px);
+  --sheet-opacity:.52;
+}
+.setting[data-material=W] {
+  --sheet-grain:repeating-linear-gradient(3deg,#150c086b 0 1px,transparent 1px 11px,#edd2a333 12px 13px,transparent 13px 41px),
+    repeating-linear-gradient(4deg,transparent 0 2px,#13090431 2px 3px,transparent 3px 7px);
+  --sheet-opacity:.56;
+}
+.setting[data-material=B] {
+  --sheet-grain:repeating-linear-gradient(0deg,#ebd4aa32 0 1px,transparent 1px 3px,#0d091740 3px 4px),
+    repeating-linear-gradient(90deg,#ebd4aa21 0 1px,transparent 1px 4px);
+  --sheet-opacity:.53;
+}
+.setting[data-material=I] {
+  --sheet-grain:repeating-linear-gradient(125deg,#dfd8bd32 0 1px,transparent 1px 6px),
+    radial-gradient(ellipse at 22% 17%,#fff2d13d,transparent 75%);
+  --sheet-opacity:.46;
+}
+.setting[data-material=V] {
+  --sheet-grain:repeating-linear-gradient(90deg,#f7f8ff20 0 1px,transparent 1px 6px),
+    linear-gradient(126deg,transparent 20%,#c7e6ff3c 28%,transparent 42% 76%,#d1e4ff18 84%,transparent 97%);
+  --sheet-opacity:.56;
+}
+.setting[data-material=L] {
+  --sheet-grain:repeating-linear-gradient(91deg,#f7edd440 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(1deg,#f7edd425 0 1px,#17243931 1px 2px,transparent 2px 5px);
+  --sheet-opacity:.46;
+}
+.setting[data-material=E] {
+  --sheet-grain:radial-gradient(ellipse at 27% 26%,#fff4d886,transparent 52%),
+    radial-gradient(ellipse at 72% 81%,#9fbeb78c,transparent 64%);
+  --sheet-opacity:.5;
+}
+.setting[data-era] .rules::after {
+  content:""; position:absolute; inset:1px 0 auto; height:15px;
+  background:var(--city-pattern) left center/60px auto repeat-x;
+  mask-image:linear-gradient(black,transparent);
+  opacity:.22; pointer-events:none;
+}
+.setting[data-era] .rules {
+  border-color:color-mix(in srgb,var(--city-tone),transparent 60%);
+  outline-color:color-mix(in srgb,var(--city-tone),transparent 78%);
+}
+.setting[data-era=deco] .rules { outline-offset:8px; border-width:2px }
+.setting[data-era=utility] .rules { outline:none; border-color:#c8b99755 }
+.setting:is([data-era=enamel],[data-era=linen]) .rules { border-radius:22px; outline:none }
+.setting[data-era=analogue] .rules { outline-width:3px; border-style:dotted }
+
+/* The hardware and print mounts follow the era, independently of the object art. */
+:root[data-desk-era] {
+  --face:linear-gradient(162deg,color-mix(in srgb,var(--inked),var(--trim) 16%),var(--inked) 55%,color-mix(in srgb,var(--inked),#030a13 34%));
+  --sign-shape:var(--era-radius,.31em);
+  --round:var(--era-radius,.31em) !important;
+  --sign-shadow:inset 0 0 0 1px #0c1421,inset 0 0 0 2px var(--trim),0 4px 9px #060e18a0;
+  --sign-font:Marcellus,Georgia,serif;
+}
+:root[data-desk-era=mineral] { --era-radius:.23em; --sign-font:Cinzel,Georgia,serif }
+:root[data-desk-era=manuscript] { --era-radius:.33em; --sign-font:"Della Respira",Georgia,serif }
+:root[data-desk-era=cabinet] { --era-radius:.55em; --sign-font:"Cormorant Garamond",Georgia,serif }
+:root[data-desk-era=bookcloth] { --era-radius:.4em; --sign-font:"Playfair Display",Georgia,serif }
+:root[data-desk-era=printed] { --era-radius:.58em; --sign-font:"Playfair Display",Georgia,serif }
+:root[data-desk-era=deco] {
+  --era-radius:.12em; --sign-font:Federo,Arial,sans-serif;
+  --sign-shadow:inset 0 0 0 1px #11192a,inset 0 0 0 2px var(--trim),inset 0 0 0 4px #121928,inset 0 0 0 5px var(--trim),0 4px 9px #060e18a0;
+}
+:root[data-desk-era=utility] {
+  --era-radius:.22em; --sign-font:"Special Elite",Courier,monospace;
+  --face:linear-gradient(var(--inked),color-mix(in srgb,var(--inked),#181b1a 30%));
+}
+:root[data-desk-era=enamel] { --era-radius:.82em; --sign-font:"Josefin Sans",Arial,sans-serif }
+:root[data-desk-era=analogue] { --era-radius:.35em; --sign-font:Jost,Arial,sans-serif }
+:root[data-desk-era=laminate] { --era-radius:.72em; --sign-font:Jost,Arial,sans-serif }
+:root[data-desk-era=linen] {
+  --era-radius:.92em; --sign-font:Jost,Arial,sans-serif;
+  --sign-shadow:inset 0 0 0 1px var(--trim),0 3px 8px #060e1870;
+}
+:root[data-desk-era] :is(#navs .nav .t,.lever .lt b) { font-family:var(--sign-font) }
+:root[data-desk-era] .dial .odo.m-roll { --dfont:var(--sign-font) }
+:root[data-desk-era=utility] .dial .odo.m-roll {
+  --drum:linear-gradient(#1b201d,#354138 40%,#202923);
+}
+:root[data-desk-era=enamel] .dial .odo.m-roll {
+  --drum:linear-gradient(#101e27,#315363 41%,#152e37);
+}
+:root[data-desk-era] .board[data-era] .pile:not(.cover,.cameo) .paper {
+  background:linear-gradient(113deg,var(--print-stock),color-mix(in srgb,var(--print-stock),white 33%),var(--print-stock));
+}
+:root[data-desk-era] .board:is([data-era=utility],[data-era=analogue],[data-era=laminate],[data-era=linen]) .pile:not(.cover,.cameo) .paper::after {
+  opacity:.15;
+}
+
+.board-finder { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:16px }
+.board-finder input {
+  flex:1 1 200px; min-width:0; color:#f8e7c7; background:#0b1528; border:1px solid #c8a772a6;
+  border-radius:6px; padding:.58em .72em; font:inherit;
+}
+.board-finder input::placeholder { color:#d5bf9e }
+.board-finder output { color:#d5bf9e }
+#board-more { display:block; margin:16px auto 0; border:1px solid #c8a77269; color:inherit; border-radius:5px; background:#203149 }
+#boards:has(.board-finder) #gallery img { object-fit:contain; padding:10px; height:98px; aspect-ratio:auto; box-sizing:border-box; background:#213144 }
+
+@media (max-width:740px) and (min-height:510px), (max-aspect-ratio:9/10) and (min-height:510px) {
+  .setting[data-lighting] .decor { inset-inline:-8% }
+}
+
+/* Smooth travel. The desk colours of the root used to ease over 0.7-1.3 s after every change of board,
+   restyling and repainting the whole page in each frame; the new desk replaces the old one anyway. */
+:root[data-atmosphere] { transition:none }
+/* The blended desk surface paints once per board: photos and objects moving above it leave it alone. */
+.setting[data-lighting] .material { will-change:transform }
+/* A new desk shows its objects only once they are in place (never at their unplaced size over the title). */
+.setting[data-lighting] .decor:not([data-placed]) { visibility:hidden }
+
+/* Map points: small and quiet. Places the corner signs lead to are a touch stronger; the current place keeps
+   its accent, a hairline halo in the map's paper colour and a faint ring. */
+:root[data-atmosphere] .map .cm .dot { r:1.85px; fill:var(--dot); fill-opacity:.74 }
+:root[data-atmosphere] .map .cm.sign .dot { r:2.3px; fill-opacity:.92 }
+:root[data-atmosphere] .map .cm.here .dot {
+  r:3.2px; fill:var(--here); fill-opacity:1; stroke:var(--halo); stroke-width:1.2px; paint-order:stroke;
+}
+:root[data-atmosphere] .map:not(.moving) .cm.here .ring { opacity:.32; stroke-width:.9px }
+:root[data-atmosphere] .map .cm:not(.here):hover .dot { r:2.9px; fill:var(--here); fill-opacity:1 }
+
+/* Without the Boards button the chooser holds only the (empty) timeline: take it out of the footer. */
+.tools .chooser:not(:has(button)):has(#stops:empty) { display:none }
+
+/* The map eases into its new place, size and colours while the photos travel (the view itself glides in script). */
+:root[data-atmosphere].sailing .map {
+  transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease,background-color .6s,border-color .6s !important;
+}
+:root[data-atmosphere].sailing .map :is(.land,.grat,.sea-h,.rose) { transition:fill .6s,stroke .6s,opacity .6s !important }
+/* A city's name on the map reads a size larger while the pointer rests on its point. */
+:root[data-atmosphere] .map .cm:not(.here):hover .mlb { font-size:clamp(9px,.95cqw,13px); font-weight:600 }

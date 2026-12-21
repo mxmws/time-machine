@@ -1,0 +1,23 @@
+{
+  "people": [
+    "File:San Juan - Calle de la Tanca.jpg"
+  ],
+  "street": [
+    "File:San Juan - Calle Tanca (1920).jpg",
+    "File:San Juan - Calle Fortaleza 2.jpg",
+    "File:Moscioni - Calle Tetuan.jpg"
+  ],
+  "building": [
+    "File:Casino-de-Puerto-Rico.jpg",
+    "File:Vanderbilt Hotel, Condado, Puerto Rico.jpg",
+    "File:Roman Baldorioty de Castro Graded and Technical School, San Juan, Puerto Rico (1920) - photograph - page 139.jpg"
+  ],
+  "canvas": [],
+  "interior": [],
+  "book": [
+    "File:Colorado - Advertisement.jpg",
+    "File:Banco Territorial (1925).jpg"
+  ],
+  "famous": [],
+  "notes": "people weak (ox-cart driver only); no canvas/interior/famous; book = printed San Juan adverts"
+}

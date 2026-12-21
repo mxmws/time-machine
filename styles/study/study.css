@@ -1,0 +1,116 @@
+/* Reuse the Midnight game UI. Keep the whole setting behind the movable photographs. */
+:root[data-desk=midnight] {
+  --base-color:#102138; --inked:color-mix(in srgb,var(--local-ink),#0b1429 70%);
+  --sign-shape:calc(.21em + var(--round) * .63); --rim:#d1a863;
+  --sign-shadow:inset 0 0 0 1px #684a26,inset 0 0 0 2px #e1c183,inset 0 0 0 5px #131c2c,inset 0 0 0 6px #9f864c,0 2px #5d4424,0 4px 9px #060e18af;
+  --shade-card:#040916c4;
+}
+.studio { --unit:min(calc(100vw / 1440),calc(100dvh / 900)); background:#101a28 }
+.studio > div,#pattern,#fabric::before,#grain canvas { position:absolute; inset:0 }
+#grain { display:none }
+#grain canvas { width:100%; height:100%; filter:brightness(.7) saturate(.8) }
+#fabric { isolation:isolate; transition:background-color .28s }
+#fabric::before { content:""; background:var(--weave); mix-blend-mode:luminosity; opacity:var(--thread) }
+#pattern { mix-blend-mode:soft-light }
+[data-fabric=leather] #grain { display:block }
+[data-fabric=leather] #fabric {
+  inset:1.55% 7%; border-radius:2.1vw;
+  box-shadow:inset 0 0 0 2px #1a1924,inset 0 0 0 4px #74818c66,inset 0 0 24px #040915e3,0 7px 9px #130a09ab;
+}
+[data-fabric=leather] #fabric::after {
+  content:""; inset:9px; position:absolute; border:1.5px dashed #bb9764ab; border-radius:1.7vw;
+}
+#lamp {
+  background:radial-gradient(ellipse 52% 85% at var(--window-x) 7%,color-mix(in srgb,var(--local-light) 38%,transparent),transparent 91%),
+    radial-gradient(ellipse 42% 77% at 90% 60%,#37708975,transparent 90%),
+    radial-gradient(ellipse 39% 39% at 12% 89%,#ffb34e42,transparent);
+  mix-blend-mode:screen; opacity:var(--lamp);
+}
+.studio #trim {
+  inset:5.1% 3.4% 5.2%; border:1px solid #d6ae6e77; outline:1px solid #e6c38050; outline-offset:5px;
+  clip-path:polygon(-2% -2%,102% -2%,102% 102%,78% 102%,78% 95%,22% 95%,22% 102%,-2% 102%);
+}
+[data-fabric=leather] #trim { inset-inline:8.7% }
+#objects canvas {
+  position:absolute; height:auto; filter:drop-shadow(1px 3px 1.4px #0e090787) drop-shadow(4px 10px 9px #02051294);
+}
+#objects [data-item=ivy],#objects [data-item=blossom] { filter:drop-shadow(4px 7px 6px #000b1b8c) }
+#objects [data-item=pen] { filter:drop-shadow(1px 2px 2px #0f09099e) drop-shadow(4px 7px 4px #0308168c) }
+.studio #shade {
+  z-index:20; background:radial-gradient(ellipse 76% 88% at 47% 42%,transparent 50%,#080d1a3b 80%,#060b1e91 112%);
+}
+.board .pile .piece { filter:drop-shadow(0 .08cqw .13cqw #070e20b8) drop-shadow(.11cqw .38cqw .42cqw #070c184a) }
+[data-desk=midnight] .title .place { text-shadow:0 2px 2px #00112b,0 3px 12px #0b1325b8 }
+[data-desk=midnight] .title .year::before,[data-desk=midnight] .title .year::after {
+  clip-path:none; width:2.47em; height:.66em; background:url(flourish.svg) center/contain no-repeat;
+}
+[data-desk=midnight] .title .year,[data-desk=midnight] .title .sub { text-shadow:0 2px 3px #010817bb }
+[data-desk=midnight] .machine::before {
+  box-shadow:inset 0 0 0 1px #654c2f,inset 0 0 0 2px #e7c787,inset 0 0 0 5px #1c170e70,inset 0 0 0 6px var(--rim),0 3px #352a1c,0 6px 10px #0c0b1394;
+}
+[data-desk=midnight] .board .map { --sea:#345668; --land:#e1cfa7; --grat:#dfcfbc2c; --hatch:.23; border-color:#cba564; }
+.tools { isolation:isolate; text-shadow:0 1px 3px #000 }
+.tools::before { content:""; position:absolute; inset:12% -3%; background:#0513299c; border-radius:22px; filter:blur(8px); z-index:-1; pointer-events:none }
+.tools .chooser { align-items:center; gap:.3em }
+.chooser button,#panel button {
+  cursor:pointer; padding:.46em .83em; border:none; font:inherit; border-radius:1.7em;
+  color:inherit; background:none; text-shadow:inherit; transition:background .22s,transform .25s,box-shadow .22s;
+}
+.chooser button[aria-pressed=true],#tune[aria-expanded=true] {
+  box-shadow:inset 0 0 0 1px #e7c488b8,inset 0 1px 8px #0006; background:#0f1d2fd6; color:#ffeab9;
+}
+#tune { display:flex; align-items:center; gap:.42em; background:#d0aa7126; color:#ffebbe }
+#tune svg { width:1.17em; height:1.17em }
+#panel {
+  position:fixed; z-index:110; right:1.7vw; top:50%; transform:translateY(-50%);
+  width:min(306px,94vw); max-height:80dvh; overflow:auto;
+  padding:18px 19px; background:linear-gradient(145deg,#1d344cfc,#0e1b31fd);
+  border-radius:14px; border:1px solid #dfb475; color:#f8e9c9;
+  box-shadow:inset 0 0 0 4px #0d1c30,inset 0 0 0 5px #a887564d,3px 10px 45px #04081693;
+  font:400 15px/1.3 var(--ui); color-scheme:dark; accent-color:#ecc586;
+}
+#panel[data-side=left] { right:auto; left:1.7vw }
+.panel-top,.panel-actions,#panel label { display:flex; align-items:center; justify-content:space-between; gap:9px }
+.panel-top h2 { font:400 24px/1.3 "Marcellus",serif; margin:0 }
+#panel #close { padding:.1em .3em; font-size:24px; line-height:1 }
+#panel label { min-height:36px }
+#panel .picker { margin:.74em 0; border-bottom:1px solid #f4d3964d; padding-bottom:.8em }
+#panel select { font:inherit; background:#0c1a2c; border:1px solid #91a1ac80; color:#fce9c7; padding:.33em .5em; border-radius:6px; max-width:76% }
+#panel input { cursor:pointer; margin:0 }
+#panel span { min-width:85px }
+#panel output { width:2em; font-size:.94em; text-align:right; font-variant-numeric:tabular-nums }
+#panel input[type=range] { flex:1; min-width:0 }
+#panel input[type=checkbox] { width:19px; height:19px }
+#panel input[type=color] { padding:0; border:none; width:52px; background:none }
+#panel textarea { width:100%; height:150px }
+.panel-actions { padding-top:14px; border-top:1px solid #f4d3964d; margin-top:11px; gap:3px }
+#panel .panel-actions button { background:#29425e; font-size:14px }
+#panel #copy { color:#17263a; background:#eed4a1 }
+@media (hover:hover) {
+  .chooser button:hover,#tune:hover,#panel button:hover { transform:translateY(-1px); background:#d0aa7140 }
+}
+@media (max-aspect-ratio:3/2) {
+  .studio #objects { inset-inline:-4% }
+}
+@media (max-width:920px),(max-aspect-ratio:9/10) {
+  .studio #objects { inset-inline:-7% }
+  .studio #trim { border-block:0; outline:none }
+  .tools .chooser { padding-inline:.45em }
+  .chooser button { padding:.54em .6em }
+  #tune span { display:none }
+}
+@media (max-width:560px) {
+  .studio { --unit:calc(100vw / 1060) }
+  .studio #objects { inset-inline:-9% }
+  .tools { gap:.34em }
+  .tools .chooser { padding-inline:.3em; gap:0 }
+  .tools select { max-width:4.7em }
+  .chooser button { padding:.62em .39em }
+  .tools .lang svg { display:none }
+  #tune { padding:.55em }
+  #panel,#panel[data-side=left] { top:auto; right:auto; bottom:var(--footer); left:50%; transform:translateX(-50%); max-height:54dvh }
+}
+@media (max-width:370px) {
+  .tools { font-size:10.4px }
+  .tools select { max-width:3.72em }
+}

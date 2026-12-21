@@ -1,0 +1,36 @@
+{
+  "canvas": [
+    "File:Rabboni by Gutzon Borglum, Rock Creek Cemetery, Washington, D.C. - Sarah Stierch - C.jpg",
+    "File:Flickr - USCapitol - House Bronze Doors.jpg",
+    "File:Rochambeau Statue (Washington, D.C.) - DSC01033.JPG"
+  ],
+  "book": [
+    "File:The Colored American (header).png",
+    "File:Pipetown Sandy (Sousa 1905) cover.jpg",
+    "File:In the Dwellings of the Wilderness - Cover.jpg"
+  ],
+  "famous": [
+    "File:Theodore Roosevelt by the Pach Bros.jpg|Theodore Roosevelt",
+    "File:RobertPeary.jpg|Robert Peary"
+  ],
+  "notes": "no street/people/building/interior candidates (prefetch hit Washington state); books are US-printed, not DC / topup: added people/street/building/interior, Colored American (DC paper) to book, Peary to famous",
+  "people": [
+    "File:A full brass band composed of women, heading one of the posts from the Dept. of Pa. LCCN2008680939.jpg",
+    "File:Night Scene on the Avenue - DPLA - 03336631af5f093859cb06034fd14d19.jpg"
+  ],
+  "street": [
+    "File:Pennsylvania Avenue, Washington, D.C., circa 1902.jpg",
+    "File:Pennsylvania Avenue, Washington - detroit.jpg",
+    "File:1900PenAv.JPG"
+  ],
+  "building": [
+    "File:Bureau of Printing and Engraving (NBY 4313).jpg",
+    "File:Army and Navy Club, Washington, D.C..jpg",
+    "File:Exterior of Naval Observatory, Washington, D.C.) - copyrighted and photographed by Waldon Fawcett LCCN89714235.jpg"
+  ],
+  "interior": [
+    "File:The East Room, White House, Washington, D.C (NYPL b12647398-66563).tiff",
+    "File:Gaston Hall, Georgetown University 4a11816v.jpg",
+    "File:Balcony gallery, Corcoran Gallery of Art 4a23708v.jpg"
+  ]
+}

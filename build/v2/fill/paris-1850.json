@@ -1,0 +1,10 @@
+{
+  "people": ["File:Journal des Demoiselles, ca. 1863 Paris Boulevard, RP-P-2009-3484.jpg", "File:Journal des Demoiselles, ca. 1860 Paris. Boulevard, RP-P-2009-3462.jpg", "File:Een explosie van modetijdschriften Moniteur des Dames et des Demoiselles, ca. 1863, No. 709 Toilettes de la Maison Gagelin (..), RP-P-2009-1583.jpg"],
+  "street": ["File:Charles Marville, Rue de la Grande-Truanderie.jpg", "File:Charles Marville, Rue de la Huchette.jpg", "File:Charles Marville, Rue Saint-Denis.jpg"],
+  "building": ["File:Les Halles Centrales, nouvelles Halles de Baltard, 1er arrondissement, Paris. PH10089.jpg|Les Halles", "File:Charles Marville, Pavillon des Halles centrales, 1866.jpg|Les Halles", "File:186. (Chantier de construction de l'Opéra Garnier. Ouvriers sur la charpente) - Delmaet & Durandelle - btv1b52527860w.jpg|Palais Garnier"],
+  "canvas": ["File:Quai du Louvre 1867, by Claude Monet.jpg", "File:Pierre-Auguste Renoir - Le Pont des Arts Paris.jpg", "File:MANET - Música en las Tullerías (National Gallery, Londres, 1862).jpg|Music in the Tuileries"],
+  "interior": ["File:Salle de lecture Bibliotheque Sainte-Genevieve n01.jpg|Bibliothèque Sainte-Geneviève", "File:Salle de lecture Bibliotheque Sainte-Genevieve n05.jpg|Bibliothèque Sainte-Geneviève"],
+  "book": ["File:Madame Bovary 1857 (hi-res).jpg|Madame Bovary", "File:Fleurs du mal.jpg|Les Fleurs du mal"],
+  "famous": ["File:Étienne Carjat, Portrait of Charles Baudelaire, circa 1862.jpg|Charles Baudelaire", "File:Georges-Eugène Haussmann - BNF Gallica.jpg|Georges-Eugène Haussmann", "File:Sarah Bernhardt, par Nadar, 1864.jpg|Sarah Bernhardt"],
+  "notes": "people pile is women's fashion plates only (no men); interior is modern photo of the unchanged 1850 Labrouste reading room"
+}

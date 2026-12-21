@@ -1,0 +1,47 @@
+La Gran Aldea|大村庄|ला ग्रान अल्देआ|La Gran Aldea|La Gran Aldea|القرية الكبيرة|লা গ্রান আলদেয়া|La Gran Aldea|«Большая деревня»|لا گران الدیا
+Centenario|百年庆典|सेंतेनारियो|Centenario|Centenario|المئوية|সেন্তেনারিও|Centenario|Столетие|صد سالہ جشن
+Tango Porteño|港口探戈|पोर्तेन्यो टैंगो|Tango porteño|Tango porteño|التانغو البورتينيو|পোর্তেনিয়ো ট্যাঙ্গো|Tango porteño|Портеньо-танго|پورتینیو ٹینگو
+Década Infame|耻辱的十年|देकादा इनफ़ामे|Década Infame|Décennie infâme|العقد المشين|দেকাদা ইনফামে|Década Infame|Позорное десятилетие|شرمناک دہائی
+Perón & Evita|庇隆与艾薇塔|पेरोन और एविटा|Perón y Evita|Perón et Evita|بيرون وإيفيتا|পেরন ও এভিটা|Perón e Evita|Перон и Эвита|پیرون اور ایویٹا
+Nueva Ola|新浪潮|नुएवा ओला|Nueva Ola|Nueva Ola|الموجة الجديدة|নুয়েভা ওলা|Nueva Ola|Новая волна|نئی لہر
+Di Tella & the Obelisk|迪特利亚与方尖碑|दि तेया और ओबेलिस्क|El Di Tella y el Obelisco|Le Di Tella et l'Obélisque|دي تيلا والمسلّة|দি তেয়া ও ওবেলিস্ক|O Di Tella e o Obelisco|Ди Телья и Обелиск|دی تیلا اور مینار
+Rock Nacional|阿根廷民族摇滚|रॉक नासियोनाल|Rock nacional|Rock nacional|الروك الوطني|রক নাসিওনাল|Rock nacional|Рок-насьональ|راک ناسیونال
+Return of Democracy|民主回归|लोकतंत्र की वापसी|El regreso de la democracia|Le retour de la démocratie|عودة الديمقراطية|গণতন্ত্রের প্রত্যাবর্তন|O retorno da democracia|Возвращение демократии|جمہوریت کی واپسی
+Pizza con Champán|披萨配香槟|पित्ज़ा कोन शैम्पेन|Pizza con champán|Pizza con champán|بيتزا مع الشمبانيا|পিৎজা কন শ্যাম্পেন|Pizza con champán|Пицца с шампанским|پیزا کون شیمپین
+Crisis & Recovery|危机与复苏|संकट और सुधार|Crisis y recuperación|Crise et reprise|الأزمة والتعافي|সংকট ও পুনরুদ্ধার|Crise e recuperação|Кризис и восстановление|بحران اور بحالی
+Palermo Soho|巴勒莫苏荷|पालेर्मो सोहो|Palermo Soho|Palermo Soho|باليرمو سوهو|পালের্মো সোহো|Palermo Soho|Палермо-Сохо|پالیرمو سوہو
+Buenos Aires Now|今日布宜诺斯艾利斯|आज का ब्यूनस आयर्स|Buenos Aires hoy|Buenos Aires aujourd'hui|بوينس آيرس اليوم|আজকের বুয়েনোস আইরেস|Buenos Aires hoje|Буэнос-Айрес сегодня|آج کا بیونس آئرس
+Khedivial Cairo|赫迪夫时代的开罗|ख़ेदीवी काहिरा|El Cairo jedival|Le Caire khédivial|القاهرة الخديوية|খেদিভ আমলের কায়রো|O Cairo quedival|Хедивский Каир|خدیوی قاہرہ
+Protectorate Cairo|保护国时期的开罗|संरक्षित राज्य का काहिरा|El Cairo del protectorado|Le Caire du protectorat|القاهرة في عهد الحماية|আশ্রিত রাজ্যের কায়রো|O Cairo do protetorado|Каир под протекторатом|زیرِ حمایت قاہرہ
+Nahda Cairo|复兴时代的开罗|नहदा काल का काहिरा|El Cairo de la Nahda|Le Caire de la Nahda|قاهرة النهضة|নাহদার কায়রো|O Cairo da Nahda|Каир эпохи Нахды|نہضہ کا قاہرہ
+Belle Époque on the Nile|尼罗河畔的美好年代|नील नदी पर बेल एपोक|Belle Époque a orillas del Nilo|La Belle Époque au bord du Nil|الحقبة الجميلة على النيل|নীলনদের তীরে বেল এপোক|Belle Époque às margens do Nilo|Прекрасная эпоха на Ниле|دریائے نیل پر بیل ایپوک
+Wartime Cairo|战时开罗|युद्धकालीन काहिरा|El Cairo en guerra|Le Caire en guerre|القاهرة في زمن الحرب|যুদ্ধকালীন কায়রো|O Cairo em guerra|Каир военных лет|جنگ کے زمانے کا قاہرہ
+Revolution Cairo|革命开罗|क्रांति का काहिरा|El Cairo de la revolución|Le Caire de la révolution|قاهرة الثورة|বিপ্লবের কায়রো|O Cairo da revolução|Революционный Каир|انقلاب کا قاہرہ
+Nasser's Cairo|纳赛尔的开罗|नासिर का काहिरा|El Cairo de Nasser|Le Caire de Nasser|قاهرة عبد الناصر|নাসেরের কায়রো|O Cairo de Nasser|Каир Насера|ناصر کا قاہرہ
+Infitah|开放政策|इन्फ़िताह|Infitah|Infitah|الانفتاح|ইনফিতাহ|Infitah|Инфитах|انفتاح
+Mega-City|超大城市|महानगर|Megaciudad|Mégapole|المدينة العملاقة|মহানগরী|Megacidade|Мегаполис|عظیم شہر
+Mahfouz's Cairo|马哈福兹的开罗|महफ़ूज़ का काहिरा|El Cairo de Mahfuz|Le Caire de Mahfouz|قاهرة نجيب محفوظ|মাহফুজের কায়রো|O Cairo de Mahfouz|Каир Махфуза|محفوظ کا قاہرہ
+Satellite Cairo|卫星城开罗|सैटेलाइट काहिरा|El Cairo satélite|Le Caire des villes satellites|القاهرة والمدن التوابع|স্যাটেলাইট কায়রো|O Cairo satélite|Каир городов-спутников|سیٹلائٹ قاہرہ
+Tahrir|解放广场|तहरीर|Tahrir|Tahrir|التحرير|তাহরির|Tahrir|Тахрир|تحریر
+New Capital|新首都|नई राजधानी|Nueva capital|Nouvelle capitale|العاصمة الجديدة|নতুন রাজধানী|Nova capital|Новая столица|نیا دارالحکومت
+The Pyramid Age|金字塔时代|पिरामिड युग|La era de las pirámides|L'âge des pyramides|عصر الأهرام|পিরামিড যুগ|A era das pirâmides|Век пирамид|اہرام کا دور
+The Age of Amarna|阿马尔纳时代|अमरना युग|La época de Amarna|L'époque amarnienne|عصر العمارنة|আমার্না যুগ|A era de Amarna|Амарнский период|عمارنہ کا دور
+Cleopatra's Alexandria|克娄巴特拉的亚历山大|क्लियोपेट्रा का अलेक्ज़ान्द्रिया|La Alejandría de Cleopatra|L'Alexandrie de Cléopâtre|إسكندرية كليوباترا|ক্লিওপেট্রার আলেকজান্দ্রিয়া|A Alexandria de Cleópatra|Александрия Клеопатры|قلوپطرہ کا اسکندریہ
+Imperial Rome|帝国罗马|शाही रोम|Roma imperial|Rome impériale|روما الإمبراطورية|সাম্রাজ্যের রোম|Roma imperial|Императорский Рим|شاہی روم
+Renaissance Rome|文艺复兴时期的罗马|पुनर्जागरण का रोम|Roma renacentista|Rome de la Renaissance|روما عصر النهضة|রেনেসাঁর রোম|Roma renascentista|Рим эпохи Возрождения|نشاۃِ ثانیہ کا روم
+Umbertine Rome|翁贝托时代的罗马|उम्बेर्तो युग का रोम|Roma umbertina|Rome umbertine|روما الأومبرتية|উম্বের্তো যুগের রোম|Roma umbertina|Рим эпохи Умберто|امبرتو دور کا روم
+Rome Between the Wars|两次大战之间的罗马|दो युद्धों के बीच रोम|Roma de entreguerras|Rome dans l'entre-deux-guerres|روما بين الحربين|দুই যুদ্ধের মাঝে রোম|Roma entre guerras|Рим между войнами|جنگوں کے درمیان روم
+La Dolce Vita|甜蜜的生活|ला डोल्चे वीटा|La dolce vita|La Dolce Vita|الحياة الحلوة|লা দোলচে ভিতা|La Dolce Vita|Сладкая жизнь|لا دولچے ویتا
+Years of Lead|铅之年代|सीसे के वर्ष|Años de plomo|Années de plomb|سنوات الرصاص|সীসার বছরগুলি|Anos de chumbo|Свинцовые годы|سیسے کے سال
+Jubilee Rome|大禧年的罗马|जुबली का रोम|Roma del Jubileo|Rome du Jubilé|روما اليوبيل|জুবিলির রোম|Roma do Jubileu|Рим юбилейного года|جوبلی کا روم
+The Golden Age|黄金时代|स्वर्ण युग|El Siglo de Oro|Le Siècle d'or|العصر الذهبي|স্বর্ণযুগ|O Século de Ouro|Золотой век|سنہری دور
+Berlage's Amsterdam|贝尔拉赫的阿姆斯特丹|बेरलाख का एम्स्टर्डम|El Ámsterdam de Berlage|L'Amsterdam de Berlage|أمستردام برلاخه|বেরলাখের আমস্টারডাম|A Amsterdã de Berlage|Амстердам Берлаге|برلاخ کا ایمسٹرڈیم
+The Amsterdam School|阿姆斯特丹学派|एम्स्टर्डम स्कूल|La Escuela de Ámsterdam|L'École d'Amsterdam|مدرسة أمستردام|আমস্টারডাম স্কুল|A Escola de Amsterdã|Амстердамская школа|ایمسٹرڈیم اسکول
+Rebuilding Amsterdam|重建阿姆斯特丹|एम्स्टर्डम का पुनर्निर्माण|Reconstruir Ámsterdam|Amsterdam se reconstruit|إعادة بناء أمستردام|আমস্টারডাম পুনর্গঠন|Reconstruindo Amsterdã|Возрождение Амстердама|ایمسٹرڈیم کی تعمیرِ نو
+Squatters & Bicycles|占屋者与自行车|स्क्वैटर और साइकिलें|Okupas y bicicletas|Squatteurs et vélos|واضعو اليد والدراجات|দখলদার ও সাইকেল|Ocupas e bicicletas|Сквоттеры и велосипеды|قابضین اور سائیکلیں
+Coffeeshops & Canals|咖啡店与运河|कॉफ़ीशॉप और नहरें|Coffeeshops y canales|Coffeeshops et canaux|المقاهي والقنوات|কফিশপ ও খাল|Coffeeshops e canais|Кофешопы и каналы|کافی شاپس اور نہریں
+Restoration Madrid|复辟时期的马德里|पुनर्स्थापना काल का मैड्रिड|El Madrid de la Restauración|Le Madrid de la Restauration|مدريد عهد الاستعادة|পুনঃপ্রতিষ্ঠা যুগের মাদ্রিদ|A Madri da Restauração|Мадрид эпохи Реставрации|بحالی کے دور کا میڈرڈ
+Gran Vía|格兰大道|ग्रान वीया|Gran Vía|Gran Vía|غران فيا|গ্রান ভিয়া|Gran Vía|Гран-Виа|گران ویا
+Franco's Madrid|佛朗哥的马德里|फ़्रांको का मैड्रिड|El Madrid de Franco|Le Madrid de Franco|مدريد فرانكو|ফ্রাঙ্কোর মাদ্রিদ|A Madri de Franco|Мадрид Франко|فرانکو کا میڈرڈ
+The Transition|民主过渡|संक्रमण काल|La Transición|La Transition|المرحلة الانتقالية|রূপান্তরকাল|A Transição|Переход к демократии|عبوری دور
+Madrid '92|马德里92|मैड्रिड '92|Madrid 92|Madrid 92|مدريد 92|মাদ্রিদ '৯২|Madri 92|Мадрид-92|میڈرڈ 92

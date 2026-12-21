@@ -1,0 +1,95 @@
+/* Sunroom | the photographs lie directly on sunlit paper. */
+:root {
+  --art:url(art/sunroom.webp); --base-color:#fae4b7;
+  --pen:#254635; --date:#984525; --focus:#bb5927; --radius:.26cqw;
+  --sign:linear-gradient(165deg,#426454,#173f34); --sign-ink:#fff5d8; --sign-meta:#ffe1a3;
+  --sign-shape:.85em;
+  --sign-shadow:inset 0 0 0 1px #192e24,inset 0 0 0 .19em #37533e,inset 0 0 0 calc(.19em + 1px) #d3b572,0 3px 0 #283528,0 6px 12px #29171254;
+  --arrow:url(art/compass.svg); --lever-ink:#fff3ce; --lever-year:#fff5da;
+  --tool-ink:#364637; --choice:#fffae5; --choice-line:#997845;
+  --shade-card:#40271368; --caption:#1f463a; --caption-ink:#fffbe7;
+  --counter:#fff7dff5; --counter-ink:#294538;
+}
+body::before { filter:brightness(.15) sepia(1); opacity:.047 }
+.motif { opacity:.075 }
+.machine { padding:0 .93em; }
+.machine::before {
+  height:3em; border-radius:1.4em;
+  background:linear-gradient(165deg,#456857,#1d4539 60%,#173b30);
+  box-shadow:inset 0 0 0 1px #1e3526,inset 0 0 0 3px #344c34,inset 0 0 0 4px #c7ab70,0 3px #392e1b,0 6px 11px #4f321944;
+}
+.machine .stick i { background:linear-gradient(90deg,#9e6027,#fff5bf,#cd8842); }
+.machine .stick i::before {
+  background:radial-gradient(circle at 34% 26%,#fff5b6 0%,#eba15b 17%,#cc5030 48%,#84371e 74%,#421d18);
+  box-shadow:0 0 0 1px #51250c,0 2px 3px #0f201e99;
+}
+.machine .stick::after { background:linear-gradient(#ffda85,#956233); box-shadow:inset 0 1px #ffe5a0,0 1px 2px #151b17 }
+.dial .odo {
+  border-radius:.59em; background:#392619;
+  box-shadow:inset 0 0 0 2px #241c14,0 0 0 .14em #f4d18c,0 0 0 .23em #916036,0 0 0 .31em #cf9649,0 0 0 calc(.31em + 1px) #513423,0 .5em .68em #49271363;
+}
+.dial .odo.m-roll {
+  --drum:linear-gradient(#ba9967,#fff0c4 30%,#fff5d2 55%,#eac48b);
+  --dfont:"DM Serif Display",serif; --dcol:#38271b; --shade:.45;
+}
+.dial .odo .sfx { color:#ffe3a2; font-family:var(--text); }
+#navs .nav .head { width:1.9em; height:1.9em }
+#navs .nav.nw, #navs .nav.se { --tilt:-1.6deg }
+#navs .nav.ne, #navs .nav.sw { --tilt:1.6deg }
+.board .title .place { text-shadow:0 1px #fff3cc; }
+.title .year { display:flex; align-items:center; justify-content:center }
+.title .year::before,.title .year::after {
+  content:""; width:1.85em; height:.7em; background:url(art/sprig.svg) center/contain no-repeat; margin:0 .35em;
+}
+.title .year::after { transform:scaleX(-1) }
+.board .title .sub { font-family:var(--hand); color:#593e29; font-style:normal; font-size:2.23cqw; }
+.board.tall .title .sub { font-size:4.7cqw }
+.board .title .local { color:#59492c }
+.pile:not(.cover,.cameo) .paper {
+  padding:.62cqw; background:linear-gradient(155deg,#fffcf1,#fffae9 73%,#f2e4c8);
+  box-shadow:inset 0 0 0 1px #fffdf6,0 1px 1px #5a392473;
+}
+.cameo .paper {
+  padding:.53cqw; background:linear-gradient(129deg,#714221,#d49d4d,#ffe1a1,#8f5522 55%,#ffd980 89%,#583018);
+  box-shadow:0 0 0 1px #674722,inset 0 0 0 .12cqw #fad58b,inset 0 0 0 .23cqw #906537;
+}
+.cameo .paper img { box-shadow:0 0 0 1px #483626 }
+.pile:not(.cameo,.cover) .piece:first-child::before {
+  content:""; position:absolute; z-index:2; width:36%; left:31%; height:1.87cqw; top:-.86cqw; pointer-events:none;
+  background:repeating-linear-gradient(90deg,#fff1ce3b 0 1px,transparent 1px 3px),var(--tape,#dcb877bc);
+  rotate:var(--skew,-5deg); transition:opacity .2s,translate .35s;
+  clip-path:polygon(0 0,100% 0,98% 17%,100% 28%,99% 39%,100% 53%,98% 62%,100% 77%,99% 89%,100% 100%,0 100%,1% 85%,0 78%,2% 63%,0 53%,2% 41%,0 26%,1% 15%);
+}
+.pile[data-slot=building] { --tape:#a1ac81cd; --skew:4deg }
+.pile[data-slot=interior] { --tape:#d69f7ec4; --skew:2deg }
+.pile[data-slot=street] { --tape:#ded1a6d9; --skew:3deg }
+.pile[data-slot=canvas] { --tape:#dfab7ec7; --skew:-3deg }
+.board.tall .pile:not(.cameo,.cover) .piece:first-child::before { height:2.7cqw; top:-1.14cqw; }
+.pile:is(:hover,.open) .piece:first-child::before { opacity:0; translate:0 -40% }
+.board .map {
+  border:.43cqw solid #fff9e6; box-shadow:0 1px 1px #4b372991,0 .25cqw .65cqw #542f1d55;
+  rotate:.6deg; border-radius:.2cqw;
+}
+.map.mg-deco {
+  --sea:#97b9ad; --land:#f4dfb2; --coast:#886b42; --cw:.7px; --grat:#785d3626; --ink:#2f412d;
+  --halo:#fff2cf; --dot:#2e5848; --here:#b13c23; --rose:.85; --hatch:.14;
+}
+.tools { text-shadow:0 1px 4px #fff3ca }
+@media (max-aspect-ratio:9/10) {
+  .scenery { background-size:auto 100%; }
+  .scenery::before,.scenery::after { content:""; position:absolute; inset:0; }
+  .scenery::before {
+    background:var(--art) 13% 0 / auto 50% no-repeat;
+    mask-image:linear-gradient(black 3%,transparent 38%);
+  }
+  .scenery::after {
+    background:var(--art) 91% 100% / auto 53% no-repeat;
+    mask-image:linear-gradient(transparent 62%,#000b);
+  }
+}
+@media (max-width:520px) {
+  .machine { padding:0 .62em }
+  .machine::before { height:3.2em; }
+  .pile:not(.cover,.cameo) .paper { padding:1.04cqw; }
+  #navs .nav .body { padding:.55em .86em }
+}

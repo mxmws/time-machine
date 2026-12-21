@@ -1,0 +1,9 @@
+{
+  "model": "claude-haiku-5-5",
+  "state": "complete",
+  "completed": 1604,
+  "total": 1604,
+  "in_flight": 0,
+  "retries": {},
+  "pause_epoch": 0
+}

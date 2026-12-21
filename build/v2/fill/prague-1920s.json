@@ -1,0 +1,10 @@
+{
+  "people": ["File:A Týn-templom északi kapuja. Fortepan 12915.jpg", "File:Ovocný trh v Praze 1927, časopis Pestrý týden, 27. 7. 1927.jpg", "File:Walter 6 B touring (1929) Pestrý týden Dostalová.jpg"],
+  "street": ["File:Old Town Square of Prague, c1920.jpg", "File:Old Bridge Tower in Prague.jpg", "File:Prague in winter, c1927.jpg"],
+  "building": ["File:Wilsonovo nádraží, Fantova budova kolem roku 1925.jpg", "File:Water Tank, Prague Kbely 1929.jpg"],
+  "canvas": ["File:Poster XCIV. Výstava SPU Mánes 1925.jpg", "File:Oldřich Koníček Zima v Hlubočepích (1924).jpg", "File:Roman Havelka - Bubeneč (1923).jpg"],
+  "interior": ["File:Dětský dům kavárna Praha 1929.jpg", "File:Krásná jizba první prodejna 1929.jpg", "File:Exhibition Pavilion, Czechoslovak Union of Arts and Crafts, Prague.jpg"],
+  "book": ["File:Osudy dobrého vojáka Švejka za světové války.jpg|The Good Soldier Švejk", "File:Rosumovi Univerzální Roboti 1920.jpg|R.U.R.", "File:Alt-Prager Almanach, Titelblatt der Ausgabe von 1927.jpg"],
+  "famous": ["File:Karel-capek.jpg|Karel Čapek", "File:Franz Kafka, 1923.jpg|Franz Kafka", "File:Czech-writer-Jaroslav-Hasek-in-Prague-1921-391854784892.jpg|Jaroslav Hašek"],
+  "notes": "only 2 buildings (no good period photo of a 1920s landmark like Veletržní palác); Commons full-text search was failing, categories only"
+}

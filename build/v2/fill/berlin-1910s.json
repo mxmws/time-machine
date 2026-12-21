@@ -1,0 +1,10 @@
+{
+  "people": ["File:Germany, Berlin. Women street workers LCCN2016821600.jpg", "File:Chimney sweeps in 1910s Berlin, Germany - LCCN2016821567 (cropped).jpg", "File:Modell der Firma C. A. Herpich Söhne, Berlin, Paris, London, 1912.jpg"],
+  "street": ["File:Paul Hoeniger Spittelmarkt 1912.jpg", "File:F Albert Schwartz Berlin 1912 Alexanderplatz-königstrasse (14098959339).jpg", "File:19110407 berlin kranzler und cafe bauer ecke.jpg"],
+  "building": ["File:19110407 berlin reichstagsgebaude.jpg", "File:19120228 berlin kgl schloss.jpg", "File:Berlin Landesausstellungspalast-mit-Zeppelin.jpg"],
+  "canvas": ["File:Ernst Ludwig Kirchner - Potsdamer Platz.jpg", "File:Kirchner Berlin Street Scene 1913.jpg", "File:Linden-Kabarett Plakat c1912.jpg"],
+  "interior": ["File:Konzertsaal der Königlichen Akademischen Hochschule für Musik, 1912.png"],
+  "book": ["File:Der Sturm October 1917.jpg|Der Sturm", "File:Aktion 1914.jpg|Die Aktion", "File:Heinrich Mann Der Untertan (1918).jpg|Der Untertan"],
+  "famous": ["File:Max Reinhardt.jpg|Max Reinhardt", "File:Herwarth Walden by Marta Wolff, 1914.jpg|Herwarth Walden", "File:Einstein 1921 by F Schmutzer - restoration.jpg|Albert Einstein"],
+  "notes": "interior weak (only one concert hall postcard)"
+}

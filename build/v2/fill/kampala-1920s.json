@@ -1,0 +1,13 @@
+{
+  "people": [],
+  "street": [],
+  "building": [],
+  "canvas": [],
+  "interior": [],
+  "book": [],
+  "famous": [
+    "File:Herbert Gresford Jones in the 1920s.jpg|Herbert Gresford Jones",
+    "File:Albert Ruskin Cook 1930.jpg|Albert Ruskin Cook"
+  ],
+  "notes": "prefetch candidates modern; only famous - below 5"
+}

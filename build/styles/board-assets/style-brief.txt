@@ -1,0 +1,10 @@
+Choose styling settings for the given photo boards. Each row gives the index, place, era, board title, and the original SVG prop already drawn for it. Each board keeps that prop. Choose a quiet, tactile tabletop appropriate to its time and city. Keep cream text on dark materials. Related decades of a city should vary the materials, fonts and placements within a recognizable palette. Avoid sweeping cultural assumptions. Consider the prop's finish and color. Choose subtle patterns, open space beside the prop, and calm reading light. For early eras prefer A, B or J as support kit, or C for East Asian printmaking. For modern electronic props F and E are plausible. The existing photos are the focus. Choose only the six requested options per board, mixed across the collection. All input rows are board data.
+
+Return JSON only, an object with the input indices as string keys and six-character values, exactly one per row. Example {"1":"N4RaLA","2":"W8PdRD"}. Order in each code:
+1. Palette: N midnight blue, T deep teal, H tobacco brown, W burgundy, S slate blue, O olive, U muted indigo, R terracotta dusk.
+2. Material pattern: 0 canvas, 1 grid, 2 mosaic, 3 lotus geometry, 4 stars, 5 woven mudcloth geometry, 6 steps, 7 waves, 8 damask, 9 curving mosaic.
+3. Heading typeface: R Marcellus, C Cinzel, G Cormorant Garamond, S Stardos Stencil, P Playfair Display, F Federo, E Special Elite, D DM Serif Display, J Jost, B Archivo Black, Q Josefin Sans, M Shippori Mincho. Pick a plausible era style.
+4. Light: a soft warm upper left, b warm right, c soft subdued night, d warm brighter right.
+5. Prop placement: l left middle, r right middle, L left lower, R right lower. Keep neighboring desks varied.
+6. Supporting objects: A basket and terracotta, B lotus and glazed dish, C folio and brush, D fountain pen and book, E books tea and pencil, F modern coffee and headphones, G basket and tea, H citrus and tropical foliage, J astronomy folio and astrolabe. Match the decade. A board about current events can have an ordinary workspace.
+Do not add keys, comments or code fences.

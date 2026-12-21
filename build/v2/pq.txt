@@ -1,0 +1,7 @@
+paris-1966|Parijs mode 1966 mannequin;Parijse mode 1965 Nationaal Archief;Paris 1966 jeunes femmes;Paris 1967 street people
+berlin-1925|Berlin 1925 Frau Mode Fotografie;Berlin 1920er Jahre Bubikopf;Bundesarchiv Mode 1925
+tokyo-1966|Tokyo 1966 women street;Japanese woman 1965 photograph;Tokyo 1964 young people;Ginza 1966 people
+cairo-1966|Kairo 1966 Menschen;Cairo 1960s women street;Egyptian students 1960s;Egypt 1965 people photograph
+cairo-1900|Egyptian effendi portrait;Lehnert Landrock Cairo man;Bonfils Egyptian man portrait;Cairo 1900 men photograph
+cairo-1925|Egyptian women 1920s photograph;Cairo 1920s people;Egyptian effendi 1920s;Egyptian man tarboosh 1920s
+buenos-aires-1900|Buenos Aires 1900 retrato fotografía;Argentina 1900 familia porteña;Buenos Aires 1905 señoras

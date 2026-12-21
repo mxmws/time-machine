@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-scene="desk" data-desk="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Machine · Midnight Studio</title>
+<link rel="icon" href="art/sunroom.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="desks/desk.css">
+<link rel="stylesheet" href="study/study.css">
+</head>
+<body>
+<div class="scenery studio" aria-hidden="true">
+  <div id="grain"></div><div id="fabric"><div id="pattern"></div></div>
+  <div id="lamp"></div><div id="trim"></div>
+  <div id="objects"></div><div id="shade"></div>
+</div>
+<header class="machine">
+  <button class="lever earlier" id="earlier" title="Back in time (↓)"><span class="stick"><i></i></span><span class="lt"><small>◂ earlier</small><b></b></span></button>
+  <div class="dial" id="dial" title="Scroll to travel in time">
+    <div class="odo" id="odo"></div>
+    <div class="where" id="where" hidden></div>
+    <div class="ruler" id="ruler" hidden><i class="mark"></i></div>
+  </div>
+  <button class="lever later" id="later" title="Forward in time (↑)"><span class="lt"><small>later ▸</small><b></b></span><span class="stick"><i></i></span></button>
+</header>
+<nav id="navs"></nav>
+
+<div class="board-wrap"><div class="board" id="board"><div class="content" id="content"></div><div class="map" id="map" aria-hidden="true"></div></div></div>
+
+<footer class="tools">
+  <label class="lang" id="lang">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+    <select id="langsel" aria-label="Language"></select>
+  </label>
+  <nav class="chooser" aria-label="Desk arrangements">
+    <button data-set="garden" title="Garden (1)">Garden</button>
+    <button data-set="post" title="Post (2)">Post</button>
+    <button data-set="sonata" title="Sonata (3)">Sonata</button>
+    <button id="tune" aria-label="Adjust desk" aria-expanded="false" aria-controls="panel" title="Adjust desk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h2m4 0h12"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Adjust</span>
+    </button>
+  </nav>
+  <nav class="legal"><a href="../credits.html" id="credits">Credits</a></nav>
+</footer>
+
+
+<aside id="panel" aria-label="Adjust desk" hidden>
+  <div class="panel-top"><h2>Adjust desk</h2><button id="close" aria-label="Close settings">×</button></div>
+  <label class="picker">Edit <select id="layer" aria-label="Choose layer"></select></label>
+  <div id="settings"></div>
+  <div class="panel-actions"><button id="vary">Vary</button><button id="restore">Reset</button><button id="copy">Copy settings</button></div>
+</aside>
+<div class="lb" id="lb"><figure><img alt=""><figcaption></figcaption></figure></div>
+<script>if (location.protocol === 'file:') document.write('<script src="file-captions.js"><\/script>')</script>
+<script src="desks/materials.js"></script>
+<script src="study/recipes.js"></script>
+<script src="study/illustrations.js"></script>
+<script src="study/studio.js"></script>
+<script src="desks/sample.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-scene="desk" data-desk="walnut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Machine · Walnut</title>
+<link rel="icon" href="art/sunroom.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="desks/desk.css">
+</head>
+<body>
+<div class="scenery" aria-hidden="true"></div>
+<header class="machine">
+  <button class="lever earlier" id="earlier" title="Back in time (↓)"><span class="stick"><i></i></span><span class="lt"><small>◂ earlier</small><b></b></span></button>
+  <div class="dial" id="dial" title="Scroll to travel in time">
+    <div class="odo" id="odo"></div>
+    <div class="where" id="where" hidden></div>
+    <div class="ruler" id="ruler" hidden><i class="mark"></i></div>
+  </div>
+  <button class="lever later" id="later" title="Forward in time (↑)"><span class="lt"><small>later ▸</small><b></b></span><span class="stick"><i></i></span></button>
+</header>
+<nav id="navs"></nav>
+
+<div class="board-wrap"><div class="board" id="board"><div class="content" id="content"></div><div class="map" id="map" aria-hidden="true"></div></div></div>
+
+<footer class="tools">
+  <label class="lang" id="lang">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+    <select id="langsel" aria-label="Language"></select>
+  </label>
+  <nav class="chooser" aria-label="Desk">
+    <a class="swatch" data-material="linen" href="linen.html" title="Linen (1)" aria-label="Linen"><i></i><span>Linen</span></a>
+    <a class="swatch" data-material="walnut" href="walnut.html" title="Walnut (2)" aria-label="Walnut"><i></i><span>Walnut</span></a>
+    <a class="swatch" data-material="midnight" href="midnight.html" title="Midnight (3)" aria-label="Midnight"><i></i><span>Midnight</span></a>
+  </nav>
+  <nav class="legal"><a href="../credits.html" id="credits">Credits</a></nav>
+</footer>
+
+
+<div class="lb" id="lb"><figure><img alt=""><figcaption></figcaption></figure></div>
+<script>if (location.protocol === 'file:') document.write('<script src="file-captions.js"><\/script>')</script>
+<script src="desks/materials.js"></script>
+<script src="desks/objects.js"></script>
+<script src="desks/desk.js"></script>
+<script src="desks/sample.js"></script>
+</body>
+</html>

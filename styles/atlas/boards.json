@@ -1,0 +1,10 @@
+{
+  "paris-1900s":   {"palette":"linden","night":5,"warmth":66,"haze":33,"city":45,"water":38,"foliage":88,"edges":"roses","design":"nouveau"},
+  "paris-1920s":   {"palette":"plum","night":74,"warmth":90,"haze":9,"city":55,"water":68,"foliage":36,"edges":"lamps","design":"deco"},
+  "berlin-1920s":  {"palette":"lapis","night":97,"warmth":25,"haze":16,"city":56,"water":42,"foliage":46,"edges":"lamps","design":"deco"},
+  "london-1900s":  {"palette":"river","night":48,"warmth":18,"haze":71,"city":47,"water":76,"foliage":36,"edges":"lamps","design":"print"},
+  "cairo-2500-bc": {"palette":"ochre","night":12,"warmth":98,"haze":29,"city":21,"water":0,"foliage":76,"edges":"palms","design":"stone"},
+  "tokyo-1850":    {"palette":"sakura","night":18,"warmth":52,"haze":22,"city":31,"water":58,"foliage":95,"edges":"blossom","design":"ink"},
+  "tokyo-1980s":   {"palette":"iris","night":94,"warmth":49,"haze":14,"city":88,"water":34,"foliage":56,"edges":"wires","design":"neon"},
+  "new-york-1930s":{"palette":"copper","night":57,"warmth":82,"haze":20,"city":83,"water":83,"foliage":12,"edges":"clear","design":"deco"}
+}

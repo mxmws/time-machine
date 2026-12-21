@@ -1,0 +1,10 @@
+{
+  "people": ["File:Bundesarchiv Bild 183-19444-0005, Berlin, Bau Karl-Marx-Allee, Besucher.jpg", "File:Bundesarchiv Bild 183-29648-0003, Berlin, Bauarbeiter.jpg", "File:Bundesarchiv Bild 183-19400-0147, Berlin, Café \"Warschau\", Terrasse.jpg"],
+  "street": ["File:Bundesarchiv Bild 183-18150-0002, Berlin, Stalinallee, Wohnblocks, Nacht.jpg", "File:Berlin- Verkehr am Kurfürstendamm - LABW - Staatsarchiv Freiburg W 134 Nr. 048871.jpeg", "File:Berlin Kurfürstendamm 044721.jpg"],
+  "building": ["File:Berlin Kongresshalle 1957.jpg", "File:Bundesarchiv Bild 183-18119-0005, Berlin, Bau Karl-Marx-Allee, Hochhaus Strausberger Platz.jpg", "File:Berlin Interbau Hansabibliothek 048915a.jpg"],
+  "canvas": ["File:Berlin- Keramikvase am Kurfürstendamm; Ecke Gerolmannstraße - LABW - Staatsarchiv Freiburg W 134 Nr. 048870a.jpeg", "File:Bundesarchiv Bild 183-21115-0006, Berlin, Stalinallee, Wohnblock, Skulpturen, Nacht.jpg"],
+  "interior": ["File:Bundesarchiv Bild 183-28596-0007, Berlin, Möbelausstellung, Esszimmer.jpg", "File:Bundesarchiv B 145 Bild-P048389, Berlin, Sendesaal des SFB in der Masurenallee.jpg", "File:Schwedenhaus, Berlin-Hansaviertel, Treppenhaus 1957.jpg"],
+  "book": ["File:Bundesarchiv Bild 183-63107-0001, Berlin, Postzeitungsvertrieb, Zeitungshändlerin.jpg"],
+  "famous": ["File:Bertolt-Brecht.jpg|Bertolt Brecht", "File:ErnstReuter1951 (cropped).jpg|Ernst Reuter", "File:Fritz-Kortner-1959.jpg|Fritz Kortner"],
+  "notes": "no book found; canvas is public art in photos"
+}

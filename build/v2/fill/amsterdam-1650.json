@@ -1,0 +1,10 @@
+{
+  "people": ["File:Le Marché aux herbes d'Amsterdam - Gabriel Metsu - Musée du Louvre Peintures INV 1460.jpg", "File:Pieter de Hooch - At the Linen Closet.jpg", "File:Groep figuren in zeventiende-eeuwse kleding, RP-T-1945-28-21.jpg"],
+  "street": ["File:Gerrit Adriaensz. Berckheyde - De bocht van de Herengracht te Amsterdam.jpg", "File:The Martelaarsgracht in Amsterdam 1670 Jan van der Heyden.jpg", "File:SA 3044-De Dam, gezien naar het Noorden, met het Stadhuis in aanbouw-De Dam, met vismarkt.jpg"],
+  "building": ["File:Het stadhuis op de Dam te Amsterdam Rijksmuseum SK-A-1733.jpeg", "File:Gerrit Berckheyde - View of the Amsterdam Town Hall, Nieuwe Kerk, and Dam Square with the Weigh House.jpg", "File:Het oude stadhuis in Amsterdam Rijksmuseum SK-C-1409.jpeg"],
+  "canvas": ["File:Jan van der Heyden - Canal in Amsterdam.jpg", "File:De Nieuwe Kerk en het stadhuis op de Dam in Amsterdam Rijksmuseum SK-A-305.jpeg", "File:Amsterdams stadsgezicht met huizen aan de Herengracht en de oude Haarlemmersluis Rijksmuseum SK-A-154.jpeg"],
+  "interior": ["File:Emanuel de Witte, The Interior of the Oude Kerk, Amsterdam, c. 1660, NGA 130808.jpg", "File:Pieter de Hooch - The Council Chamber in Amsterdam Town Hall - WGA11710.jpg", "File:Emanuel de Witte (c.1615-1617-1692) - The Interior of the Oude Kerk, Amsterdam, during a Sermon - NG1053 - National Gallery.jpg"],
+  "book": ["File:Oudste krant Nederland 1618.jpg|Courante uyt Italien, Duytslandt, &c.", "File:Spinoza Ethica.jpg|Ethics (Spinoza)"],
+  "famous": ["File:Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg|Rembrandt", "File:Joost van den Vondel (1587-1679). Dichter Rijksmuseum SK-A-1904.jpeg|Joost van den Vondel", "File:Spinoza.jpg|Baruch Spinoza"],
+  "notes": "Book pile weak (1618 newspaper, plain Ethica title page); Blaeu Atlas page skipped (map); Gysbreght title found was an 1890s design."
+}

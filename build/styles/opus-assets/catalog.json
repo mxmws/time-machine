@@ -1,0 +1,110 @@
+[
+  [
+    {
+      "id": "brass-dividers",
+      "name": "Brass dividers",
+      "detail": "Open chart dividers. Two tapered pointed legs, shoulder screws, a small thumbwheel. Warm brass against indigo."
+    },
+    {
+      "id": "composing-stick",
+      "name": "Printer’s composing stick",
+      "detail": "Early twentieth-century hand-set letterpress, a steel composing stick with a thumb clamp and two rows of graphite-grey metal sorts catching warm light. Some raised reversed Latin letterforms."
+    },
+    {
+      "id": "thread-card",
+      "name": "Embroidery thread card",
+      "detail": "Well-used notched pale card with several loops of burgundy and ochre floss, a few loose threads, and a slender embroidery needle tucked into one loop."
+    },
+    {
+      "id": "baren",
+      "name": "Woodblock printing baren",
+      "detail": "Traditional Japanese hand printing pad wrapped in folded bamboo sheath with a tied curved handle across the disk, straw-colored leaf fibers, ink-darkened translucent apron edges."
+    },
+    {
+      "id": "glass-plate",
+      "name": "Photographic glass plate",
+      "detail": "An empty dark blue photographic negative glass plate pulled halfway out of a buff sleeve with a handwritten exposure in pencil. Glass edges distinctly greenish with an angular bright highlight. No scenery."
+    }
+  ],
+  [
+    {
+      "id": "cezve",
+      "name": "Copper cezve",
+      "detail": "Small hammered copper coffee pot seen from above, dark coffee at rim, narrow pouring lip and long dark wooden handle. Subtle chased bands and copper hammer marks."
+    },
+    {
+      "id": "matchbox",
+      "name": "Paper matchbox",
+      "detail": "A half open early matchbox with burnt red match heads, rough sandy striker, and a small original illustrated curling flame label in ochre and rust."
+    },
+    {
+      "id": "lacquer-inro",
+      "name": "Lacquered inrō",
+      "detail": "Japanese segmented lacquer case in brown-black, seam lines between compartments, gold grass sprig design, rust braided cord and an ivory-tone wooden toggle."
+    },
+    {
+      "id": "lunch-tin",
+      "name": "Enamel lunch tin",
+      "detail": "A rectangular lidded enamel food tin with shaped wire clasp, faded blue-green paint, visible chips revealing dark steel, and subtle rounded bevels."
+    },
+    {
+      "id": "wrapped-bento",
+      "name": "Cloth-wrapped lunch box",
+      "detail": "Bento box wrapped in warm faded persimmon or indigo cloth, four folded corners easing into a tied central knot, cotton weave and restrained alternating running lines."
+    }
+  ],
+  [
+    {
+      "id": "luggage-key",
+      "name": "Luggage strap and key",
+      "detail": "A worn rolled leather luggage strap and a stamped brass key tucked under its loop. Tan stitch dashes, crisp buckled metal, round punched holes."
+    },
+    {
+      "id": "railway-whistle",
+      "name": "Railway whistle",
+      "detail": "Plain old brass railway whistle with narrow mouthpiece and unmistakable open sound slot and a small loop for a forest-green cotton lanyard. Top-down in diagonal orientation."
+    },
+    {
+      "id": "opera-glasses",
+      "name": "Folding opera glasses",
+      "detail": "Small early twentieth century opera glasses laid flat, twin flared brown enamel barrels, gold trim and cloth case peek, focus wheel and smoky blue-green lens highlights."
+    },
+    {
+      "id": "folding-camera",
+      "name": "Folding bellows camera",
+      "detail": "Early foldout camera resting on its back with bellows partially unfolded. Top-down design showing dark textured leather back, evenly spaced black pleats, front lens disk and chrome hinge."
+    },
+    {
+      "id": "bicycle-bell",
+      "name": "Bicycle bell",
+      "detail": "Brushed nickel bicycle bell face with brown base, brass highlights, a spring steel thumb lever projecting diagonally, and a small pair of screws. Muted enamel cap."
+    }
+  ],
+  [
+    {
+      "id": "film-canister",
+      "name": "35 mm film cassette",
+      "detail": "Late twentieth-century dark-green and ochre metal 35 mm film cassette resting sideways with a short brown film tail showing sprocket holes. Original typography with simple 400 and 36 markings."
+    },
+    {
+      "id": "cassette-player",
+      "name": "Pocket cassette player",
+      "detail": "Generic compact tape player seen from the front while lying flat on the desk, blue-grey plastic, visible brown tape reels behind window, small silver transport buttons, restrained coral play accent."
+    },
+    {
+      "id": "floppy-disk",
+      "name": "Floppy disk",
+      "detail": "Three-and-a-half inch disk in dull plum plastic, brushed steel shutter, density hole, ridges and small cream handwritten label. No invented trademark."
+    },
+    {
+      "id": "mp3-player",
+      "name": "Pocket MP3 player",
+      "detail": "Early 2000s brushed-aluminum pocket audio device with monochrome green LCD, circular tactile buttons and wired earbuds, original unbranded early digital industrial design."
+    },
+    {
+      "id": "flip-phone",
+      "name": "Flip phone",
+      "detail": "Early 2000s open clamshell phone, silver-blue housing, lime tinted small monochrome screen and raised physical keypad with tiny legends. Short stub antenna, no brand."
+    }
+  ]
+]

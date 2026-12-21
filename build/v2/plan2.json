@@ -1,0 +1,338 @@
+[
+{
+"slug": "rome-1910s",
+"city": "Rome",
+"qid": "Q220",
+"decade": 1910
+},
+{
+"slug": "amsterdam-1910s",
+"city": "Amsterdam",
+"qid": "Q727",
+"decade": 1910
+},
+{
+"slug": "madrid-1910s",
+"city": "Madrid",
+"qid": "Q2807",
+"decade": 1910
+},
+{
+"slug": "istanbul-1910s",
+"city": "Istanbul",
+"qid": "Q406",
+"decade": 1910
+},
+{
+"slug": "prague-1910s",
+"city": "Prague",
+"qid": "Q1085",
+"decade": 1910
+},
+{
+"slug": "moscow-1910s",
+"city": "Moscow",
+"qid": "Q649",
+"decade": 1910
+},
+{
+"slug": "chisinau-1910s",
+"city": "Chișinău",
+"qid": "Q21197",
+"decade": 1910
+},
+{
+"slug": "rome-1930s",
+"city": "Rome",
+"qid": "Q220",
+"decade": 1930
+},
+{
+"slug": "amsterdam-1930s",
+"city": "Amsterdam",
+"qid": "Q727",
+"decade": 1930
+},
+{
+"slug": "madrid-1930s",
+"city": "Madrid",
+"qid": "Q2807",
+"decade": 1930
+},
+{
+"slug": "istanbul-1930s",
+"city": "Istanbul",
+"qid": "Q406",
+"decade": 1930
+},
+{
+"slug": "prague-1930s",
+"city": "Prague",
+"qid": "Q1085",
+"decade": 1930
+},
+{
+"slug": "moscow-1930s",
+"city": "Moscow",
+"qid": "Q649",
+"decade": 1930
+},
+{
+"slug": "chisinau-1930s",
+"city": "Chișinău",
+"qid": "Q21197",
+"decade": 1930
+},
+{
+"slug": "rome-1940s",
+"city": "Rome",
+"qid": "Q220",
+"decade": 1940
+},
+{
+"slug": "amsterdam-1940s",
+"city": "Amsterdam",
+"qid": "Q727",
+"decade": 1940
+},
+{
+"slug": "madrid-1940s",
+"city": "Madrid",
+"qid": "Q2807",
+"decade": 1940
+},
+{
+"slug": "istanbul-1940s",
+"city": "Istanbul",
+"qid": "Q406",
+"decade": 1940
+},
+{
+"slug": "prague-1940s",
+"city": "Prague",
+"qid": "Q1085",
+"decade": 1940
+},
+{
+"slug": "moscow-1940s",
+"city": "Moscow",
+"qid": "Q649",
+"decade": 1940
+},
+{
+"slug": "chisinau-1940s",
+"city": "Chișinău",
+"qid": "Q21197",
+"decade": 1940
+},
+{
+"slug": "rome-1960s",
+"city": "Rome",
+"qid": "Q220",
+"decade": 1960
+},
+{
+"slug": "amsterdam-1960s",
+"city": "Amsterdam",
+"qid": "Q727",
+"decade": 1960
+},
+{
+"slug": "madrid-1960s",
+"city": "Madrid",
+"qid": "Q2807",
+"decade": 1960
+},
+{
+"slug": "istanbul-1960s",
+"city": "Istanbul",
+"qid": "Q406",
+"decade": 1960
+},
+{
+"slug": "prague-1960s",
+"city": "Prague",
+"qid": "Q1085",
+"decade": 1960
+},
+{
+"slug": "moscow-1960s",
+"city": "Moscow",
+"qid": "Q649",
+"decade": 1960
+},
+{
+"slug": "chisinau-1960s",
+"city": "Chișinău",
+"qid": "Q21197",
+"decade": 1960
+},
+{
+"slug": "rome-1980s",
+"city": "Rome",
+"qid": "Q220",
+"decade": 1980
+},
+{
+"slug": "amsterdam-1980s",
+"city": "Amsterdam",
+"qid": "Q727",
+"decade": 1980
+},
+{
+"slug": "madrid-1980s",
+"city": "Madrid",
+"qid": "Q2807",
+"decade": 1980
+},
+{
+"slug": "istanbul-1980s",
+"city": "Istanbul",
+"qid": "Q406",
+"decade": 1980
+},
+{
+"slug": "prague-1980s",
+"city": "Prague",
+"qid": "Q1085",
+"decade": 1980
+},
+{
+"slug": "moscow-1980s",
+"city": "Moscow",
+"qid": "Q649",
+"decade": 1980
+},
+{
+"slug": "chisinau-1980s",
+"city": "Chișinău",
+"qid": "Q21197",
+"decade": 1980
+},
+{
+"slug": "rome-2000s",
+"city": "Rome",
+"qid": "Q220",
+"decade": 2000
+},
+{
+"slug": "amsterdam-2000s",
+"city": "Amsterdam",
+"qid": "Q727",
+"decade": 2000
+},
+{
+"slug": "madrid-2000s",
+"city": "Madrid",
+"qid": "Q2807",
+"decade": 2000
+},
+{
+"slug": "istanbul-2000s",
+"city": "Istanbul",
+"qid": "Q406",
+"decade": 2000
+},
+{
+"slug": "prague-2000s",
+"city": "Prague",
+"qid": "Q1085",
+"decade": 2000
+},
+{
+"slug": "moscow-2000s",
+"city": "Moscow",
+"qid": "Q649",
+"decade": 2000
+},
+{
+"slug": "chisinau-2000s",
+"city": "Chișinău",
+"qid": "Q21197",
+"decade": 2000
+},
+{
+"slug": "rome-2010s",
+"city": "Rome",
+"qid": "Q220",
+"decade": 2010
+},
+{
+"slug": "amsterdam-2010s",
+"city": "Amsterdam",
+"qid": "Q727",
+"decade": 2010
+},
+{
+"slug": "madrid-2010s",
+"city": "Madrid",
+"qid": "Q2807",
+"decade": 2010
+},
+{
+"slug": "istanbul-2010s",
+"city": "Istanbul",
+"qid": "Q406",
+"decade": 2010
+},
+{
+"slug": "prague-2010s",
+"city": "Prague",
+"qid": "Q1085",
+"decade": 2010
+},
+{
+"slug": "moscow-2010s",
+"city": "Moscow",
+"qid": "Q649",
+"decade": 2010
+},
+{
+"slug": "chisinau-2010s",
+"city": "Chișinău",
+"qid": "Q21197",
+"decade": 2010
+},
+{
+"slug": "rome-2020s",
+"city": "Rome",
+"qid": "Q220",
+"decade": 2020
+},
+{
+"slug": "amsterdam-2020s",
+"city": "Amsterdam",
+"qid": "Q727",
+"decade": 2020
+},
+{
+"slug": "madrid-2020s",
+"city": "Madrid",
+"qid": "Q2807",
+"decade": 2020
+},
+{
+"slug": "istanbul-2020s",
+"city": "Istanbul",
+"qid": "Q406",
+"decade": 2020
+},
+{
+"slug": "prague-2020s",
+"city": "Prague",
+"qid": "Q1085",
+"decade": 2020
+},
+{
+"slug": "moscow-2020s",
+"city": "Moscow",
+"qid": "Q649",
+"decade": 2020
+},
+{
+"slug": "chisinau-2020s",
+"city": "Chișinău",
+"qid": "Q21197",
+"decade": 2020
+}
+]

@@ -1,0 +1,129 @@
+
+  /* the pictures slide; the map stays */
+  .content { position: absolute; inset: 0; }
+  /* ---------- the region map ---------- */
+  .map { position: absolute; z-index: 2; left: 69%; top: 75%; width: 28%; height: 21%; overflow: hidden; border-radius: 3px; pointer-events: none;
+    background: var(--sea); border: .32cqw solid var(--frame); box-shadow: 0 .4cqw 1.1cqw rgba(0,0,0,.32); rotate: .8deg; font-family: var(--mfont);
+    transition: background-color .9s, border-color .9s; }
+  .board.tall .map { left: 70%; top: 81%; width: 26%; height: 16%; border-width: .8cqw; }
+  .map svg { display: block; }
+  .map .world { transition: transform var(--ms, 0ms) cubic-bezier(.45, 0, .25, 1); }
+  .map .land { fill: var(--land); stroke: var(--coast); stroke-width: var(--cw, 1px); vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .9s, stroke .9s; }
+  .map .grat { fill: none; stroke: var(--grat); stroke-width: var(--gw, .5px); vector-effect: non-scaling-stroke; transition: stroke .9s; }
+  .map .sea-h { opacity: var(--hatch, 0); transition: opacity .9s; } .map .hl { stroke: var(--coast); stroke-width: .1; }
+  .map .dot { r: calc(2.6px * var(--k, .1)); fill: var(--dot); transition: r var(--ms, 0ms), fill .9s; }
+  .map .sign .dot { r: calc(3.4px * var(--k, .1)); }
+  .map .here .dot { r: calc(5px * var(--k, .1)); fill: var(--here); }
+  .map .ring { r: 0; fill: none; }
+  .map .here .ring { r: calc(5px * var(--k, .1)); stroke: var(--here); stroke-width: calc(1.6px * var(--k, .1)); transform-box: fill-box; transform-origin: center;
+    animation: ping 2.2s ease-out infinite; }
+  @keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
+  .map .lb { font-size: calc(10px * var(--k, .1)); fill: var(--ink); paint-order: stroke; stroke: var(--halo); stroke-width: calc(2.6px * var(--k, .1)); stroke-linejoin: round;
+    transform: translate(calc(6px * var(--k, .1)), calc(3.5px * var(--k, .1))); opacity: 0; transition: font-size var(--ms, 0ms), stroke-width var(--ms, 0ms), transform var(--ms, 0ms), opacity .5s; }
+  .map .sign .lb { opacity: .8; } .map .here .lb { opacity: 1; font-weight: 700; font-size: calc(12.5px * var(--k, .1)); }
+  .map .trip { fill: none; stroke: var(--here); stroke-width: calc(2.2px * var(--k, .1)); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .map .trip.go { animation: trip 3.2s ease forwards; }
+  @keyframes trip { 0% { stroke-dashoffset: 1; opacity: 1; } 30% { stroke-dashoffset: 0; opacity: 1; } 75% { opacity: .9; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .map .rose { opacity: var(--rose, 0); fill: none; stroke: var(--coast); stroke-width: .8; transition: opacity .9s; }
+  .map .rose path { fill: var(--coast); } .map .rose text { fill: var(--ink); stroke: none; font-size: 7px; text-anchor: middle; }
+  /* map styles through the ages */
+  .map.mg-ancient { --sea: #cdb88c; --land: #ecdcb0; --coast: #6b4f2a; --cw: 1.2px; --grat: rgba(107,79,42,.16); --ink: #3b2a14; --halo: #ecdcb0; --dot: #6b4f2a; --here: #a3342a; --frame: #8a6a3a; --mfont: "Cinzel", serif; --hatch: .22; }
+  .map.mg-old { --sea: #d9c9a0; --land: #f2e6c4; --coast: #5a3d22; --cw: 1.4px; --grat: rgba(90,61,34,.22); --ink: #3a2814; --halo: #f2e6c4; --dot: #5a3d22; --here: #b0302a; --frame: #3a2814; --mfont: "IM Fell English", serif; --hatch: .35; --rose: 1; }
+  .map.mg-atlas { --sea: #bcd3d6; --land: #f2e8cc; --coast: #4d4436; --cw: .9px; --grat: rgba(77,68,54,.22); --ink: #2b241a; --halo: #f2e8cc; --dot: #4d4436; --here: #b5473a; --frame: #f7f1e3; --mfont: "Playfair Display", serif; --rose: .85; }
+  .map.mg-deco { --sea: #1f3b57; --land: #e9cf7a; --coast: #e9cf7a; --cw: 0px; --grat: rgba(233,207,122,.16); --ink: #fff4d0; --halo: #1f3b57; --dot: #fff4d0; --here: #e8553c; --frame: #141414; --mfont: "Josefin Sans", sans-serif; }
+  .map.mg-war { --sea: #9aa58a; --land: #d0c79e; --coast: #3c3a2a; --cw: 1px; --grat: rgba(30,30,20,.4); --gw: .7px; --ink: #1d1d1b; --halo: #d0c79e; --dot: #1d1d1b; --here: #8c2b24; --frame: #3c3a2a; --mfont: "Special Elite", monospace; }
+  .map.mg-mid { --sea: #84cbc6; --land: #f7ecd2; --coast: #e05d4b; --cw: 1.4px; --grat: transparent; --ink: #1b1b1b; --halo: #f7ecd2; --dot: #1b1b1b; --here: #e05d4b; --frame: #fff; --mfont: "DM Serif Display", serif; }
+  .map.mg-retro { --sea: #e9cfa4; --land: #d2691e; --coast: #8b3a12; --cw: 1px; --grat: rgba(139,58,18,.18); --ink: #2a1d12; --halo: #f3e0c0; --dot: #2a1d12; --here: #2a1d12; --frame: #5a3418; --mfont: "Righteous", sans-serif; }
+  .map.mg-neon { --sea: #100c18; --land: #1d1630; --coast: #1fb8d6; --cw: 1.3px; --grat: rgba(255,46,136,.32); --ink: #ff5fa8; --halo: #100c18; --dot: #1fb8d6; --here: #ff2e88; --frame: #1fb8d6; --mfont: "Space Grotesk", sans-serif; }
+  .map.mg-modern { --sea: #aad3ef; --land: #f2efe9; --coast: #c5bfb3; --cw: .8px; --grat: transparent; --ink: #333; --halo: #fff; --dot: #555; --here: #e8433b; --frame: #fff; --mfont: "Inter", sans-serif; }
+  .map.mg-dark { --sea: #16181c; --land: #2b2f36; --coast: #454b55; --cw: .8px; --grat: transparent; --ink: #e8e8e8; --halo: #16181c; --dot: #9aa0a8; --here: #2bb673; --frame: #2b2f36; --mfont: "Inter", sans-serif; }
+
+  /* ---------- period skins: the time machine and the room around the board ---------- */
+  body { background-color: var(--pg, #2a2622); transition: background-color .8s;
+    background-image: radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 75%), var(--pgimg, none); }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: var(--motif, none); background-size: var(--motif-size, 72px); opacity: .07; }
+  .odo { background: var(--dial, #0e0d0c); border-radius: var(--dial-r, 7px); transition: background .6s, box-shadow .6s, border-radius .6s;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.45), var(--ring, 0 0 0 2px #6e531b, 0 0 0 4px var(--gold)), 0 6px 16px rgba(0,0,0,.5); }
+  .odo .d { background: var(--drum, linear-gradient(#141312, #2f2c29 50%, #141312)); }
+  .odo .d::before { opacity: var(--shade, 1); }
+  .odo .strip span { font-family: var(--dfont, var(--type)); color: var(--dcol, #f2e9d0); text-shadow: var(--dglow, none); font-size: var(--dsize, 32px); }
+  .odo .sfx { font-family: var(--dfont, var(--type)); color: var(--dcol, #f2e9d0); text-shadow: var(--dglow, none); }
+  .stick i { background: var(--stick, linear-gradient(90deg, #8a7240, #e8d48f, #8a7240)); }
+  .stick i::before { background: var(--knob, radial-gradient(circle at 35% 35%, #ff9b84, #c8452c 55%, #5e1a0f)); }
+  .stick::after { background: var(--base, linear-gradient(#5b5047, #2b2622)); }
+  .lever .lt { color: var(--ltc, #e9e1d2); font-family: var(--ltf, var(--type)); }
+  .lever .lt b { color: var(--lta, var(--gold)); font-family: var(--ltbf, var(--hand)); }
+  .sk-egypt { --pg: #14213a; --pgimg: repeating-linear-gradient(90deg, rgba(201,162,39,.06) 0 2px, transparent 2px 46px); --dial: linear-gradient(#e0c58a, #b8904a); --ring: 0 0 0 3px #1f3f7a, 0 0 0 6px #c9a227;
+    --drum: linear-gradient(#c9a464, #e6cf98 50%, #c9a464); --dfont: "Marcellus", serif; --dcol: #2a1d10; --dglow: 0 1px 0 rgba(255,255,255,.45); --shade: .25; --dial-r: 4px;
+    --stick: linear-gradient(90deg, #9a7a24, #f2d78a, #9a7a24); --knob: radial-gradient(circle at 35% 35%, #8fb0ff, #2b4c8c 55%, #101f40); --base: linear-gradient(#c9a464, #7a5a24);
+    --ltc: #e9d9b0; --lta: #f2d78a; --ltf: "Marcellus", serif; --ltbf: "Marcellus", serif; }
+  .sk-classical { --pg: #262422; --pgimg: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.04) 41%, transparent 43%), linear-gradient(70deg, transparent 60%, rgba(255,255,255,.035) 61%, transparent 63%);
+    --dial: linear-gradient(#f4f1ea, #d6d0c4); --ring: 0 0 0 3px #9e2a2b; --drum: linear-gradient(#e2ddd2, #fbf9f4 50%, #e2ddd2); --dfont: "Cinzel", serif; --dcol: #222; --shade: .2; --dial-r: 2px;
+    --stick: linear-gradient(90deg, #6a4a22, #c79a52, #6a4a22); --knob: radial-gradient(circle at 35% 35%, #e07a6a, #9e2a2b 55%, #4a1010); --base: linear-gradient(#d6d0c4, #8a8478);
+    --ltc: #d8d2c6; --lta: #e9d9b0; --ltf: "Cinzel", serif; --ltbf: "Cinzel", serif; }
+  .sk-byzantine { --pg: #1f0c22; --pgimg: radial-gradient(circle, rgba(212,175,55,.13) 1px, transparent 1.6px) 0 0 / 9px 9px; --dial: #3b1a3a; --ring: 0 0 0 2px #d4af37, 0 0 0 5px #3b1a3a, 0 0 0 7px #d4af37;
+    --drum: linear-gradient(#2a0f2a, #4a1f4a 50%, #2a0f2a); --dfont: "Cinzel", serif; --dcol: #f3dc8a; --stick: linear-gradient(90deg, #9a7a24, #f3dc8a, #9a7a24);
+    --knob: radial-gradient(circle at 35% 35%, #ff9a9a, #8a1c2c 55%, #3a0810); --ltc: #e8d0e8; --lta: #f3dc8a; --ltf: "Cinzel", serif; --ltbf: "Cinzel", serif; }
+  .sk-medieval { --pg: #1f1610; --pgimg: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 3px, transparent 3px 26px); --dial: #f2e7cf; --ring: 0 0 0 3px #b0302a, 0 0 0 6px #24427a;
+    --drum: linear-gradient(#e6d8b8, #f8efdc 50%, #e6d8b8); --dfont: "UnifrakturMaguntia", serif; --dcol: #1d1710; --shade: .2; --dial-r: 2px;
+    --stick: linear-gradient(90deg, #4a3018, #8a6236, #4a3018); --knob: radial-gradient(circle at 35% 35%, #8aa2e8, #24427a 55%, #0c1a38); --base: linear-gradient(#6a4a28, #2a1a0c);
+    --ltc: #e2d4b0; --lta: #e0c27a; --ltf: "IM Fell English", serif; --ltbf: "UnifrakturMaguntia", serif; }
+  .sk-renaissance { --pg: #251a12; --dial: linear-gradient(#5a3a1e, #3a2410); --ring: 0 0 0 2px #e0c06a, 0 0 0 5px #5a3a1e, 0 0 0 6px #b8963e; --drum: linear-gradient(#2a1a0e, #4a3018 50%, #2a1a0e);
+    --dfont: "IM Fell English", serif; --dcol: #f0e0b0; --stick: linear-gradient(90deg, #8a6a24, #e8cf7a, #8a6a24); --knob: radial-gradient(circle at 35% 35%, #e08a6a, #8c2f1c 55%, #3a1008);
+    --ltc: #e0cfa8; --lta: #e8cf7a; --ltf: "IM Fell English", serif; --ltbf: "IM Fell English", serif; }
+  .sk-baroque { --pg: #240b10; --pgimg: radial-gradient(ellipse 40% 25% at 50% 0%, rgba(184,150,62,.16), transparent); --dial: #120a08;
+    --ring: 0 0 0 2px #b8963e, 0 0 0 4px #120a08, 0 0 0 6px #e8cf7a, 0 0 14px rgba(232,207,122,.35); --drum: linear-gradient(#0a0604, #2a1a10 50%, #0a0604); --dfont: "IM Fell English", serif;
+    --dcol: #e8cf7a; --stick: linear-gradient(90deg, #8a6a24, #f3dc8a, #8a6a24); --knob: radial-gradient(circle at 35% 35%, #d86a7a, #6e1e2a 55%, #2a0810);
+    --ltc: #e0c8b0; --lta: #e8cf7a; --ltf: "IM Fell English", serif; --ltbf: "IM Fell English", serif; }
+  .sk-georgian { --pg: #16241c; --pgimg: repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 22px); --dial: #f6f3ea; --ring: 0 0 0 1px #1b1a18, 0 0 0 4px #f6f3ea, 0 0 0 5px #b89a4e;
+    --drum: linear-gradient(#ece8dc, #fffdf6 50%, #ece8dc); --dfont: "Della Respira", serif; --dcol: #1b1a18; --shade: .15; --dial-r: 40px;
+    --stick: linear-gradient(90deg, #7a7a7a, #e8e8e8, #7a7a7a); --knob: radial-gradient(circle at 35% 35%, #777, #1b1a18 60%); --base: linear-gradient(#3a4a3e, #1a241c);
+    --ltc: #d8e0d4; --lta: #e2c98a; --ltf: "Della Respira", serif; --ltbf: "Della Respira", serif; }
+  .sk-victorian { --pg: #2a1a20; --pgimg: radial-gradient(circle at 50% 50%, rgba(255,255,255,.045) 0 6px, transparent 7px) 0 0 / 34px 34px; --dial: linear-gradient(#e8d48f, #a8823a);
+    --ring: 0 0 0 2px #4a3416, 0 0 0 4px #c9a24a; --drum: linear-gradient(#e8e0cc, #fbf6ea 50%, #e8e0cc); --dfont: "Abril Fatface", serif; --dcol: #1e1a17; --shade: .2;
+    --ltc: #e4d4c8; --lta: #e2bf6a; --ltf: "Abril Fatface", serif; --ltbf: "Playfair Display", serif; }
+  .sk-1900s { --pg: #1e231a; --pgimg: radial-gradient(ellipse 40% 60% at 0% 50%, rgba(201,162,74,.09), transparent), radial-gradient(ellipse 40% 60% at 100% 50%, rgba(201,162,74,.09), transparent);
+    --dial: linear-gradient(#2f4a3a, #1a2c22); --ring: 0 0 0 2px #b87333, 0 0 0 5px #1a2c22, 0 0 0 6px #b87333; --drum: linear-gradient(#f0e6cc, #fffaf0 50%, #f0e6cc); --dfont: "Playfair Display", serif;
+    --dcol: #2b1d16; --shade: .2; --dial-r: 18px; --stick: linear-gradient(90deg, #7a4a20, #e0a070, #7a4a20); --ltc: #dfe4d0; --lta: #e0a070; --ltf: "Playfair Display", serif; --ltbf: "Playfair Display", serif; }
+  .sk-1910s { --pg: #22262a; --dial: linear-gradient(#4a525a, #2a3036); --ring: 0 0 0 2px #8a7a4a, 0 2px 0 3px #1a1e22; --drum: linear-gradient(#1a1e22, #3a4148 50%, #1a1e22); --dfont: "Federo", serif;
+    --dcol: #efe8da; --stick: linear-gradient(90deg, #3a3f44, #9aa2aa, #3a3f44); --knob: radial-gradient(circle at 35% 35%, #c47a84, #7d2e3a 55%, #3a1018);
+    --ltc: #d4d8dc; --lta: #d9b26a; --ltf: "Federo", serif; --ltbf: "Federo", serif; }
+  .sk-1920s { --pg: #121212; --pgimg: repeating-conic-gradient(from 0deg at 50% 0%, rgba(201,162,39,.07) 0 2deg, transparent 2deg 9deg); --dial: #0a0a0a;
+    --ring: 0 0 0 2px #c9a227, 0 0 0 5px #0a0a0a, 0 0 0 6px #c9a227; --dfont: "Limelight", serif; --dcol: #e9cf7a; --dial-r: 3px; --ltc: #e8e0c8; --lta: #e9cf7a; --ltf: "Poiret One", serif; --ltbf: "Limelight", serif; }
+  .sk-1930s { --pg: #0f1e2b; --pgimg: repeating-linear-gradient(0deg, transparent 0 18px, rgba(255,255,255,.035) 18px 20px); --dial: linear-gradient(#f2f6f8, #9aa7b0); --ring: 0 0 0 2px #2f6f8f, 0 0 0 4px #dfe6ea;
+    --drum: linear-gradient(#cfd8de, #ffffff 50%, #cfd8de); --dfont: "Josefin Sans", sans-serif; --dcol: #1c1c1c; --shade: .15; --dial-r: 30px;
+    --stick: linear-gradient(90deg, #8a96a0, #ffffff, #8a96a0); --knob: radial-gradient(circle at 35% 35%, #fff0b0, #f2c14e 55%, #8a6410); --base: linear-gradient(#cfd8de, #6a7680);
+    --ltc: #d8e4ec; --lta: #f2c14e; --ltf: "Josefin Sans", sans-serif; --ltbf: "Josefin Sans", sans-serif; }
+  .sk-1940s { --pg: #2a2c20; --pgimg: repeating-linear-gradient(45deg, rgba(0,0,0,.13) 0 10px, transparent 10px 20px); --dial: #c8bf96; --ring: 0 0 0 3px #1d1d1b;
+    --drum: linear-gradient(#bab08a, #d8cfa8 50%, #bab08a); --dfont: "Stardos Stencil", "Special Elite", monospace; --dcol: #1d1d1b; --shade: .15; --dial-r: 2px;
+    --stick: linear-gradient(90deg, #2a2c22, #6a6e5a, #2a2c22); --knob: radial-gradient(circle at 35% 35%, #d07060, #8c2b24 55%, #3a0c08); --base: linear-gradient(#5a5c48, #2a2c20);
+    --ltc: #d8d4bc; --lta: #e0c87a; --ltf: "Special Elite", monospace; --ltbf: "Stardos Stencil", monospace; }
+  .sk-1950s { --pg: #10302e; --pgimg: radial-gradient(circle, rgba(255,209,102,.13) 1.5px, transparent 2px) 0 0 / 28px 28px; --dial: #f4efe4; --ring: 0 0 0 3px #e05d4b, 0 0 0 5px #f4efe4;
+    --drum: linear-gradient(#ebe4d4, #fffaf0 50%, #ebe4d4); --dfont: "DM Serif Display", serif; --dcol: #1b1b1b; --shade: .12; --dial-r: 14px;
+    --stick: linear-gradient(90deg, #9aa4aa, #ffffff, #9aa4aa); --knob: radial-gradient(circle at 35% 35%, #ffb3a8, #e05d4b 55%, #7a2018); --base: linear-gradient(#2a8c8c, #145050);
+    --ltc: #d8f0ec; --lta: #ffd166; --ltf: "DM Serif Display", serif; --ltbf: "DM Serif Display", serif; }
+  .sk-1960s { --pg: #2b0f2a; --pgimg: repeating-radial-gradient(circle at 50% 120%, rgba(232,51,111,.09) 0 14px, transparent 14px 28px); --dial: #ffffff; --ring: 0 0 0 4px #e8336f;
+    --drum: linear-gradient(#f2f2f2, #ffffff 50%, #f2f2f2); --dfont: "Shrikhand", serif; --dcol: #111; --shade: .08; --dial-r: 26px;
+    --stick: linear-gradient(90deg, #ddd, #fff, #ddd); --knob: radial-gradient(circle at 35% 35%, #ffc070, #ff7a00 55%, #8a3a00); --base: linear-gradient(#e8336f, #8a1040);
+    --ltc: #f8d8e8; --lta: #ffe14d; --ltf: "Shrikhand", serif; --ltbf: "Shrikhand", serif; }
+  .sk-1970s { --pg: #24180e; --pgimg: repeating-linear-gradient(0deg, rgba(210,105,30,.12) 0 6px, rgba(212,160,23,.08) 6px 12px, transparent 12px 60px); --dial: #1a120c;
+    --ring: 0 0 0 3px #d2691e, 0 0 0 5px #1a120c, 0 0 0 7px #d4a017; --drum: linear-gradient(#0e0a06 49%, #000 50%, #1e160e 51%); --dfont: "Righteous", sans-serif; --dcol: #fff3d6; --dial-r: 12px;
+    --stick: linear-gradient(90deg, #6a3a14, #b07040, #6a3a14); --knob: radial-gradient(circle at 35% 35%, #fff0a0, #ffd23f 55%, #8a6a00); --base: linear-gradient(#8b3a12, #3a1a08);
+    --ltc: #f3e0c0; --lta: #ffd23f; --ltf: "Righteous", sans-serif; --ltbf: "Righteous", sans-serif; }
+  .sk-1980s { --pg: #0b0812; --pgimg: linear-gradient(rgba(255,46,136,.17) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(90deg, rgba(31,184,214,.13) 1px, transparent 1px) 0 0 / 32px 100%;
+    --dial: #050307; --ring: 0 0 0 2px #1fb8d6, 0 0 14px #ff2e88; --drum: linear-gradient(#0a060c, #140c18 50%, #0a060c); --dfont: "VT323", monospace; --dcol: #ff4f9e;
+    --dglow: 0 0 6px #ff2e88, 0 0 12px #ff2e88; --dsize: 42px; --stick: linear-gradient(90deg, #1fb8d6, #bff4ff, #1fb8d6); --knob: radial-gradient(circle at 35% 35%, #ffd0ea, #ff2e88 55%, #6a0838);
+    --base: linear-gradient(#2a1a3a, #0b0812); --ltc: #bff4ff; --lta: #ff4f9e; --ltf: "VT323", monospace; --ltbf: "VT323", monospace; }
+  .sk-1990s { --pg: #1c1c22; --pgimg: radial-gradient(circle, rgba(255,210,63,.11) 2px, transparent 2.5px) 0 0 / 30px 30px, repeating-linear-gradient(60deg, transparent 0 40px, rgba(63,81,181,.09) 40px 44px);
+    --dial: linear-gradient(#d8d8d0, #a8a8a0); --ring: 0 0 0 2px #3f51b5, 0 2px 0 3px #6a6a64; --drum: linear-gradient(#93a67e, #b4c79c 50%, #93a67e); --dfont: "VT323", monospace; --dcol: #1c2a14;
+    --dsize: 42px; --shade: .1; --dial-r: 10px; --stick: linear-gradient(90deg, #888, #ddd, #888); --knob: radial-gradient(circle at 35% 35%, #9aa8ff, #3f51b5 55%, #141c50);
+    --base: linear-gradient(#a8a8a0, #5a5a54); --ltc: #e0e0e8; --lta: #ffd23f; --ltf: "Anton", sans-serif; --ltbf: "Anton", sans-serif; }
+  .sk-2000s { --pg: #0f1824; --pgimg: linear-gradient(180deg, rgba(255,255,255,.05), transparent 40%); --dial: linear-gradient(#ffffff, #cfe2f3 50%, #a8c8e8 51%, #e6f2ff);
+    --ring: 0 0 0 1px #6a90b8, 0 0 10px rgba(10,132,255,.45); --drum: linear-gradient(#f4f8fc, #ffffff 50%, #e2ecf6); --dfont: "Jost", sans-serif; --dcol: #16181c; --shade: .08; --dial-r: 20px;
+    --stick: linear-gradient(90deg, #9aa8b8, #ffffff, #9aa8b8); --knob: radial-gradient(circle at 35% 35%, #d8f4ff, #3ab0ff 55%, #0a5aa0); --base: linear-gradient(#d8e4f0, #7a90a8);
+    --ltc: #d8e8f8; --lta: #7cc8ff; --ltf: "Jost", sans-serif; --ltbf: "Jost", sans-serif; }
+  .sk-2010s { --pg: #18191b; --dial: #ffffff; --ring: 0 0 0 1px #e3e3e3; --drum: #ffffff; --dfont: "Space Grotesk", sans-serif; --dcol: #151515; --shade: 0; --dial-r: 8px;
+    --stick: #cfcfcf; --knob: #ff5a5f; --base: #5a5a5a; --ltc: #e8e8e8; --lta: #ff5a5f; --ltf: "Space Grotesk", sans-serif; --ltbf: "Space Grotesk", sans-serif; }
+  .sk-2020s { --pg: #0c0c0d; --pgimg: radial-gradient(ellipse 50% 40% at 50% 0%, rgba(91,91,214,.2), transparent); --dial: rgba(255,255,255,.07); --ring: 0 0 0 1px rgba(255,255,255,.22);
+    --drum: transparent; --dfont: "Inter", sans-serif; --dcol: #f6f6f4; --shade: 0; --dial-r: 16px; --stick: #3a3a3e; --knob: #2bb673; --base: #2a2a2e;
+    --ltc: #c8c8cc; --lta: #2bb673; --ltf: "Inter", sans-serif; --ltbf: "Inter", sans-serif; }

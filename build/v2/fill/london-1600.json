@@ -1,0 +1,10 @@
+{
+  "people": ["File:English-bourgeoisie-and-merchant.jpg", "File:Marcus Gheeraerts the Elder - Festival at Bermondsey (detail).jpg", "File:Wenceslas Hollar - The kitchen-maid (State 1).jpg"],
+  "street": ["File:London Bridge (1616) by Claes Van Visscher.jpg", "File:Baynard's Castle and Paul's Wharf Visscher 1616.jpg"],
+  "building": ["File:Wenceslaus-Hollar-The-second-Globe-playhouse-detail.png", "File:Wenceslas Hollar Old St Paul's Cathedral with spire.jpg", "File:Banqueting House London.jpg"],
+  "canvas": ["File:Marcus Gheeraerts the Elder - Festival at Bermondsey c. 1569.jpg"],
+  "interior": ["File:Swan-theatre-johannes-de-witt-ms-842-f132r-1596.jpg", "File:Middle Temple Hall, view looking towards High Table.jpg"],
+  "book": ["File:Sonnets1609titlepage.jpg|Shakespeare's sonnets", "File:Pericles 1609.jpg|Pericles, Prince of Tyre", "File:KJV-King-James-Version-Bible-first-edition-title-page-1611.jpg|King James Version"],
+  "famous": ["File:William Shakespeare by John Taylor, edited.jpg|William Shakespeare", "File:Darnley stage 3.jpg|Elizabeth I", "File:John Donne by Isaac Oliver.jpg|John Donne"],
+  "notes": "Visscher panorama skipped as canvas (thin strip); Hollar costume plates are c.1640; First Folio skipped (author portrait on title page); Middle Temple Hall is a modern photo."
+}

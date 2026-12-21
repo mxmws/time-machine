@@ -1,0 +1,10 @@
+node_modules/
+out/
+img/
+imgraw/
+*.log
+.DS_Store
+art-sources/lists/
+art-sources/site/
+art-sources/*.json
+!art-sources/tm-places.json

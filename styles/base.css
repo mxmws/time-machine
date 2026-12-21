@@ -1,0 +1,505 @@
+/* Generated from time-and-place.html. */
+
+  :root {
+    --paper: #efe6d4; --ink: #1d1a17; --accent: #c8452c; --accent2: #1f3b57; --gold: #c9a227;
+    --display: "Poiret One", serif;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --type: "Special Elite", "Courier New", monospace;
+    --hand: "Caveat", cursive;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+  .machine { position: relative; z-index: 70; flex-wrap: wrap; width: fit-content; max-width: 100%; margin: 0 auto; }
+  .board-wrap { flex: 1 1 auto; }
+  body { background: #2a2622; color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+
+  /* ---------- time machine ---------- */
+  .machine { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 1.2vw, 16px); padding: 8px 6px 10px; color: #e9e1d2; min-width: 0; }
+  .lever { display: flex; align-items: center; gap: 10px; background: none; border: none; color: inherit; cursor: pointer; padding: 4px; font-family: var(--type); opacity: .9; }
+  .lever:hover { opacity: 1; }
+  .lever:disabled { opacity: .2; cursor: default; }
+  .lever .lt { display: flex; flex-direction: column; line-height: 1.2; font-size: 13px; }
+  .earlier .lt { align-items: flex-end; text-align: right; } .later .lt { align-items: flex-start; }
+  .lever .lt b { font-weight: normal; font-family: var(--hand); font-size: 21px; color: var(--gold); }
+  .stick { position: relative; width: 36px; height: 40px; }
+  .stick::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 0; height: 9px; border-radius: 9px 9px 2px 2px; background: linear-gradient(#5b5047, #2b2622); box-shadow: inset 0 1px 0 #7a6d60; }
+  .stick i { position: absolute; left: 50%; bottom: 5px; width: 4px; height: 30px; margin-left: -2px; border-radius: 2px; transform-origin: 50% 100%;
+    background: linear-gradient(90deg, #8a7240, #e8d48f, #8a7240); transform: rotate(var(--tilt)); transition: transform .5s cubic-bezier(.3, 1.8, .5, 1); }
+  .stick i::before { content: ""; position: absolute; top: -9px; left: -6px; width: 16px; height: 16px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff9b84, #c8452c 55%, #5e1a0f); box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+  .earlier .stick i { --tilt: -28deg; } .later .stick i { --tilt: 28deg; }
+  .lever.pull .stick i { transform: rotate(calc(var(--tilt) * -1.3)); transition-duration: .18s; }
+  .lever:disabled .stick i { transform: rotate(0deg); }
+  .dial { display: flex; flex-direction: column; align-items: center; cursor: ns-resize; user-select: none; }
+  .odo { display: flex; gap: 4px; padding: 6px 8px; background: #0e0d0c; border-radius: 7px; --dh: 46px;
+    box-shadow: inset 0 3px 8px #000, 0 0 0 2px #6e531b, 0 0 0 4px var(--gold), 0 6px 16px rgba(0,0,0,.5); }
+  .odo .d { position: relative; width: 32px; height: var(--dh); overflow: hidden; border-radius: 3px; background: linear-gradient(#141312, #2f2c29 50%, #141312); }
+  .odo .d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.7); }
+  .odo .d::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(0,0,0,.55), transparent 30%, transparent 70%, rgba(0,0,0,.55)); }
+  .odo .strip { transform: translateY(calc(var(--n, 0) * var(--dh) * -1)); transition: transform 1.2s cubic-bezier(.25, 1.25, .45, 1); transition-delay: var(--dd, 0s); }
+  .odo .strip span { display: block; height: var(--dh); line-height: var(--dh); text-align: center; font-family: var(--type); font-size: 32px; color: #f2e9d0; }
+  .odo .sfx { align-self: center; min-width: 0; padding: 0 2px 0 3px; font-family: var(--type); font-size: 22px; color: #f2e9d0; }
+  .odo .sfx:empty { display: none; }
+  .odo:not(.m-roll):not(.m-slide) .strip { transition: none; }
+  .odo.m-slide .strip { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .odo .ghost { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+  .odo.m-flap .d { perspective: 140px; }
+  /* the split line through the digits belongs to flap displays only: wheels, stone, ink and screens show whole digits */
+  .odo:not(.m-flap) .d::after { display: none; }
+  /* before clockwork counters there are no wheels: stone, parchment and paper are flat (the period's colours, without the drum's curve) */
+  .odo.m-carve .d, .odo.m-ink .d, .odo.m-type .d { background-size: 100% 4000%; background-position: center; }
+  .odo.m-carve .d::before, .odo.m-ink .d::before, .odo.m-type .d::before { display: none; }
+  .odo.m-flap .d::after { z-index: 2; height: 2px; margin-top: -1px; background: linear-gradient(rgba(0,0,0,.95) 50%, rgba(255,255,255,.22) 50%); }
+  .odo.m-flap .ghost { transform-origin: 50% calc(var(--n) * var(--dh) + var(--dh) / 2); }
+  /* language switch: a small toggle on the machine, same brass and red knob as the levers */
+  /* language: a tiny switch at the bottom of the page */
+  .lang { position: fixed; z-index: 70; left: 50%; bottom: 3px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
+    background: rgba(20,18,16,.55); border: 0; border-radius: 8px; padding: 2px 6px; color: #e9e1d2; font-family: var(--type); font-size: 8px;
+    letter-spacing: .08em; cursor: pointer; opacity: .75; }
+  .lang:hover { opacity: 1; }
+  .legal { position: fixed; z-index: 70; left: calc(50% + 44px); bottom: 2px; display: flex; gap: 2px; }
+  .legal a { padding: 2px 6px; border-radius: 8px; background: rgba(20,18,16,.6); color: #e9e1d2; font: 10px/1.4 var(--type); letter-spacing: .04em; text-decoration: none; opacity: .75; }
+  .legal a:hover { opacity: 1; }
+  .lang select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: inherit; font: inherit; padding: 0 2px; cursor: pointer; }
+  .lang select option { color: #111; background: #f4efe6; }
+  .lang .sw { position: relative; width: 18px; height: 9px; border-radius: 5px; background: #0e0d0c; box-shadow: inset 0 1px 2px #000, 0 0 0 1px var(--gold); }
+  .lang .sw i { position: absolute; top: 1.5px; left: 1.5px; width: 6px; height: 6px; border-radius: 50%; background: #c8452c; transition: transform .3s; }
+  .lang.de .sw i { transform: translateX(9px); }
+  .where { margin-top: 7px; font-family: var(--display); font-size: 17px; letter-spacing: .3em; text-transform: uppercase; color: #e9e1d2; }
+  .ruler { position: relative; width: min(300px, 50vw); height: 14px; margin-top: 4px; border-bottom: 1px solid rgba(233,225,210,.35); }
+  .ruler .tick { position: absolute; bottom: 0; width: 1px; height: 6px; background: rgba(233,225,210,.5); }
+  .ruler .tick.here { height: 10px; background: var(--gold); }
+  .ruler .lbl { position: absolute; bottom: -15px; transform: translateX(-50%); font-family: var(--type); font-size: 9px; color: rgba(233,225,210,.45); }
+  .ruler .mark { position: absolute; bottom: 6px; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-top: 8px solid var(--accent);
+    left: var(--at, 50%); transition: left 1.2s cubic-bezier(.25, 1.25, .45, 1); }
+
+  /* ---------- corner arrows: a separate pointer + a plain label, so borders never get clipped ---------- */
+  .nav { position: fixed; z-index: 60; text-decoration: none; cursor: pointer; animation: bob 4s ease-in-out infinite; animation-delay: var(--bd); transition: scale .25s; }
+  .nav:hover { scale: 1.06; }
+  @keyframes bob { 50% { translate: 0 -4px; } }
+  .nav.nw { left: 10px; top: 10px; } .nav.ne { right: 10px; top: 10px; } .nav.sw { left: 10px; bottom: 10px; } .nav.se { right: 10px; bottom: 10px; }
+  /* when a top sign would touch the controls, the top signs drop just below them — still in the corners, still clickable */
+  body.drop .nav.nw, body.drop .nav.ne { top: calc(var(--mh, 90px) + 6px); }   /* clear of the controls, tilt and bobbing included */
+  .nav .body { display: flex; align-items: center; gap: .55em; padding: .5em .85em; font-size: 18px; line-height: 1.08; white-space: nowrap;
+    color: var(--fg); background: var(--bg); font-family: var(--af); border: var(--bd2, 0); border-radius: var(--rad, 0); box-shadow: var(--sh, none);
+    transform: rotate(var(--tilt)); filter: drop-shadow(0 5px 8px rgba(0,0,0,.45)); }
+  .nav.nw { --tilt: -2deg; } .nav.ne { --tilt: 2deg; } .nav.sw { --tilt: 2deg; } .nav.se { --tilt: -2deg; }
+  .nav.ne .head, .nav.se .head { order: 2; }
+  .nav .t { display: flex; flex-direction: column; } .nav.nw .t, .nav.sw .t { align-items: flex-end; text-align: right; }
+  .nav .t .alt { font-size: .62em; opacity: .85; margin-top: .2em; }
+  .nav .t small { font-size: .6em; letter-spacing: .1em; opacity: .8; margin-top: .25em; font-family: var(--sf, inherit); }
+  /* the pointer: a block arrow by default, turned towards its corner */
+  .nav .head { flex: none; width: 1.3em; height: 1.3em; display: grid; place-items: center; color: var(--hc, currentColor); transform: rotate(var(--hr)); }
+  .nav.nw .head { --hr: -135deg; } .nav.ne .head { --hr: -45deg; } .nav.se .head { --hr: 45deg; } .nav.sw .head { --hr: 135deg; }
+  .nav .head::before { content: ""; width: 100%; height: 100%; background: currentColor; clip-path: var(--hp, polygon(0 32%, 55% 32%, 55% 6%, 100% 50%, 55% 94%, 55% 68%, 0 68%)); }
+  .hp-tri   { --hp: polygon(8% 8%, 100% 50%, 8% 92%); }
+  .hp-chev  { --hp: polygon(0 0, 48% 0, 100% 50%, 48% 100%, 0 100%, 52% 50%); }
+  .hp-thin  { --hp: polygon(0 44%, 70% 44%, 58% 14%, 100% 50%, 58% 86%, 70% 56%, 0 56%); }
+  .hp-iron  { --hp: polygon(0 40%, 50% 40%, 42% 10%, 100% 50%, 42% 90%, 50% 60%, 0 60%, 10% 50%); }
+  /* glyph pointers (pointing hands, brush marks) stay upright-ish */
+  .hg .head { width: auto; height: auto; font-size: 1.55em; line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", serif; }
+  .hg .head::before { content: var(--glyph, "☞"); width: auto; height: auto; background: none; clip-path: none; }
+  .hg.nw .head, .hg.sw .head { --glyph: var(--glyphw, "☜"); }
+  .hg.nw .head { --hr: 35deg; } .hg.ne .head { --hr: -35deg; } .hg.sw .head { --hr: -35deg; } .hg.se .head { --hr: 35deg; }
+
+  /* ---- one look per time and place ---- */
+  /* Paris 1900: Guimard's green cast-iron Métropolitain */
+  .th-paris-1900s { --bg: linear-gradient(#41644a, #2b4a35); --fg: #f3e9c6; --af: "Della Respira", "Cormorant Garamond", serif; --bd2: 2px solid #b9a66a; --rad: 1.4em 1.4em .4em .4em; --hc: #f3e9c6; --sh: inset 0 0 0 4px #2b4a35, inset 0 0 0 5px #b9a66a; }
+  /* Paris 1925: Art Deco, black lacquer and gold */
+  .th-paris-1920s { --bg: linear-gradient(#171717, #050505); --fg: #e2c36b; --af: "Poiret One", serif; --hc: #e2c36b; --sh: inset 0 0 0 2px #d4af37, inset 0 0 0 5px #0b0b0b, inset 0 0 0 6px #d4af37; }
+  .th-paris-1920s .t { text-transform: uppercase; letter-spacing: .16em; }
+  /* Paris 1966: screen-printed protest poster, red ink on cheap paper */
+  .th-paris-1960s { --bg: #f4efe4; --fg: #d62a1e; --af: "Anton", sans-serif; --hc: #d62a1e; --bd2: 3px solid #d62a1e; }
+  .th-paris-1960s .t { text-transform: uppercase; letter-spacing: .04em; }
+  /* London 1900: letterpress playbill with a printer's hand */
+  .th-london-1900s { --bg: #f1e6c9; --fg: #1f1a14; --af: "Rye", serif; --sf: "IM Fell English", serif; --hc: #1f1a14; --bd2: 1px solid #1f1a14; --sh: inset 0 0 0 3px #f1e6c9, inset 0 0 0 4px #1f1a14; }
+  /* London 1925: the Underground — bar, roundel, Johnston-ish capitals */
+  .th-london-1920s { --bg: #fff; --fg: #10195a; --af: "Jost", sans-serif; --bd2: 0; --sh: inset 0 -.35em 0 #10195a; }
+  .th-london-1920s .t { text-transform: uppercase; font-weight: 500; letter-spacing: .06em; }
+  .th-london-1920s .head { width: 1.5em; height: 1.5em; transform: none; border-radius: 50%; background: radial-gradient(circle, #fff 0 42%, #dc241f 43% 68%, transparent 69%); }
+  .th-london-1920s .head::before { width: 48%; height: 48%; background: #10195a; transform: rotate(var(--hr)); }
+  /* London 1966: mod target, Carnaby colours */
+  .th-london-1960s { --bg: #1b1033; --fg: #ff5fa2; --af: "Shrikhand", serif; --rad: 2em; --sh: inset 0 0 0 3px #fff, inset 0 0 0 6px #1b1033, inset 0 0 0 8px #00a6a6; }
+  .th-london-1960s .head { width: 1.5em; height: 1.5em; transform: none; border-radius: 50%; background: radial-gradient(circle, #e63022 0 30%, #fff 31% 55%, #1d4ed8 56%); }
+  .th-london-1960s .head::before { display: none; }
+  .th-london-1960s .body { padding: .5em 1.1em; }
+  /* New York 1900: engraved brass hotel plaque */
+  .th-new-york-1900s { --bg: linear-gradient(135deg, #8a6a2a, #e9cf86 35%, #b08a3e 60%, #f0dc9c 80%, #8a6a2a); --fg: #2a1d0a; --af: "DM Serif Display", serif; --hc: #2a1d0a; --rad: .3em; --sh: inset 0 0 0 2px #5e4515, inset 0 1px 0 3px rgba(255,255,255,.35); }
+  /* New York 1925: Broadway marquee with a ring of bulbs */
+  .th-new-york-1920s { --bg: radial-gradient(circle, #ffe9a8 0 2.5px, transparent 3.5px) 0 0 / 12px 12px, #141414; --fg: #fff6dc; --af: "Limelight", serif; --hc: #ffcf4a; --rad: .2em; }
+  .th-new-york-1920s .body { padding: .8em 1.1em; }
+  .th-new-york-1920s .t { background: #141414; padding: .25em .5em; text-shadow: 0 0 6px rgba(255, 210, 120, .8); }
+  .th-new-york-1920s .head { background: #141414; border-radius: 50%; padding: .15em; }
+  /* New York 1966: Pop Art — Ben-Day dots and a fat black outline */
+  .th-new-york-1960s { --bg: radial-gradient(circle, #e8336f 0 2px, transparent 2.6px) 0 0 / 7px 7px, #ffe14d; --fg: #111; --af: "Bangers", sans-serif; --hc: #e8336f; --bd2: 3px solid #111; --rad: .35em; }
+  .th-new-york-1960s .t { font-size: 1.15em; letter-spacing: .05em; }
+  .th-new-york-1960s .head { filter: drop-shadow(2px 0 0 #111) drop-shadow(-2px 0 0 #111) drop-shadow(0 2px 0 #111) drop-shadow(0 -2px 0 #111); }
+  /* Berlin 1900: Prussian enamel, Fraktur */
+  .th-berlin-1900s { --bg: #f4f0e4; --fg: #141414; --af: "UnifrakturMaguntia", serif; --sf: "Cormorant Garamond", serif; --hc: #141414; --bd2: 2px solid #141414; --sh: inset 0 0 0 3px #f4f0e4, inset 0 0 0 4px #141414; }
+  .th-berlin-1900s .t { font-size: 1.12em; }
+  /* Berlin 1925: Bauhaus — primary shapes, all lower case */
+  .th-berlin-1920s { --bg: #fff; --fg: #111; --af: "Jost", sans-serif; --hc: #d62718; --sh: inset .45em 0 0 #1b3d8f; }
+  .th-berlin-1920s .body { padding-left: 1.1em; }
+  .th-berlin-1920s .t { text-transform: lowercase; font-weight: 600; }
+  .th-berlin-1920s .head { background: #f2c200; border-radius: 50%; }
+  .th-berlin-1920s .head::before { width: 70%; height: 70%; }
+  /* Berlin 1966: sector-border warning sign */
+  .th-berlin-1960s { --bg: #fbfbf7; --fg: #111; --af: "Archivo Black", sans-serif; --sf: "Special Elite", monospace; --hc: #111; --bd2: 3px solid #111; }
+  .th-berlin-1960s .t { text-transform: uppercase; font-size: .9em; letter-spacing: .03em; }
+  /* Vienna 1900: Secession — black and gold chequer frame */
+  .th-vienna-1900s { --bg: #f6f0dc; --fg: #1b1710; --af: "Federo", serif; --hc: #b8902e;
+    --bd2: 6px solid transparent; --sh: none; }
+  .th-vienna-1900s .body { background: linear-gradient(#f6f0dc, #f6f0dc) padding-box, repeating-conic-gradient(#1b1710 0 25%, #c9a227 0 50%) 0 0 / 12px 12px border-box; }
+  .th-vienna-1900s .t { text-transform: uppercase; letter-spacing: .12em; }
+  /* Vienna 1925: Red Vienna — the lettering band on a council block */
+  .th-vienna-1920s { --bg: #b8291f; --fg: #fff; --af: "Josefin Sans", sans-serif; --hc: #fff; --sh: inset 0 0 0 2px #b8291f, inset 0 0 0 3px #fff; }
+  .th-vienna-1920s .t { text-transform: uppercase; font-weight: 600; letter-spacing: .14em; }
+  /* Vienna 1966: post-war modern, red-white-red */
+  .th-vienna-1960s { --bg: #fff; --fg: #222; --af: "Jost", sans-serif; --hc: #c8102e; --sh: inset 0 .3em 0 #c8102e, inset 0 .6em 0 #fff, inset 0 .9em 0 #c8102e; }
+  .th-vienna-1960s .body { padding-top: 1.25em; }
+  .th-vienna-1960s .t { font-weight: 500; }
+  /* Tokyo 1900: woodblock-print title cartouche */
+  .th-tokyo-1900s { --bg: #f4ead2; --fg: #1d1a16; --af: "Zen Antique", serif; --hc: #b0353b; --bd2: 2px solid #1d1a16; --sh: inset 0 0 0 3px #f4ead2, inset 0 0 0 4px #b0353b; }
+  /* Tokyo 1925: Taishō Roman — indigo and blossom pink */
+  .th-tokyo-1920s { --bg: #1f3a5f; --fg: #fbe4ea; --af: "Shippori Mincho", serif; --hc: #f29bb2; --rad: .25em; --sh: inset 0 0 0 2px #1f3a5f, inset 0 0 0 3px #f29bb2; }
+  /* Tokyo 1966: Olympic poster — the red sun */
+  .th-tokyo-1960s { --bg: #fff; --fg: #111; --af: "Dela Gothic One", sans-serif; --sh: inset 0 0 0 1px #ddd; }
+  .th-tokyo-1960s .head { width: 1.6em; height: 1.6em; border-radius: 50%; background: #e2231a; color: #fff; transform: none; }
+  .th-tokyo-1960s .head::before { width: 55%; height: 55%; transform: rotate(var(--hr)); }
+  /* Buenos Aires 1900: celeste-and-white enamel plaque */
+  .th-buenos-aires-1900s { --bg: #75aadb; --fg: #fff; --af: "Playfair Display", serif; --hc: #fff; --rad: .5em; --sh: inset 0 0 0 2px #75aadb, inset 0 0 0 4px #fff; }
+  /* Buenos Aires 1925: fileteado porteño — black panel, bright scrollwork frame */
+  .th-buenos-aires-1920s { --bg: #121212; --fg: #ffe066; --af: "Sancreek", serif; --hc: #e63946; --rad: .6em; --bd2: 4px solid transparent; }
+  .th-buenos-aires-1920s .body { background: linear-gradient(#121212, #121212) padding-box, linear-gradient(90deg, #e63946, #ffb703, #2a9d8f, #3a86ff, #e63946) border-box; }
+  .th-buenos-aires-1920s .t { text-shadow: 2px 2px 0 #e63946; }
+  /* Buenos Aires 1966: Instituto Di Tella op-art stripes */
+  .th-buenos-aires-1960s { --bg: repeating-linear-gradient(90deg, #111 0 3px, #fff 3px 6px); --fg: #111; --af: "Righteous", sans-serif; --hc: #ff2e88; }
+  .th-buenos-aires-1960s .t, .th-buenos-aires-1960s .head { background: #fff; padding: .2em .45em; }
+  .th-buenos-aires-1960s .head { border-radius: 50%; width: 1.6em; height: 1.6em; padding: .3em; }
+  /* Cairo 1900: Khedivial green and gold */
+  .th-cairo-1900s { --bg: #1f5a46; --fg: #f3e2b0; --af: "Amiri", serif; --hc: #d6b25e; --rad: .35em; --sh: inset 0 0 0 2px #1f5a46, inset 0 0 0 3px #d6b25e, inset 0 0 0 5px #1f5a46, inset 0 0 0 6px #d6b25e; }
+  /* Cairo 1925: Egyptian-revival lapis and gold */
+  .th-cairo-1920s { --bg: linear-gradient(#24407a, #162a54); --fg: #f2d78a; --af: "Marcellus", serif; --hc: #f2d78a; --sh: inset 0 0 0 2px #c9a227; }
+  .th-cairo-1920s .body { border-top: .3em solid; border-image: repeating-linear-gradient(90deg, #c9a227 0 8px, #b8432c 8px 12px, #1f7a6d 12px 16px) 1; }
+  /* Cairo 1966: cinema-poster red, white and black */
+  .th-cairo-1960s { --bg: #c8302a; --fg: #fff; --af: "Archivo Black", sans-serif; --hc: #111; --bd2: 3px solid #111; }
+  .th-cairo-1960s .t .alt { font-family: "Lalezar", sans-serif; font-size: .8em; }
+  .th-cairo-1900s .t .alt, .th-cairo-1920s .t .alt { font-family: "Amiri", serif; font-size: .8em; }
+  .th-tokyo-1900s .t .alt, .th-tokyo-1920s .t .alt, .th-tokyo-1960s .t .alt { font-size: .7em; }
+
+  /* signs that also change the time: a tag pops onto the sign — hourglass + the era you will land in */
+  .nav .body { position: relative; }
+  .nav .tj { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .35em; padding: .3em .65em .32em; white-space: nowrap;
+    font: 700 .8em/1 "Archivo Black", "Arial Black", sans-serif; letter-spacing: .03em; text-transform: uppercase; color: #111; background: #ffd23f;
+    border: 2px solid #111; border-radius: .3em; box-shadow: 0 0 0 2px #ffd23f, 0 4px 10px rgba(0,0,0,.55); rotate: -4deg;
+    opacity: 0; scale: .4; pointer-events: none; transition: opacity .18s, scale .3s cubic-bezier(.3, 1.7, .5, 1); }
+  .nav .tj i { font-style: normal; font-size: 1.15em; line-height: 1; }
+  .nav:hover .tj, .nav:focus-visible .tj { opacity: 1; scale: 1; }
+  /* hang below/above the sign, growing inwards (towards the middle of the screen) so it never leaves the screen */
+  .nav.nw .tj { top: calc(100% + .4em); left: 0; } .nav.ne .tj { top: calc(100% + .4em); right: 0; rotate: 4deg; }
+  .nav.sw .tj { bottom: calc(100% + .4em); left: 0; rotate: 4deg; } .nav.se .tj { bottom: calc(100% + .4em); right: 0; }
+  /* the sign itself: dashed ring */
+  .nav.jump .body { outline: 2px dashed currentColor; outline-offset: 4px; filter: drop-shadow(0 5px 8px rgba(0,0,0,.45)) saturate(.75); }
+  .nav.jump .t small { font-weight: 700; letter-spacing: .06em; opacity: 1; }
+  .nav.jump:hover .body { filter: drop-shadow(0 5px 8px rgba(0,0,0,.45)); }
+
+  /* shared era arrows */
+  .tt-egypt { --bg: #1f3f7a; --fg: #f2d78a; --af: "Marcellus", serif; --hc: #f2d78a; --sh: inset 0 0 0 2px #c9a227; }
+  .tt-classical, .tt-byzantine { --bg: #f4f0e6; --fg: #2a2522; --af: "Cinzel", serif; --hc: #9e2a2b; --bd2: 2px solid #2a2522; --sh: inset 0 0 0 3px #f4f0e6, inset 0 0 0 4px #9e2a2b; }
+  .tt-byzantine { --bg: #3b1a3a; --fg: #f3dc8a; --hc: #f3dc8a; --bd2: 2px solid #d4af37; --sh: none; }
+  .tt-medieval { --bg: #f2e7cf; --fg: #1d1710; --af: "UnifrakturMaguntia", serif; --sf: "IM Fell English", serif; --hc: #b0302a; --bd2: 2px solid #1d1710; }
+  .tt-renaissance, .tt-baroque { --bg: #efe6d2; --fg: #241c14; --af: "IM Fell English", serif; --hc: #8c2f1c; --rad: .3em; --sh: inset 0 0 0 2px #efe6d2, inset 0 0 0 3px #b8963e; }
+  .tt-georgian { --bg: #f2ece0; --fg: #1b1a18; --af: "Della Respira", serif; --hc: #7a2e3a; --sh: inset 0 0 0 1px #1b1a18; }
+  .tt-victorian, .tt-1900s { --bg: #f1ead8; --fg: #1e1a17; --af: "Abril Fatface", serif; --hc: #6b2737; --bd2: 2px solid #1e1a17; --sh: inset 0 0 0 3px #f1ead8, inset 0 0 0 4px #6b2737; }
+  .tt-1910s { --bg: #2e3b45; --fg: #efe8da; --af: "Federo", serif; --hc: #d9b26a; --sh: inset 0 0 0 2px #d9b26a; }
+  .tt-1920s { --bg: #141414; --fg: #e9cf7a; --af: "Limelight", serif; --hc: #e9cf7a; --sh: inset 0 0 0 2px #141414, inset 0 0 0 3px #c9a227; }
+  .tt-1930s { --bg: #2f6f8f; --fg: #fff; --af: "Josefin Sans", sans-serif; --hc: #f2c14e; --rad: 2em; }
+  .tt-1930s .t { text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+  .tt-1940s { --bg: #e8e2d2; --fg: #1d1d1b; --af: "Bebas Neue", sans-serif; --sf: "Special Elite", monospace; --hc: #8c2b24; --bd2: 3px solid #1d1d1b; }
+  .tt-1950s { --bg: #2a8c8c; --fg: #fff; --af: "DM Serif Display", serif; --hc: #ffd166; --rad: .8em; }
+  .tt-1960s { --bg: #ffe14d; --fg: #111; --af: "Shrikhand", serif; --hc: #e8336f; --bd2: 3px solid #111; --rad: .4em; }
+  .tt-1970s { --bg: linear-gradient(#d2691e, #b5532e); --fg: #fff3d6; --af: "Righteous", sans-serif; --hc: #ffd23f; --rad: 2em; }
+  .tt-1980s { --bg: #141018; --fg: #ff2e88; --af: "Monoton", sans-serif; --sf: "Jost", sans-serif; --hc: #1fb8d6; --sh: 0 0 0 2px #1fb8d6, 0 0 14px #ff2e88; }
+  .tt-1980s .t { font-size: .9em; }
+  .tt-1990s { --bg: #fff; --fg: #141414; --af: "Anton", sans-serif; --hc: #3f51b5; --bd2: 3px solid #141414; --sh: 5px 5px 0 #3f51b5; }
+  .tt-2000s { --bg: linear-gradient(#ffffff, #dfe6ee); --fg: #16181c; --af: "Jost", sans-serif; --hc: #0a84ff; --rad: .6em; --sh: inset 0 1px 0 #fff, 0 0 0 1px #aab4c0; }
+  .tt-2010s { --bg: #fff; --fg: #151515; --af: "Space Grotesk", sans-serif; --hc: #ff5a5f; --rad: .4em; --sh: 0 0 0 1px #e3e3e3; }
+  .tt-2020s { --bg: #121212; --fg: #f6f6f4; --af: "Inter", sans-serif; --hc: #2bb673; --rad: 1em; }
+
+  /* ---------- the board ---------- */
+  .board-wrap { min-height: 0; min-width: 0; container-type: size; display: grid; place-items: center; padding: 2px 12px 16px; }
+  .board { position: relative; isolation: isolate; width: min(100cqw, 160cqh, 1500px); margin: 0 auto; aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size;
+    background: var(--paper); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .board::before { content: ""; position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .disc { position: absolute; z-index: 0; left: 52%; top: -22%; width: 46cqw; aspect-ratio: 1; border-radius: 50%; background: var(--accent); opacity: .16; pointer-events: none; }
+  .motif { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .title .place { overflow: visible; overflow-wrap: normal; padding-bottom: .12em; margin-bottom: -.12em; }
+  .title .local { font-size: 1.9cqw; opacity: .7; margin-top: .3cqw; }
+  .title .year small { font-size: .5em; opacity: .6; margin-left: .5em; letter-spacing: .05em; }
+  .title { position: absolute; z-index: 2; left: 69%; top: 6%; right: 3%; }
+  .title .place { font-family: var(--display); font-size: 4.6cqw; line-height: 1; }
+  /* Nastaliq (Urdu) and Naskh (Arabic) reach far above and below the line: more room, or the next line runs into them */
+  html[lang="ur"] .title .place { line-height: 1.55; } html[lang="ar"] .title .place { line-height: 1.3; }
+  .title .year { font-family: var(--display); font-size: 2.6cqw; color: var(--accent); margin-top: .5cqw; letter-spacing: .08em; }
+  .title .sub { font-style: italic; font-size: 1.7cqw; margin-top: .6cqw; opacity: .75; }
+
+  /* a pile of up to three pictures */
+  .pile { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); z-index: var(--z);
+    transform: rotate(var(--r)); transition: transform .45s ease;
+    opacity: 0; animation: drop .7s cubic-bezier(.2,.8,.3,1.1) forwards; animation-delay: var(--d); }
+  @keyframes drop { from { opacity: 0; scale: 1.06; translate: 0 -1.5%; } to { opacity: 1; scale: 1; translate: 0 0; } }
+  .pile:hover, .pile.open { transform: rotate(0deg); }
+  .piece { position: absolute; inset: 0; z-index: var(--k); cursor: pointer; transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
+    transition: transform .55s cubic-bezier(.2,.9,.3,1.1); filter: drop-shadow(0 .25cqw .45cqw rgba(0,0,0,.28)); }
+  .pile:hover .piece, .pile.open .piece { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); }
+  .pile:hover .piece:hover { transform: translate(var(--fx), var(--fy)) scale(1.04); z-index: 5; }
+  .paper { position: absolute; inset: 0; background: #f8f5ee; padding: .5cqw; }
+  .paper img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 30%); display: block; background: #e8e2d6; opacity: 0; transition: opacity .6s; }
+  .paper img.ok { opacity: 1; }
+  /* book covers: never cropped — the whole cover sits on the card, title included */
+  .cover .paper { background: transparent; padding: 0; display: grid; place-items: end center; }
+  .cover .paper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; background: transparent; }
+  .cameo .paper { border-radius: 50%; padding: .35cqw; background: var(--gold); }
+  .cameo .paper img { border-radius: 50%; object-position: var(--pos, 50% 22%); }
+
+  /* caption: a small museum-style label under the picture you point at */
+  .piece::after { content: attr(data-cap); position: absolute; left: 50%; top: 100%; z-index: 6; translate: -50% -35%; rotate: -1deg;
+    max-width: min(150%, calc(var(--capw, 150) * 1cqw)); width: max-content; padding: .3em .8em .35em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; unicode-bidi: plaintext;
+    font: italic clamp(10px, 1.1cqw, 15px)/1.2 var(--serif); color: var(--ink); background: var(--paper);
+    border-top: 2px solid var(--accent); box-shadow: 0 3px 8px rgba(0,0,0,.28); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .piece:hover::after, .piece:focus-visible::after { opacity: 1; transition-delay: .15s; }
+  .pile.cameo .piece::after { rotate: 0deg; }
+  /* right-to-left text (Arabic, Urdu) runs right to left wherever it is mixed with numbers; the layout itself stays geographic */
+  .nav .t small, .nav .t .alt, .nav .tj, .where { unicode-bidi: plaintext; }
+  /* a picture at the bottom edge shows its label inside its lower edge, so the label stays on the board */
+  .piece.capin::after { translate: -50% -100%; }
+  .board.tall .piece::after { font-size: clamp(10px, 2.6cqw, 14px); }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(15,13,11,.94); display: none; place-items: center; cursor: zoom-out; padding: 30px; }
+  .lb.on { display: grid; }
+  .lb figure { margin: 0; text-align: center; color: #eee; }
+  .lb img { max-width: 92vw; max-height: 82vh; box-shadow: 0 10px 60px rgba(0,0,0,.6); background: #f7f2e8; }
+  .lb figcaption { margin-top: 14px; font-size: 21px; font-style: italic; }
+  .lb a { color: #aaa; font-size: 14px; margin-left: 10px; }
+
+
+  /* the pictures slide; the map stays */
+  .content { position: absolute; inset: 0; }
+  /* ---------- the region map ---------- */
+  .map { position: absolute; z-index: 2; left: 69%; top: 75%; width: 28%; height: 21%; overflow: hidden; border-radius: 3px; pointer-events: none;
+    background: var(--sea); border: .32cqw solid var(--frame); box-shadow: 0 .4cqw 1.1cqw rgba(0,0,0,.32); rotate: .8deg; font-family: var(--mfont);
+    transition: background-color .9s, border-color .9s, left .5s, top .5s, width .5s, height .5s; }
+  .board.tall .map { left: 70%; top: 81%; width: 26%; height: 16%; border-width: .8cqw; }
+  .map svg { display: block; position: relative; }
+  .map .rw { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; display: none; pointer-events: none; }
+  .map .rw img { position: absolute; top: 0; width: 3600px; height: 1800px; max-width: none; }
+  .map.raster .rw { display: block; } .map.raster .world { visibility: hidden; }
+  .map .land { fill: var(--land); stroke: var(--coast); stroke-width: var(--cw, 1px); vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .9s, stroke .9s; }
+  .map .grat { fill: none; stroke: var(--grat); stroke-width: var(--gw, .5px); vector-effect: non-scaling-stroke; transition: stroke .9s; }
+  .map .sea-h { opacity: var(--hatch, 0); transition: opacity .9s; } .map .hl { stroke: var(--coast); stroke-width: .1; }
+  .map .dot { r: 2.4px; fill: var(--dot); transition: r .4s, fill .9s; }
+  .map .sign .dot { r: 3.2px; }
+  .map .here .dot { r: 4.6px; fill: var(--here); }
+  .map .ring { fill: none; stroke: var(--here); stroke-width: 1.6px; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .map.moving .here .ring { animation: ping 1.1s ease-out infinite; }
+  .map.moving .cm:not(.here):not(.was) .mlb { display: none; }   /* fewer labels to repaint on every frame of a trip */   /* pulses only while travelling */
+  @keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
+  .map .mlb { font-size: clamp(8px, .75cqw, 11px); fill: var(--ink); paint-order: stroke; stroke: var(--halo); stroke-width: 2.6px; stroke-linejoin: round; opacity: 0; transition: opacity .5s; }
+  /* only the point (and its invisible touch area) is clickable, not the city name */
+  .map .cm { pointer-events: none; } .map .cm .hit, .map .cm .dot, .map .cm .ring { pointer-events: auto; cursor: pointer; }
+  .map .cm .mlb { pointer-events: none; } .map .cm.here .hit, .map .cm.here .dot, .map .cm.here .ring { cursor: default; }
+  .map .hit { fill: transparent; }
+  .map .cm:not(.here):hover .mlb { opacity: 1; } .map .cm:not(.here):hover .dot { r: 4.2px; fill: var(--here); }
+  .map .here .mlb { opacity: 1; font-weight: 700; font-size: clamp(9px, .95cqw, 13px); }
+  .map .trip { fill: none; stroke: var(--here); stroke-width: calc(2.2px * var(--k, .1)); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .map .trip.go { animation: trip 2.1s ease forwards; }
+  @keyframes trip { 0% { stroke-dashoffset: 1; opacity: 1; } 30% { stroke-dashoffset: 0; opacity: 1; } 75% { opacity: .9; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .map .rose { opacity: var(--rose, 0); fill: none; stroke: var(--coast); stroke-width: .8; transition: opacity .9s; }
+  .map .rose path { fill: var(--coast); } .map .rose text { fill: var(--ink); stroke: none; font-size: 7px; text-anchor: middle; }
+  /* map styles through the ages */
+  .map.mg-ancient { --sea: #cdb88c; --land: #ecdcb0; --coast: #6b4f2a; --cw: 1.2px; --grat: rgba(107,79,42,.16); --ink: #3b2a14; --halo: #ecdcb0; --dot: #6b4f2a; --here: #a3342a; --frame: #8a6a3a; --mfont: "Cinzel", serif; --hatch: .22; }
+  .map.mg-old { --sea: #d9c9a0; --land: #f2e6c4; --coast: #5a3d22; --cw: 1.4px; --grat: rgba(90,61,34,.22); --ink: #3a2814; --halo: #f2e6c4; --dot: #5a3d22; --here: #b0302a; --frame: #3a2814; --mfont: "IM Fell English", serif; --hatch: .35; --rose: 1; }
+  .map.mg-atlas { --sea: #bcd3d6; --land: #f2e8cc; --coast: #4d4436; --cw: .9px; --grat: rgba(77,68,54,.22); --ink: #2b241a; --halo: #f2e8cc; --dot: #4d4436; --here: #b5473a; --frame: #f7f1e3; --mfont: "Playfair Display", serif; --rose: .85; }
+  .map.mg-deco { --sea: #1f3b57; --land: #e9cf7a; --coast: #e9cf7a; --cw: 0px; --grat: rgba(233,207,122,.16); --ink: #fff4d0; --halo: #1f3b57; --dot: #fff4d0; --here: #e8553c; --frame: #141414; --mfont: "Josefin Sans", sans-serif; }
+  .map.mg-war { --sea: #9aa58a; --land: #d0c79e; --coast: #3c3a2a; --cw: 1px; --grat: rgba(30,30,20,.4); --gw: .7px; --ink: #1d1d1b; --halo: #d0c79e; --dot: #1d1d1b; --here: #8c2b24; --frame: #3c3a2a; --mfont: "Special Elite", monospace; }
+  .map.mg-mid { --sea: #84cbc6; --land: #f7ecd2; --coast: #e05d4b; --cw: 1.4px; --grat: transparent; --ink: #1b1b1b; --halo: #f7ecd2; --dot: #1b1b1b; --here: #e05d4b; --frame: #fff; --mfont: "DM Serif Display", serif; }
+  .map.mg-retro { --sea: #e9cfa4; --land: #d2691e; --coast: #8b3a12; --cw: 1px; --grat: rgba(139,58,18,.18); --ink: #2a1d12; --halo: #f3e0c0; --dot: #2a1d12; --here: #2a1d12; --frame: #5a3418; --mfont: "Righteous", sans-serif; }
+  .map.mg-neon { --sea: #100c18; --land: #1d1630; --coast: #1fb8d6; --cw: 1.3px; --grat: rgba(255,46,136,.32); --ink: #ff5fa8; --halo: #100c18; --dot: #1fb8d6; --here: #ff2e88; --frame: #1fb8d6; --mfont: "Space Grotesk", sans-serif; }
+  .map.mg-modern { --sea: #aad3ef; --land: #f2efe9; --coast: #c5bfb3; --cw: .8px; --grat: transparent; --ink: #333; --halo: #fff; --dot: #555; --here: #e8433b; --frame: #fff; --mfont: "Inter", sans-serif; }
+  .map.mg-dark { --sea: #16181c; --land: #2b2f36; --coast: #454b55; --cw: .8px; --grat: transparent; --ink: #e8e8e8; --halo: #16181c; --dot: #9aa0a8; --here: #2bb673; --frame: #2b2f36; --mfont: "Inter", sans-serif; }
+
+  /* ---------- period skins: the time machine and the room around the board ---------- */
+  body { background-color: var(--pg, #2a2622); transition: background-color .8s;
+    background-image: radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 75%), var(--pgimg, none); }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: var(--motif, none); background-size: var(--motif-size, 72px); opacity: .07; }
+  .odo { background: var(--dial, #0e0d0c); border-radius: var(--dial-r, 7px); transition: background .6s, box-shadow .6s, border-radius .6s;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.45), var(--ring, 0 0 0 2px #6e531b, 0 0 0 4px var(--gold)), 0 6px 16px rgba(0,0,0,.5); }
+  .odo .d { background: var(--drum, linear-gradient(#141312, #2f2c29 50%, #141312)); }
+  .odo .d::before { opacity: var(--shade, 1); }
+  .odo .strip span { font-family: var(--dfont, var(--type)); color: var(--dcol, #f2e9d0); text-shadow: var(--dglow, none); font-size: var(--dsize, 32px); }
+  .odo .sfx { font-family: var(--dfont, var(--type)); color: var(--dcol, #f2e9d0); text-shadow: var(--dglow, none); }
+  .stick i { background: var(--stick, linear-gradient(90deg, #8a7240, #e8d48f, #8a7240)); }
+  .stick i::before { background: var(--knob, radial-gradient(circle at 35% 35%, #ff9b84, #c8452c 55%, #5e1a0f)); }
+  .stick::after { background: var(--base, linear-gradient(#5b5047, #2b2622)); }
+  .lever .lt { color: var(--ltc, #e9e1d2); font-family: var(--ltf, var(--type)); }
+  .lever .lt b { color: var(--lta, var(--gold)); font-family: var(--ltbf, var(--hand)); }
+  .sk-egypt { --pg: #14213a; --pgimg: repeating-linear-gradient(90deg, rgba(201,162,39,.06) 0 2px, transparent 2px 46px); --dial: linear-gradient(#e0c58a, #b8904a); --ring: 0 0 0 3px #1f3f7a, 0 0 0 6px #c9a227;
+    --drum: linear-gradient(#c9a464, #e6cf98 50%, #c9a464); --dfont: "Marcellus", serif; --dcol: #2a1d10; --dglow: 0 1px 0 rgba(255,255,255,.45); --shade: .25; --dial-r: 4px;
+    --stick: linear-gradient(90deg, #9a7a24, #f2d78a, #9a7a24); --knob: radial-gradient(circle at 35% 35%, #8fb0ff, #2b4c8c 55%, #101f40); --base: linear-gradient(#c9a464, #7a5a24);
+    --ltc: #e9d9b0; --lta: #f2d78a; --ltf: "Marcellus", serif; --ltbf: "Marcellus", serif; }
+  .sk-classical { --pg: #262422; --pgimg: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.04) 41%, transparent 43%), linear-gradient(70deg, transparent 60%, rgba(255,255,255,.035) 61%, transparent 63%);
+    --dial: linear-gradient(#f4f1ea, #d6d0c4); --ring: 0 0 0 3px #9e2a2b; --drum: linear-gradient(#e2ddd2, #fbf9f4 50%, #e2ddd2); --dfont: "Cinzel", serif; --dcol: #222; --shade: .2; --dial-r: 2px;
+    --stick: linear-gradient(90deg, #6a4a22, #c79a52, #6a4a22); --knob: radial-gradient(circle at 35% 35%, #e07a6a, #9e2a2b 55%, #4a1010); --base: linear-gradient(#d6d0c4, #8a8478);
+    --ltc: #d8d2c6; --lta: #e9d9b0; --ltf: "Cinzel", serif; --ltbf: "Cinzel", serif; }
+  .sk-byzantine { --pg: #1f0c22; --pgimg: radial-gradient(circle, rgba(212,175,55,.13) 1px, transparent 1.6px) 0 0 / 9px 9px; --dial: #3b1a3a; --ring: 0 0 0 2px #d4af37, 0 0 0 5px #3b1a3a, 0 0 0 7px #d4af37;
+    --drum: linear-gradient(#2a0f2a, #4a1f4a 50%, #2a0f2a); --dfont: "Cinzel", serif; --dcol: #f3dc8a; --stick: linear-gradient(90deg, #9a7a24, #f3dc8a, #9a7a24);
+    --knob: radial-gradient(circle at 35% 35%, #ff9a9a, #8a1c2c 55%, #3a0810); --ltc: #e8d0e8; --lta: #f3dc8a; --ltf: "Cinzel", serif; --ltbf: "Cinzel", serif; }
+  .sk-medieval { --pg: #1f1610; --pgimg: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 3px, transparent 3px 26px); --dial: #f2e7cf; --ring: 0 0 0 3px #b0302a, 0 0 0 6px #24427a;
+    --drum: linear-gradient(#e6d8b8, #f8efdc 50%, #e6d8b8); --dfont: "UnifrakturMaguntia", serif; --dcol: #1d1710; --shade: .2; --dial-r: 2px;
+    --stick: linear-gradient(90deg, #4a3018, #8a6236, #4a3018); --knob: radial-gradient(circle at 35% 35%, #8aa2e8, #24427a 55%, #0c1a38); --base: linear-gradient(#6a4a28, #2a1a0c);
+    --ltc: #e2d4b0; --lta: #e0c27a; --ltf: "IM Fell English", serif; --ltbf: "UnifrakturMaguntia", serif; }
+  .sk-renaissance { --pg: #251a12; --dial: linear-gradient(#5a3a1e, #3a2410); --ring: 0 0 0 2px #e0c06a, 0 0 0 5px #5a3a1e, 0 0 0 6px #b8963e; --drum: linear-gradient(#2a1a0e, #4a3018 50%, #2a1a0e);
+    --dfont: "IM Fell English", serif; --dcol: #f0e0b0; --stick: linear-gradient(90deg, #8a6a24, #e8cf7a, #8a6a24); --knob: radial-gradient(circle at 35% 35%, #e08a6a, #8c2f1c 55%, #3a1008);
+    --ltc: #e0cfa8; --lta: #e8cf7a; --ltf: "IM Fell English", serif; --ltbf: "IM Fell English", serif; }
+  .sk-baroque { --pg: #240b10; --pgimg: radial-gradient(ellipse 40% 25% at 50% 0%, rgba(184,150,62,.16), transparent); --dial: #120a08;
+    --ring: 0 0 0 2px #b8963e, 0 0 0 4px #120a08, 0 0 0 6px #e8cf7a, 0 0 14px rgba(232,207,122,.35); --drum: linear-gradient(#0a0604, #2a1a10 50%, #0a0604); --dfont: "IM Fell English", serif;
+    --dcol: #e8cf7a; --stick: linear-gradient(90deg, #8a6a24, #f3dc8a, #8a6a24); --knob: radial-gradient(circle at 35% 35%, #d86a7a, #6e1e2a 55%, #2a0810);
+    --ltc: #e0c8b0; --lta: #e8cf7a; --ltf: "IM Fell English", serif; --ltbf: "IM Fell English", serif; }
+  .sk-georgian { --pg: #16241c; --pgimg: repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 22px); --dial: #f6f3ea; --ring: 0 0 0 1px #1b1a18, 0 0 0 4px #f6f3ea, 0 0 0 5px #b89a4e;
+    --drum: linear-gradient(#ece8dc, #fffdf6 50%, #ece8dc); --dfont: "Della Respira", serif; --dcol: #1b1a18; --shade: .15; --dial-r: 40px;
+    --stick: linear-gradient(90deg, #7a7a7a, #e8e8e8, #7a7a7a); --knob: radial-gradient(circle at 35% 35%, #777, #1b1a18 60%); --base: linear-gradient(#3a4a3e, #1a241c);
+    --ltc: #d8e0d4; --lta: #e2c98a; --ltf: "Della Respira", serif; --ltbf: "Della Respira", serif; }
+  .sk-victorian { --pg: #2a1a20; --pgimg: radial-gradient(circle at 50% 50%, rgba(255,255,255,.045) 0 6px, transparent 7px) 0 0 / 34px 34px; --dial: linear-gradient(#e8d48f, #a8823a);
+    --ring: 0 0 0 2px #4a3416, 0 0 0 4px #c9a24a; --drum: linear-gradient(#e8e0cc, #fbf6ea 50%, #e8e0cc); --dfont: "Abril Fatface", serif; --dcol: #1e1a17; --shade: .2;
+    --ltc: #e4d4c8; --lta: #e2bf6a; --ltf: "Abril Fatface", serif; --ltbf: "Playfair Display", serif; }
+  .sk-1900s { --pg: #1e231a; --pgimg: radial-gradient(ellipse 40% 60% at 0% 50%, rgba(201,162,74,.09), transparent), radial-gradient(ellipse 40% 60% at 100% 50%, rgba(201,162,74,.09), transparent);
+    --dial: linear-gradient(#2f4a3a, #1a2c22); --ring: 0 0 0 2px #b87333, 0 0 0 5px #1a2c22, 0 0 0 6px #b87333; --drum: linear-gradient(#f0e6cc, #fffaf0 50%, #f0e6cc); --dfont: "Playfair Display", serif;
+    --dcol: #2b1d16; --shade: .2; --dial-r: 18px; --stick: linear-gradient(90deg, #7a4a20, #e0a070, #7a4a20); --ltc: #dfe4d0; --lta: #e0a070; --ltf: "Playfair Display", serif; --ltbf: "Playfair Display", serif; }
+  .sk-1910s { --pg: #22262a; --dial: linear-gradient(#4a525a, #2a3036); --ring: 0 0 0 2px #8a7a4a, 0 2px 0 3px #1a1e22; --drum: linear-gradient(#1a1e22, #3a4148 50%, #1a1e22); --dfont: "Federo", serif;
+    --dcol: #efe8da; --stick: linear-gradient(90deg, #3a3f44, #9aa2aa, #3a3f44); --knob: radial-gradient(circle at 35% 35%, #c47a84, #7d2e3a 55%, #3a1018);
+    --ltc: #d4d8dc; --lta: #d9b26a; --ltf: "Federo", serif; --ltbf: "Federo", serif; }
+  .sk-1920s { --pg: #121212; --pgimg: repeating-conic-gradient(from 0deg at 50% 0%, rgba(201,162,39,.07) 0 2deg, transparent 2deg 9deg); --dial: #0a0a0a;
+    --ring: 0 0 0 2px #c9a227, 0 0 0 5px #0a0a0a, 0 0 0 6px #c9a227; --dfont: "Limelight", serif; --dcol: #e9cf7a; --dial-r: 3px; --ltc: #e8e0c8; --lta: #e9cf7a; --ltf: "Poiret One", serif; --ltbf: "Limelight", serif; }
+  .sk-1930s { --pg: #0f1e2b; --pgimg: repeating-linear-gradient(0deg, transparent 0 18px, rgba(255,255,255,.035) 18px 20px); --dial: linear-gradient(#f2f6f8, #9aa7b0); --ring: 0 0 0 2px #2f6f8f, 0 0 0 4px #dfe6ea;
+    --drum: linear-gradient(#cfd8de, #ffffff 50%, #cfd8de); --dfont: "Josefin Sans", sans-serif; --dcol: #1c1c1c; --shade: .15; --dial-r: 30px;
+    --stick: linear-gradient(90deg, #8a96a0, #ffffff, #8a96a0); --knob: radial-gradient(circle at 35% 35%, #fff0b0, #f2c14e 55%, #8a6410); --base: linear-gradient(#cfd8de, #6a7680);
+    --ltc: #d8e4ec; --lta: #f2c14e; --ltf: "Josefin Sans", sans-serif; --ltbf: "Josefin Sans", sans-serif; }
+  .sk-1940s { --pg: #2a2c20; --pgimg: repeating-linear-gradient(45deg, rgba(0,0,0,.13) 0 10px, transparent 10px 20px); --dial: #c8bf96; --ring: 0 0 0 3px #1d1d1b;
+    --drum: linear-gradient(#bab08a, #d8cfa8 50%, #bab08a); --dfont: "Stardos Stencil", "Special Elite", monospace; --dcol: #1d1d1b; --shade: .15; --dial-r: 2px;
+    --stick: linear-gradient(90deg, #2a2c22, #6a6e5a, #2a2c22); --knob: radial-gradient(circle at 35% 35%, #d07060, #8c2b24 55%, #3a0c08); --base: linear-gradient(#5a5c48, #2a2c20);
+    --ltc: #d8d4bc; --lta: #e0c87a; --ltf: "Special Elite", monospace; --ltbf: "Stardos Stencil", monospace; }
+  .sk-1950s { --pg: #10302e; --pgimg: radial-gradient(circle, rgba(255,209,102,.13) 1.5px, transparent 2px) 0 0 / 28px 28px; --dial: #f4efe4; --ring: 0 0 0 3px #e05d4b, 0 0 0 5px #f4efe4;
+    --drum: linear-gradient(#ebe4d4, #fffaf0 50%, #ebe4d4); --dfont: "DM Serif Display", serif; --dcol: #1b1b1b; --shade: .12; --dial-r: 14px;
+    --stick: linear-gradient(90deg, #9aa4aa, #ffffff, #9aa4aa); --knob: radial-gradient(circle at 35% 35%, #ffb3a8, #e05d4b 55%, #7a2018); --base: linear-gradient(#2a8c8c, #145050);
+    --ltc: #d8f0ec; --lta: #ffd166; --ltf: "DM Serif Display", serif; --ltbf: "DM Serif Display", serif; }
+  .sk-1960s { --pg: #2b0f2a; --pgimg: repeating-radial-gradient(circle at 50% 120%, rgba(232,51,111,.09) 0 14px, transparent 14px 28px); --dial: #ffffff; --ring: 0 0 0 4px #e8336f;
+    --drum: linear-gradient(#f2f2f2, #ffffff 50%, #f2f2f2); --dfont: "Shrikhand", serif; --dcol: #111; --shade: .08; --dial-r: 26px;
+    --stick: linear-gradient(90deg, #ddd, #fff, #ddd); --knob: radial-gradient(circle at 35% 35%, #ffc070, #ff7a00 55%, #8a3a00); --base: linear-gradient(#e8336f, #8a1040);
+    --ltc: #f8d8e8; --lta: #ffe14d; --ltf: "Shrikhand", serif; --ltbf: "Shrikhand", serif; }
+  .sk-1970s { --pg: #24180e; --pgimg: repeating-linear-gradient(0deg, rgba(210,105,30,.12) 0 6px, rgba(212,160,23,.08) 6px 12px, transparent 12px 60px); --dial: #1a120c;
+    --ring: 0 0 0 3px #d2691e, 0 0 0 5px #1a120c, 0 0 0 7px #d4a017; --drum: linear-gradient(#0e0a06 49%, #000 50%, #1e160e 51%); --dfont: "Righteous", sans-serif; --dcol: #fff3d6; --dial-r: 12px;
+    --stick: linear-gradient(90deg, #6a3a14, #b07040, #6a3a14); --knob: radial-gradient(circle at 35% 35%, #fff0a0, #ffd23f 55%, #8a6a00); --base: linear-gradient(#8b3a12, #3a1a08);
+    --ltc: #f3e0c0; --lta: #ffd23f; --ltf: "Righteous", sans-serif; --ltbf: "Righteous", sans-serif; }
+  .sk-1980s { --pg: #0b0812; --pgimg: linear-gradient(rgba(255,46,136,.17) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(90deg, rgba(31,184,214,.13) 1px, transparent 1px) 0 0 / 32px 100%;
+    --dial: #050307; --ring: 0 0 0 2px #1fb8d6, 0 0 14px #ff2e88; --drum: linear-gradient(#0a060c, #140c18 50%, #0a060c); --dfont: "VT323", monospace; --dcol: #ff4f9e;
+    --dglow: 0 0 6px #ff2e88, 0 0 12px #ff2e88; --dsize: 42px; --stick: linear-gradient(90deg, #1fb8d6, #bff4ff, #1fb8d6); --knob: radial-gradient(circle at 35% 35%, #ffd0ea, #ff2e88 55%, #6a0838);
+    --base: linear-gradient(#2a1a3a, #0b0812); --ltc: #bff4ff; --lta: #ff4f9e; --ltf: "VT323", monospace; --ltbf: "VT323", monospace; }
+  .sk-1990s { --pg: #1c1c22; --pgimg: radial-gradient(circle, rgba(255,210,63,.11) 2px, transparent 2.5px) 0 0 / 30px 30px, repeating-linear-gradient(60deg, transparent 0 40px, rgba(63,81,181,.09) 40px 44px);
+    --dial: linear-gradient(#d8d8d0, #a8a8a0); --ring: 0 0 0 2px #3f51b5, 0 2px 0 3px #6a6a64; --drum: linear-gradient(#93a67e, #b4c79c 50%, #93a67e); --dfont: "VT323", monospace; --dcol: #1c2a14;
+    --dsize: 42px; --shade: .1; --dial-r: 10px; --stick: linear-gradient(90deg, #888, #ddd, #888); --knob: radial-gradient(circle at 35% 35%, #9aa8ff, #3f51b5 55%, #141c50);
+    --base: linear-gradient(#a8a8a0, #5a5a54); --ltc: #e0e0e8; --lta: #ffd23f; --ltf: "Anton", sans-serif; --ltbf: "Anton", sans-serif; }
+  .sk-2000s { --pg: #0f1824; --pgimg: linear-gradient(180deg, rgba(255,255,255,.05), transparent 40%); --dial: linear-gradient(#ffffff, #cfe2f3 50%, #a8c8e8 51%, #e6f2ff);
+    --ring: 0 0 0 1px #6a90b8, 0 0 10px rgba(10,132,255,.45); --drum: linear-gradient(#f4f8fc, #ffffff 50%, #e2ecf6); --dfont: "Jost", sans-serif; --dcol: #16181c; --shade: .08; --dial-r: 20px;
+    --stick: linear-gradient(90deg, #9aa8b8, #ffffff, #9aa8b8); --knob: radial-gradient(circle at 35% 35%, #d8f4ff, #3ab0ff 55%, #0a5aa0); --base: linear-gradient(#d8e4f0, #7a90a8);
+    --ltc: #d8e8f8; --lta: #7cc8ff; --ltf: "Jost", sans-serif; --ltbf: "Jost", sans-serif; }
+  .sk-2010s { --pg: #18191b; --dial: #ffffff; --ring: 0 0 0 1px #e3e3e3; --drum: #ffffff; --dfont: "Space Grotesk", sans-serif; --dcol: #151515; --shade: 0; --dial-r: 8px;
+    --stick: #cfcfcf; --knob: #ff5a5f; --base: #5a5a5a; --ltc: #e8e8e8; --lta: #ff5a5f; --ltf: "Space Grotesk", sans-serif; --ltbf: "Space Grotesk", sans-serif; }
+  .sk-2020s { --pg: #0c0c0d; --pgimg: radial-gradient(ellipse 50% 40% at 50% 0%, rgba(91,91,214,.2), transparent); --dial: rgba(255,255,255,.07); --ring: 0 0 0 1px rgba(255,255,255,.22);
+    --drum: transparent; --dfont: "Inter", sans-serif; --dcol: #f6f6f4; --shade: 0; --dial-r: 16px; --stick: #3a3a3e; --knob: #2bb673; --base: #2a2a2e;
+    --ltc: #c8c8cc; --lta: #2bb673; --ltf: "Inter", sans-serif; --ltbf: "Inter", sans-serif; }
+
+  /* faint city patterns around the board */
+  .ct-paris { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 44c0-12 14-12 14 0 0 7-9 7-9 0M42 44c0-12 14-12 14 0 0 7-9 7-9 0M0 52h64M32 30v22'/%3E%3C/svg%3E"); }
+  .ct-london { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='12' stroke-width='4'/%3E%3Cpath d='M14 32h36' stroke-width='6'/%3E%3C/svg%3E"); }
+  .ct-new-york { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 16h64M0 48h64M16 0v64M48 0v64M24 22l8 8-8 8 8 8'/%3E%3C/svg%3E"); }
+  .ct-berlin { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 16h64M0 32h64M0 48h64M16 0v16M48 0v16M0 16v16M32 16v16M16 32v16M48 32v16M0 48v16M32 48v16'/%3E%3C/svg%3E"); }
+  .ct-vienna { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='10' height='10'/%3E%3Crect x='36' y='36' width='10' height='10'/%3E%3Crect x='22' y='22' width='4' height='4' fill='white'/%3E%3Crect x='54' y='54' width='4' height='4' fill='white'/%3E%3C/svg%3E"); }
+  .ct-tokyo { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0a16 16 0 0 1 32 0M6 32a10 10 0 0 1 20 0M38 32a10 10 0 0 1 20 0M-16 64a16 16 0 0 1 32 0M16 64a16 16 0 0 1 32 0M48 64a16 16 0 0 1 32 0M-10 64a10 10 0 0 1 20 0M22 64a10 10 0 0 1 20 0M54 64a10 10 0 0 1 20 0'/%3E%3C/svg%3E"); }
+  .ct-buenos-aires { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 32a14 14 0 1 1 14 14a9 9 0 1 1-9-9a5 5 0 1 1 5 5M4 60q10-8 20 0M40 4q10 8 20 0'/%3E%3C/svg%3E"); }
+  .ct-cairo { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 12l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate%2845 32 32%29'/%3E%3C/svg%3E"); }
+  .ct-rome { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 52h10V26h26v18H22V34h-4v18h28V18h18'/%3E%3C/svg%3E"); }
+  .ct-luxor { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 52c-10-6-12-18-12-28 6 4 10 10 12 16 2-6 6-12 12-16 0 10-2 22-12 28zM32 52v12M8 64V46M56 64V46'/%3E%3C/svg%3E"); }
+  .ct-alexandria { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 20q8-8 16 0t16 0 16 0 16 0M0 44q8-8 16 0t16 0 16 0 16 0'/%3E%3C/svg%3E"); }
+  .ct-amsterdam { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 64V34h4v-6h4v-6h8v6h4v6h4v30M36 64V38l10-12 10 12v26M14 46h6v8h-6zM42 46h8v8h-8z'/%3E%3C/svg%3E"); }
+  .ct-madrid { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='60' height='60'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 2v20M32 42v20M2 32h20M42 32h20'/%3E%3Ccircle cx='2' cy='2' r='8'/%3E%3Ccircle cx='62' cy='62' r='8'/%3E%3Ccircle cx='62' cy='2' r='8'/%3E%3Ccircle cx='2' cy='62' r='8'/%3E%3C/svg%3E"); }
+  .ct-istanbul { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 46c-8-4-10-14-8-24 3 4 5 6 8 6s5-2 8-6c2 10 0 20-8 24zM32 46v14M24 56q8-6 8 0M40 56q-8-6-8 0'/%3E%3C/svg%3E"); }
+  .ct-prague { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 64V36l8-20 8 20v28M40 64V44l8-24 8 24v20M16 16V8M48 20V10'/%3E%3C/svg%3E"); }
+  .ct-moscow { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 56V38c-8-4-10-12 0-20 4-3 4-6 4-8 0 2 0 5 4 8 10 8 8 16 0 20v18M46 60V48c-5-3-6-8 0-12 2-2 2-4 2-5 0 1 0 3 2 5 6 4 5 9 0 12v12'/%3E%3C/svg%3E"); }
+  .ct-chisinau { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 6l20 26-20 26-20-26zM32 18l10 14-10 14-10-14zM0 6l6 6-6 6M64 46l-6 6 6 6'/%3E%3C/svg%3E"); }
+  .ct-athens { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 60V4h56v48H20V20h24v16H32'/%3E%3C/svg%3E"); }
+  .ct-st-petersburg { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 2v26M27 28h10v34H27zM0 54h64M6 54q26-34 52 0'/%3E%3C/svg%3E"); }
+  .ct-shanghai { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2h60v60H2zM18 2v60M46 2v60M2 32h60M18 18h28v28H18z'/%3E%3C/svg%3E"); }
+  .ct-mumbai { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 64V32a24 24 0 0 1 48 0v32M20 64V36a12 12 0 0 1 24 0v28'/%3E%3C/svg%3E"); }
+  .ct-mexico-city { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 48h16V32h16V16h16V0M16 64V48h16V32h16V16h16'/%3E%3C/svg%3E"); }
+  .ct-rio-de-janeiro { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 20c16 0 16 24 32 24s16-24 32-24M0 -4c16 0 16 24 32 24s16-24 32-24M0 44c16 0 16 24 32 24s16-24 32-24'/%3E%3C/svg%3E"); }
+  .ct-baghdad { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3Cpath d='M32 10l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3C/svg%3E"); }
+  .ct-delhi { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 64V32Q32 6 52 32v32M32 6v-6M22 64V38q10-12 20 0v26'/%3E%3C/svg%3E"); }
+  .ct-kolkata { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 44h64M6 44l12-26h28l12 26M18 18l14 26 14-26M2 56h60'/%3E%3C/svg%3E"); }
+  .ct-beijing { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 26q30-14 60 0M10 26v12h44V26M18 38v18M46 38v18M4 56h56'/%3E%3C/svg%3E"); }
+  .ct-lahore { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 40a14 14 0 0 1 28 0M32 18v8M14 40h36v20H14zM26 60V50a6 6 0 0 1 12 0v10'/%3E%3C/svg%3E"); }
+  .ct-lisbon { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0h32v32H0zM32 32h32v32H32zM16 0a16 16 0 0 0 16 16M0 16a16 16 0 0 1 16 16M48 32a16 16 0 0 0 16 16M32 48a16 16 0 0 1 16 16'/%3E%3C/svg%3E"); }
+  .ct-los-angeles { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 52h64M10 44h44M18 36h28M26 28h12M32 62V52'/%3E%3C/svg%3E"); }
+  .ct-sydney { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 52q8-34 26-36M24 52q8-28 24-30M42 52q6-20 18-22M0 52h64'/%3E%3C/svg%3E"); }
+  .ct-nairobi { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 26q26-16 52 0M32 22v40M14 62h36M20 26q12 8 24 0'/%3E%3C/svg%3E"); }
+  .ct-jerusalem { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 46V34h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6M32 6v14M26 12h12'/%3E%3C/svg%3E"); }
+  .ct-cape-town { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 42l14-14h36l14 14M0 54h64M8 62h48'/%3E%3C/svg%3E"); }
+  .ct-tbilisi { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0l32 32M32 0L0 32M32 32l32 32M64 32L32 64M16 0v64M48 0v64'/%3E%3C/svg%3E"); }
+  .ct-tashkent { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 6l6 18h18l-14 11 5 19-15-11-15 11 5-19-14-11h18z'/%3E%3C/svg%3E"); }
+  /* narrow screens: footer links spread along the bottom edge, bottom signs sit just above them */
+  @media (max-width: 640px) {
+    .lang { left: 6px; transform: none; } .legal { left: auto; right: 4px; }
+    .nav.sw, .nav.se { bottom: 24px !important; }
+    .board-wrap { padding-bottom: 22px; }
+  }
+  /* tall board for portrait screens */
+  .board.tall { aspect-ratio: 10 / 16; width: min(100cqw, 62.5cqh); }
+  .board.tall .title { left: 5%; top: 2.5%; right: 28%; }
+  .board.tall .title .place { font-size: 9.5cqw; } .board.tall .title .year { font-size: 5.6cqw; } .board.tall .title .sub { font-size: 3.8cqw; } .board.tall .title .local { font-size: 3.6cqw; }
+  .board.tall .disc { left: 40%; top: -12%; width: 80cqw; }
+  .board.tall .paper { padding: 1cqw; }
+  /* narrow screens: corner signs go above and below, the machine gets the full width */
+  @media (max-width: 900px) and (min-height: 501px) {
+    .nav .body { font-size: 13px; }
+  }
+  @media (max-width: 520px) {
+    .machine { gap: 6px; padding: 4px 4px 14px; } .lever { gap: 4px; padding: 2px; } .lever .lt { font-size: 10px; } .lever .lt b { font-size: 14px; }
+    .stick { width: 26px; height: 30px; } .stick i { height: 22px; }
+    .odo { --dh: 30px; padding: 4px 5px; gap: 3px; } .odo .d { width: 20px; } .odo .strip span { font-size: 20px; } .odo .sfx { font-size: 15px; }
+    .where { font-size: 12px; letter-spacing: .2em; margin-top: 4px; } .ruler { width: min(220px, 52vw); } .ruler .lbl { font-size: 7px; }
+    .nav .body { font-size: 11px; padding: .4em .6em; }
+  }
+  @media (max-width: 420px) {
+    .machine { gap: 9px; } .lever { gap: 2px; } .lever .lt small { font-size: 9px; letter-spacing: 0; white-space: nowrap; } .lever .lt b { font-size: 13px; }
+    .stick { width: 20px; height: 26px; } .stick i { height: 18px; width: 3px; } .stick i::before { width: 12px; height: 12px; left: -4.5px; top: -7px; }
+    .odo { --dh: 26px; } .odo .d { width: 15px; } .odo .strip span { font-size: 16px; } .odo .sfx { font-size: 13px; }
+    .ruler { width: min(170px, 46vw); } .ruler .lbl { display: none; }
+    .nav .body { font-size: 10px; } .nav .t small { display: none; }
+  }
+  /* very short screens (phones held sideways): signs beside the board, not above/below it */
+  @media (max-height: 500px) {
+    .nav .body { font-size: 11px; padding: .4em .6em; }
+    .machine { padding: 2px 4px 12px; gap: 8px; }
+    .odo { --dh: 26px; padding: 3px 5px; } .odo .d { width: 18px; } .odo .strip span { font-size: 18px; } .odo .sfx { font-size: 14px; }
+    .where { font-size: 11px; margin-top: 2px; } .ruler .lbl { display: none; } .ruler { height: 8px; width: min(190px, 24vw); } .machine { flex-wrap: nowrap; } .lever .lt small { font-size: 9px; white-space: nowrap; }
+    .stick { width: 26px; height: 28px; } .stick i { height: 20px; } .lever .lt { font-size: 10px; } .lever .lt b { font-size: 14px; }
+  }
+  /* short screens (laptops, phones held sideways): a slimmer machine */
+  @media (max-height: 640px) {
+    .machine { padding-top: 4px; padding-bottom: 14px; } .odo { --dh: 32px; } .odo .strip span { font-size: 22px; } .odo .d { width: 22px; }
+    .where { margin-top: 3px; font-size: 13px; }
+  }
+  @media (max-height: 640px) and (min-width: 421px) { .nav .body { font-size: 13px; } }
+

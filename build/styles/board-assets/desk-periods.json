@@ -1,0 +1,123 @@
+[
+  {
+    "until": 650,
+    "key": "mineral",
+    "palette": "R",
+    "materials": "CPTW",
+    "fallback": "C",
+    "heading": "C",
+    "paper": "#d4bb91",
+    "ink": "#b98d62",
+    "year": "#f3d9aa"
+  },
+  {
+    "until": 1500,
+    "key": "manuscript",
+    "palette": "H",
+    "materials": "CPTWB",
+    "fallback": "P",
+    "heading": "R",
+    "paper": "#dfc59a",
+    "ink": "#b7945e",
+    "year": "#f3d09a"
+  },
+  {
+    "until": 1800,
+    "key": "cabinet",
+    "palette": "W",
+    "materials": "CPTWB",
+    "fallback": "W",
+    "heading": "G",
+    "paper": "#e6cc9f",
+    "ink": "#c2995e",
+    "year": "#f1d2a3"
+  },
+  {
+    "until": 1900,
+    "key": "bookcloth",
+    "palette": "O",
+    "materials": "CPTWBI",
+    "fallback": "B",
+    "heading": "P",
+    "paper": "#e6cfaa",
+    "ink": "#c6a578",
+    "year": "#f3d3a6"
+  },
+  {
+    "until": 1920,
+    "key": "printed",
+    "palette": "T",
+    "materials": "CPTWBI",
+    "fallback": "B",
+    "heading": "P",
+    "paper": "#ebd3a9",
+    "ink": "#d8b381",
+    "year": "#ffe1ac"
+  },
+  {
+    "until": 1940,
+    "key": "deco",
+    "palette": "W",
+    "materials": "TWBIPE",
+    "fallback": "I",
+    "heading": "F",
+    "paper": "#f1dcbe",
+    "ink": "#d5a96c",
+    "year": "#ffe0ab"
+  },
+  {
+    "until": 1950,
+    "key": "utility",
+    "palette": "O",
+    "materials": "TWBIPE",
+    "fallback": "P",
+    "heading": "E",
+    "paper": "#d9cdb6",
+    "ink": "#b5a589",
+    "year": "#f3e5c7"
+  },
+  {
+    "until": 1970,
+    "key": "enamel",
+    "palette": "T",
+    "materials": "TWBIPEL",
+    "fallback": "E",
+    "heading": "Q",
+    "paper": "#eae2ca",
+    "ink": "#adc5a7",
+    "year": "#f8eabd"
+  },
+  {
+    "until": 1990,
+    "key": "analogue",
+    "palette": "R",
+    "materials": "TWBIVEL",
+    "fallback": "I",
+    "heading": "F",
+    "paper": "#ebdccc",
+    "ink": "#d7aa83",
+    "year": "#ffdaaf"
+  },
+  {
+    "until": 2010,
+    "key": "laminate",
+    "palette": "S",
+    "materials": "TWBIVEL",
+    "fallback": "V",
+    "heading": "J",
+    "paper": "#ece8df",
+    "ink": "#b5c5ce",
+    "year": "#e4f2dc"
+  },
+  {
+    "until": 10000,
+    "key": "linen",
+    "palette": "N",
+    "materials": "TWBIVEL",
+    "fallback": "L",
+    "heading": "J",
+    "paper": "#f3ece0",
+    "ink": "#aabdbd",
+    "year": "#f0e2c7"
+  }
+]

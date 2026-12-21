@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elsewhere, Elsewhen</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  :root {
+    --paper: #efe6d4; --ink: #1d1a17; --accent: #c8452c; --accent2: #1f3b57; --gold: #c9a227;
+    --display: "Poiret One", serif;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --type: "Special Elite", "Courier New", monospace;
+    --hand: "Caveat", cursive;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+  .machine { position: relative; z-index: 70; flex-wrap: wrap; width: fit-content; max-width: 100%; margin: 0 auto; }
+  .board-wrap { flex: 1 1 auto; }
+  body { background: #2a2622; color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+
+  /* ---------- time machine ---------- */
+  .machine { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 1.2vw, 16px); padding: 8px 6px 10px; color: #e9e1d2; min-width: 0; }
+  .lever { display: flex; align-items: center; gap: 10px; background: none; border: none; color: inherit; cursor: pointer; padding: 4px; font-family: var(--type); opacity: .9; }
+  .lever:hover { opacity: 1; }
+  .lever:disabled { opacity: .2; cursor: default; }
+  .lever .lt { display: flex; flex-direction: column; line-height: 1.2; font-size: 13px; }
+  .earlier .lt { align-items: flex-end; text-align: right; } .later .lt { align-items: flex-start; }
+  .lever .lt b { font-weight: normal; font-family: var(--hand); font-size: 21px; color: var(--gold); }
+  .stick { position: relative; width: 36px; height: 40px; }
+  .stick::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 0; height: 9px; border-radius: 9px 9px 2px 2px; background: linear-gradient(#5b5047, #2b2622); box-shadow: inset 0 1px 0 #7a6d60; }
+  .stick i { position: absolute; left: 50%; bottom: 5px; width: 4px; height: 30px; margin-left: -2px; border-radius: 2px; transform-origin: 50% 100%;
+    background: linear-gradient(90deg, #8a7240, #e8d48f, #8a7240); transform: rotate(var(--tilt)); transition: transform .5s cubic-bezier(.3, 1.8, .5, 1); }
+  .stick i::before { content: ""; position: absolute; top: -9px; left: -6px; width: 16px; height: 16px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff9b84, #c8452c 55%, #5e1a0f); box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+  .earlier .stick i { --tilt: -28deg; } .later .stick i { --tilt: 28deg; }
+  .lever.pull .stick i { transform: rotate(calc(var(--tilt) * -1.3)); transition-duration: .18s; }
+  .lever:disabled .stick i { transform: rotate(0deg); }
+  .dial { display: flex; flex-direction: column; align-items: center; cursor: ns-resize; user-select: none; }
+  .odo { display: flex; gap: 4px; padding: 6px 8px; background: #0e0d0c; border-radius: 7px; --dh: 46px;
+    box-shadow: inset 0 3px 8px #000, 0 0 0 2px #6e531b, 0 0 0 4px var(--gold), 0 6px 16px rgba(0,0,0,.5); }
+  .odo .d { position: relative; width: 32px; height: var(--dh); overflow: hidden; border-radius: 3px; background: linear-gradient(#141312, #2f2c29 50%, #141312); }
+  .odo .d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.7); }
+  .odo .d::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(0,0,0,.55), transparent 30%, transparent 70%, rgba(0,0,0,.55)); }
+  .odo .strip { transform: translateY(calc(var(--n, 0) * var(--dh) * -1)); transition: transform 1.2s cubic-bezier(.25, 1.25, .45, 1); transition-delay: var(--dd, 0s); }
+  .odo .strip span { display: block; height: var(--dh); line-height: var(--dh); text-align: center; font-family: var(--type); font-size: 32px; color: #f2e9d0; }
+  .odo .sfx { align-self: center; min-width: 0; padding: 0 2px 0 3px; font-family: var(--type); font-size: 22px; color: #f2e9d0; }
+  .odo .sfx:empty { display: none; }
+  .odo:not(.m-roll):not(.m-slide) .strip { transition: none; }
+  .odo.m-slide .strip { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .odo .ghost { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+  .odo.m-flap .d { perspective: 140px; }
+  /* the split line through the digits belongs to flap displays only: wheels, stone, ink and screens show whole digits */
+  .odo:not(.m-flap) .d::after { display: none; }
+  /* before clockwork counters there are no wheels: stone, parchment and paper are flat (the period's colours, without the drum's curve) */
+  .odo.m-carve .d, .odo.m-ink .d, .odo.m-type .d { background-size: 100% 4000%; background-position: center; }
+  .odo.m-carve .d::before, .odo.m-ink .d::before, .odo.m-type .d::before { display: none; }
+  .odo.m-flap .d::after { z-index: 2; height: 2px; margin-top: -1px; background: linear-gradient(rgba(0,0,0,.95) 50%, rgba(255,255,255,.22) 50%); }
+  .odo.m-flap .ghost { transform-origin: 50% calc(var(--n) * var(--dh) + var(--dh) / 2); }
+  /* language switch: a small toggle on the machine, same brass and red knob as the levers */
+  /* language: a tiny switch at the bottom of the page */
+  .lang { position: fixed; z-index: 70; left: 50%; bottom: 3px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
+    background: rgba(20,18,16,.55); border: 0; border-radius: 8px; padding: 2px 6px; color: #e9e1d2; font-family: var(--type); font-size: 8px;
+    letter-spacing: .08em; cursor: pointer; opacity: .75; }
+  .lang:hover { opacity: 1; }
+  .legal { position: fixed; z-index: 70; left: calc(50% + 44px); bottom: 2px; display: flex; gap: 2px; }
+  .legal a { padding: 2px 6px; border-radius: 8px; background: rgba(20,18,16,.6); color: #e9e1d2; font: 10px/1.4 var(--type); letter-spacing: .04em; text-decoration: none; opacity: .75; }
+  .legal a:hover { opacity: 1; }
+  .lang select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: inherit; font: inherit; padding: 0 2px; cursor: pointer; }
+  .lang select option { color: #111; background: #f4efe6; }
+  .lang .sw { position: relative; width: 18px; height: 9px; border-radius: 5px; background: #0e0d0c; box-shadow: inset 0 1px 2px #000, 0 0 0 1px var(--gold); }
+  .lang .sw i { position: absolute; top: 1.5px; left: 1.5px; width: 6px; height: 6px; border-radius: 50%; background: #c8452c; transition: transform .3s; }
+  .lang.de .sw i { transform: translateX(9px); }
+  .where { margin-top: 7px; font-family: var(--display); font-size: 17px; letter-spacing: .3em; text-transform: uppercase; color: #e9e1d2; }
+  .ruler { position: relative; width: min(300px, 50vw); height: 14px; margin-top: 4px; border-bottom: 1px solid rgba(233,225,210,.35); }
+  .ruler .tick { position: absolute; bottom: 0; width: 1px; height: 6px; background: rgba(233,225,210,.5); }
+  .ruler .tick.here { height: 10px; background: var(--gold); }
+  .ruler .lbl { position: absolute; bottom: -15px; transform: translateX(-50%); font-family: var(--type); font-size: 9px; color: rgba(233,225,210,.45); }
+  .ruler .mark { position: absolute; bottom: 6px; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-top: 8px solid var(--accent);
+    left: var(--at, 50%); transition: left 1.2s cubic-bezier(.25, 1.25, .45, 1); }
+
+  /* ---------- corner arrows: a separate pointer + a plain label, so borders never get clipped ---------- */
+  .nav { position: fixed; z-index: 60; text-decoration: none; cursor: pointer; animation: bob 4s ease-in-out infinite; animation-delay: var(--bd); transition: scale .25s; }
+  .nav:hover { scale: 1.06; }
+  @keyframes bob { 50% { translate: 0 -4px; } }
+  .nav.nw { left: 10px; top: 10px; } .nav.ne { right: 10px; top: 10px; } .nav.sw { left: 10px; bottom: 10px; } .nav.se { right: 10px; bottom: 10px; }
+  /* when a top sign would touch the controls, the top signs drop just below them — still in the corners, still clickable */
+  body.drop .nav.nw, body.drop .nav.ne { top: calc(var(--mh, 90px) + 6px); }   /* clear of the controls, tilt and bobbing included */
+  .nav .body { display: flex; align-items: center; gap: .55em; padding: .5em .85em; font-size: 18px; line-height: 1.08; white-space: nowrap;
+    color: var(--fg); background: var(--bg); font-family: var(--af); border: var(--bd2, 0); border-radius: var(--rad, 0); box-shadow: var(--sh, none);
+    transform: rotate(var(--tilt)); filter: drop-shadow(0 5px 8px rgba(0,0,0,.45)); }
+  .nav.nw { --tilt: -2deg; } .nav.ne { --tilt: 2deg; } .nav.sw { --tilt: 2deg; } .nav.se { --tilt: -2deg; }
+  .nav.ne .head, .nav.se .head { order: 2; }
+  .nav .t { display: flex; flex-direction: column; } .nav.nw .t, .nav.sw .t { align-items: flex-end; text-align: right; }
+  .nav .t .alt { font-size: .62em; opacity: .85; margin-top: .2em; }
+  .nav .t small { font-size: .6em; letter-spacing: .1em; opacity: .8; margin-top: .25em; font-family: var(--sf, inherit); }
+  /* the pointer: a block arrow by default, turned towards its corner */
+  .nav .head { flex: none; width: 1.3em; height: 1.3em; display: grid; place-items: center; color: var(--hc, currentColor); transform: rotate(var(--hr)); }
+  .nav.nw .head { --hr: -135deg; } .nav.ne .head { --hr: -45deg; } .nav.se .head { --hr: 45deg; } .nav.sw .head { --hr: 135deg; }
+  .nav .head::before { content: ""; width: 100%; height: 100%; background: currentColor; clip-path: var(--hp, polygon(0 32%, 55% 32%, 55% 6%, 100% 50%, 55% 94%, 55% 68%, 0 68%)); }
+  .hp-tri   { --hp: polygon(8% 8%, 100% 50%, 8% 92%); }
+  .hp-chev  { --hp: polygon(0 0, 48% 0, 100% 50%, 48% 100%, 0 100%, 52% 50%); }
+  .hp-thin  { --hp: polygon(0 44%, 70% 44%, 58% 14%, 100% 50%, 58% 86%, 70% 56%, 0 56%); }
+  .hp-iron  { --hp: polygon(0 40%, 50% 40%, 42% 10%, 100% 50%, 42% 90%, 50% 60%, 0 60%, 10% 50%); }
+  /* glyph pointers (pointing hands, brush marks) stay upright-ish */
+  .hg .head { width: auto; height: auto; font-size: 1.55em; line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", serif; }
+  .hg .head::before { content: var(--glyph, "☞"); width: auto; height: auto; background: none; clip-path: none; }
+  .hg.nw .head, .hg.sw .head { --glyph: var(--glyphw, "☜"); }
+  .hg.nw .head { --hr: 35deg; } .hg.ne .head { --hr: -35deg; } .hg.sw .head { --hr: -35deg; } .hg.se .head { --hr: 35deg; }
+
+  /* ---- one look per time and place ---- */
+  /* Paris 1900: Guimard's green cast-iron Métropolitain */
+  .th-paris-1900s { --bg: linear-gradient(#41644a, #2b4a35); --fg: #f3e9c6; --af: "Della Respira", "Cormorant Garamond", serif; --bd2: 2px solid #b9a66a; --rad: 1.4em 1.4em .4em .4em; --hc: #f3e9c6; --sh: inset 0 0 0 4px #2b4a35, inset 0 0 0 5px #b9a66a; }
+  /* Paris 1925: Art Deco, black lacquer and gold */
+  .th-paris-1920s { --bg: linear-gradient(#171717, #050505); --fg: #e2c36b; --af: "Poiret One", serif; --hc: #e2c36b; --sh: inset 0 0 0 2px #d4af37, inset 0 0 0 5px #0b0b0b, inset 0 0 0 6px #d4af37; }
+  .th-paris-1920s .t { text-transform: uppercase; letter-spacing: .16em; }
+  /* Paris 1966: screen-printed protest poster, red ink on cheap paper */
+  .th-paris-1960s { --bg: #f4efe4; --fg: #d62a1e; --af: "Anton", sans-serif; --hc: #d62a1e; --bd2: 3px solid #d62a1e; }
+  .th-paris-1960s .t { text-transform: uppercase; letter-spacing: .04em; }
+  /* London 1900: letterpress playbill with a printer's hand */
+  .th-london-1900s { --bg: #f1e6c9; --fg: #1f1a14; --af: "Rye", serif; --sf: "IM Fell English", serif; --hc: #1f1a14; --bd2: 1px solid #1f1a14; --sh: inset 0 0 0 3px #f1e6c9, inset 0 0 0 4px #1f1a14; }
+  /* London 1925: the Underground — bar, roundel, Johnston-ish capitals */
+  .th-london-1920s { --bg: #fff; --fg: #10195a; --af: "Jost", sans-serif; --bd2: 0; --sh: inset 0 -.35em 0 #10195a; }
+  .th-london-1920s .t { text-transform: uppercase; font-weight: 500; letter-spacing: .06em; }
+  .th-london-1920s .head { width: 1.5em; height: 1.5em; transform: none; border-radius: 50%; background: radial-gradient(circle, #fff 0 42%, #dc241f 43% 68%, transparent 69%); }
+  .th-london-1920s .head::before { width: 48%; height: 48%; background: #10195a; transform: rotate(var(--hr)); }
+  /* London 1966: mod target, Carnaby colours */
+  .th-london-1960s { --bg: #1b1033; --fg: #ff5fa2; --af: "Shrikhand", serif; --rad: 2em; --sh: inset 0 0 0 3px #fff, inset 0 0 0 6px #1b1033, inset 0 0 0 8px #00a6a6; }
+  .th-london-1960s .head { width: 1.5em; height: 1.5em; transform: none; border-radius: 50%; background: radial-gradient(circle, #e63022 0 30%, #fff 31% 55%, #1d4ed8 56%); }
+  .th-london-1960s .head::before { display: none; }
+  .th-london-1960s .body { padding: .5em 1.1em; }
+  /* New York 1900: engraved brass hotel plaque */
+  .th-new-york-1900s { --bg: linear-gradient(135deg, #8a6a2a, #e9cf86 35%, #b08a3e 60%, #f0dc9c 80%, #8a6a2a); --fg: #2a1d0a; --af: "DM Serif Display", serif; --hc: #2a1d0a; --rad: .3em; --sh: inset 0 0 0 2px #5e4515, inset 0 1px 0 3px rgba(255,255,255,.35); }
+  /* New York 1925: Broadway marquee with a ring of bulbs */
+  .th-new-york-1920s { --bg: radial-gradient(circle, #ffe9a8 0 2.5px, transparent 3.5px) 0 0 / 12px 12px, #141414; --fg: #fff6dc; --af: "Limelight", serif; --hc: #ffcf4a; --rad: .2em; }
+  .th-new-york-1920s .body { padding: .8em 1.1em; }
+  .th-new-york-1920s .t { background: #141414; padding: .25em .5em; text-shadow: 0 0 6px rgba(255, 210, 120, .8); }
+  .th-new-york-1920s .head { background: #141414; border-radius: 50%; padding: .15em; }
+  /* New York 1966: Pop Art — Ben-Day dots and a fat black outline */
+  .th-new-york-1960s { --bg: radial-gradient(circle, #e8336f 0 2px, transparent 2.6px) 0 0 / 7px 7px, #ffe14d; --fg: #111; --af: "Bangers", sans-serif; --hc: #e8336f; --bd2: 3px solid #111; --rad: .35em; }
+  .th-new-york-1960s .t { font-size: 1.15em; letter-spacing: .05em; }
+  .th-new-york-1960s .head { filter: drop-shadow(2px 0 0 #111) drop-shadow(-2px 0 0 #111) drop-shadow(0 2px 0 #111) drop-shadow(0 -2px 0 #111); }
+  /* Berlin 1900: Prussian enamel, Fraktur */
+  .th-berlin-1900s { --bg: #f4f0e4; --fg: #141414; --af: "UnifrakturMaguntia", serif; --sf: "Cormorant Garamond", serif; --hc: #141414; --bd2: 2px solid #141414; --sh: inset 0 0 0 3px #f4f0e4, inset 0 0 0 4px #141414; }
+  .th-berlin-1900s .t { font-size: 1.12em; }
+  /* Berlin 1925: Bauhaus — primary shapes, all lower case */
+  .th-berlin-1920s { --bg: #fff; --fg: #111; --af: "Jost", sans-serif; --hc: #d62718; --sh: inset .45em 0 0 #1b3d8f; }
+  .th-berlin-1920s .body { padding-left: 1.1em; }
+  .th-berlin-1920s .t { text-transform: lowercase; font-weight: 600; }
+  .th-berlin-1920s .head { background: #f2c200; border-radius: 50%; }
+  .th-berlin-1920s .head::before { width: 70%; height: 70%; }
+  /* Berlin 1966: sector-border warning sign */
+  .th-berlin-1960s { --bg: #fbfbf7; --fg: #111; --af: "Archivo Black", sans-serif; --sf: "Special Elite", monospace; --hc: #111; --bd2: 3px solid #111; }
+  .th-berlin-1960s .t { text-transform: uppercase; font-size: .9em; letter-spacing: .03em; }
+  /* Vienna 1900: Secession — black and gold chequer frame */
+  .th-vienna-1900s { --bg: #f6f0dc; --fg: #1b1710; --af: "Federo", serif; --hc: #b8902e;
+    --bd2: 6px solid transparent; --sh: none; }
+  .th-vienna-1900s .body { background: linear-gradient(#f6f0dc, #f6f0dc) padding-box, repeating-conic-gradient(#1b1710 0 25%, #c9a227 0 50%) 0 0 / 12px 12px border-box; }
+  .th-vienna-1900s .t { text-transform: uppercase; letter-spacing: .12em; }
+  /* Vienna 1925: Red Vienna — the lettering band on a council block */
+  .th-vienna-1920s { --bg: #b8291f; --fg: #fff; --af: "Josefin Sans", sans-serif; --hc: #fff; --sh: inset 0 0 0 2px #b8291f, inset 0 0 0 3px #fff; }
+  .th-vienna-1920s .t { text-transform: uppercase; font-weight: 600; letter-spacing: .14em; }
+  /* Vienna 1966: post-war modern, red-white-red */
+  .th-vienna-1960s { --bg: #fff; --fg: #222; --af: "Jost", sans-serif; --hc: #c8102e; --sh: inset 0 .3em 0 #c8102e, inset 0 .6em 0 #fff, inset 0 .9em 0 #c8102e; }
+  .th-vienna-1960s .body { padding-top: 1.25em; }
+  .th-vienna-1960s .t { font-weight: 500; }
+  /* Tokyo 1900: woodblock-print title cartouche */
+  .th-tokyo-1900s { --bg: #f4ead2; --fg: #1d1a16; --af: "Zen Antique", serif; --hc: #b0353b; --bd2: 2px solid #1d1a16; --sh: inset 0 0 0 3px #f4ead2, inset 0 0 0 4px #b0353b; }
+  /* Tokyo 1925: Taishō Roman — indigo and blossom pink */
+  .th-tokyo-1920s { --bg: #1f3a5f; --fg: #fbe4ea; --af: "Shippori Mincho", serif; --hc: #f29bb2; --rad: .25em; --sh: inset 0 0 0 2px #1f3a5f, inset 0 0 0 3px #f29bb2; }
+  /* Tokyo 1966: Olympic poster — the red sun */
+  .th-tokyo-1960s { --bg: #fff; --fg: #111; --af: "Dela Gothic One", sans-serif; --sh: inset 0 0 0 1px #ddd; }
+  .th-tokyo-1960s .head { width: 1.6em; height: 1.6em; border-radius: 50%; background: #e2231a; color: #fff; transform: none; }
+  .th-tokyo-1960s .head::before { width: 55%; height: 55%; transform: rotate(var(--hr)); }
+  /* Buenos Aires 1900: celeste-and-white enamel plaque */
+  .th-buenos-aires-1900s { --bg: #75aadb; --fg: #fff; --af: "Playfair Display", serif; --hc: #fff; --rad: .5em; --sh: inset 0 0 0 2px #75aadb, inset 0 0 0 4px #fff; }
+  /* Buenos Aires 1925: fileteado porteño — black panel, bright scrollwork frame */
+  .th-buenos-aires-1920s { --bg: #121212; --fg: #ffe066; --af: "Sancreek", serif; --hc: #e63946; --rad: .6em; --bd2: 4px solid transparent; }
+  .th-buenos-aires-1920s .body { background: linear-gradient(#121212, #121212) padding-box, linear-gradient(90deg, #e63946, #ffb703, #2a9d8f, #3a86ff, #e63946) border-box; }
+  .th-buenos-aires-1920s .t { text-shadow: 2px 2px 0 #e63946; }
+  /* Buenos Aires 1966: Instituto Di Tella op-art stripes */
+  .th-buenos-aires-1960s { --bg: repeating-linear-gradient(90deg, #111 0 3px, #fff 3px 6px); --fg: #111; --af: "Righteous", sans-serif; --hc: #ff2e88; }
+  .th-buenos-aires-1960s .t, .th-buenos-aires-1960s .head { background: #fff; padding: .2em .45em; }
+  .th-buenos-aires-1960s .head { border-radius: 50%; width: 1.6em; height: 1.6em; padding: .3em; }
+  /* Cairo 1900: Khedivial green and gold */
+  .th-cairo-1900s { --bg: #1f5a46; --fg: #f3e2b0; --af: "Amiri", serif; --hc: #d6b25e; --rad: .35em; --sh: inset 0 0 0 2px #1f5a46, inset 0 0 0 3px #d6b25e, inset 0 0 0 5px #1f5a46, inset 0 0 0 6px #d6b25e; }
+  /* Cairo 1925: Egyptian-revival lapis and gold */
+  .th-cairo-1920s { --bg: linear-gradient(#24407a, #162a54); --fg: #f2d78a; --af: "Marcellus", serif; --hc: #f2d78a; --sh: inset 0 0 0 2px #c9a227; }
+  .th-cairo-1920s .body { border-top: .3em solid; border-image: repeating-linear-gradient(90deg, #c9a227 0 8px, #b8432c 8px 12px, #1f7a6d 12px 16px) 1; }
+  /* Cairo 1966: cinema-poster red, white and black */
+  .th-cairo-1960s { --bg: #c8302a; --fg: #fff; --af: "Archivo Black", sans-serif; --hc: #111; --bd2: 3px solid #111; }
+  .th-cairo-1960s .t .alt { font-family: "Lalezar", sans-serif; font-size: .8em; }
+  .th-cairo-1900s .t .alt, .th-cairo-1920s .t .alt { font-family: "Amiri", serif; font-size: .8em; }
+  .th-tokyo-1900s .t .alt, .th-tokyo-1920s .t .alt, .th-tokyo-1960s .t .alt { font-size: .7em; }
+
+  /* signs that also change the time: a tag pops onto the sign — hourglass + the era you will land in */
+  .nav .body { position: relative; }
+  .nav .tj { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .35em; padding: .3em .65em .32em; white-space: nowrap;
+    font: 700 .8em/1 "Archivo Black", "Arial Black", sans-serif; letter-spacing: .03em; text-transform: uppercase; color: #111; background: #ffd23f;
+    border: 2px solid #111; border-radius: .3em; box-shadow: 0 0 0 2px #ffd23f, 0 4px 10px rgba(0,0,0,.55); rotate: -4deg;
+    opacity: 0; scale: .4; pointer-events: none; transition: opacity .18s, scale .3s cubic-bezier(.3, 1.7, .5, 1); }
+  .nav .tj i { font-style: normal; font-size: 1.15em; line-height: 1; }
+  .nav:hover .tj, .nav:focus-visible .tj { opacity: 1; scale: 1; }
+  /* hang below/above the sign, growing inwards (towards the middle of the screen) so it never leaves the screen */
+  .nav.nw .tj { top: calc(100% + .4em); left: 0; } .nav.ne .tj { top: calc(100% + .4em); right: 0; rotate: 4deg; }
+  .nav.sw .tj { bottom: calc(100% + .4em); left: 0; rotate: 4deg; } .nav.se .tj { bottom: calc(100% + .4em); right: 0; }
+  /* the sign itself: dashed ring */
+  .nav.jump .body { outline: 2px dashed currentColor; outline-offset: 4px; filter: drop-shadow(0 5px 8px rgba(0,0,0,.45)) saturate(.75); }
+  .nav.jump .t small { font-weight: 700; letter-spacing: .06em; opacity: 1; }
+  .nav.jump:hover .body { filter: drop-shadow(0 5px 8px rgba(0,0,0,.45)); }
+
+  /* shared era arrows */
+  .tt-egypt { --bg: #1f3f7a; --fg: #f2d78a; --af: "Marcellus", serif; --hc: #f2d78a; --sh: inset 0 0 0 2px #c9a227; }
+  .tt-classical, .tt-byzantine { --bg: #f4f0e6; --fg: #2a2522; --af: "Cinzel", serif; --hc: #9e2a2b; --bd2: 2px solid #2a2522; --sh: inset 0 0 0 3px #f4f0e6, inset 0 0 0 4px #9e2a2b; }
+  .tt-byzantine { --bg: #3b1a3a; --fg: #f3dc8a; --hc: #f3dc8a; --bd2: 2px solid #d4af37; --sh: none; }
+  .tt-medieval { --bg: #f2e7cf; --fg: #1d1710; --af: "UnifrakturMaguntia", serif; --sf: "IM Fell English", serif; --hc: #b0302a; --bd2: 2px solid #1d1710; }
+  .tt-renaissance, .tt-baroque { --bg: #efe6d2; --fg: #241c14; --af: "IM Fell English", serif; --hc: #8c2f1c; --rad: .3em; --sh: inset 0 0 0 2px #efe6d2, inset 0 0 0 3px #b8963e; }
+  .tt-georgian { --bg: #f2ece0; --fg: #1b1a18; --af: "Della Respira", serif; --hc: #7a2e3a; --sh: inset 0 0 0 1px #1b1a18; }
+  .tt-victorian, .tt-1900s { --bg: #f1ead8; --fg: #1e1a17; --af: "Abril Fatface", serif; --hc: #6b2737; --bd2: 2px solid #1e1a17; --sh: inset 0 0 0 3px #f1ead8, inset 0 0 0 4px #6b2737; }
+  .tt-1910s { --bg: #2e3b45; --fg: #efe8da; --af: "Federo", serif; --hc: #d9b26a; --sh: inset 0 0 0 2px #d9b26a; }
+  .tt-1920s { --bg: #141414; --fg: #e9cf7a; --af: "Limelight", serif; --hc: #e9cf7a; --sh: inset 0 0 0 2px #141414, inset 0 0 0 3px #c9a227; }
+  .tt-1930s { --bg: #2f6f8f; --fg: #fff; --af: "Josefin Sans", sans-serif; --hc: #f2c14e; --rad: 2em; }
+  .tt-1930s .t { text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+  .tt-1940s { --bg: #e8e2d2; --fg: #1d1d1b; --af: "Bebas Neue", sans-serif; --sf: "Special Elite", monospace; --hc: #8c2b24; --bd2: 3px solid #1d1d1b; }
+  .tt-1950s { --bg: #2a8c8c; --fg: #fff; --af: "DM Serif Display", serif; --hc: #ffd166; --rad: .8em; }
+  .tt-1960s { --bg: #ffe14d; --fg: #111; --af: "Shrikhand", serif; --hc: #e8336f; --bd2: 3px solid #111; --rad: .4em; }
+  .tt-1970s { --bg: linear-gradient(#d2691e, #b5532e); --fg: #fff3d6; --af: "Righteous", sans-serif; --hc: #ffd23f; --rad: 2em; }
+  .tt-1980s { --bg: #141018; --fg: #ff2e88; --af: "Monoton", sans-serif; --sf: "Jost", sans-serif; --hc: #1fb8d6; --sh: 0 0 0 2px #1fb8d6, 0 0 14px #ff2e88; }
+  .tt-1980s .t { font-size: .9em; }
+  .tt-1990s { --bg: #fff; --fg: #141414; --af: "Anton", sans-serif; --hc: #3f51b5; --bd2: 3px solid #141414; --sh: 5px 5px 0 #3f51b5; }
+  .tt-2000s { --bg: linear-gradient(#ffffff, #dfe6ee); --fg: #16181c; --af: "Jost", sans-serif; --hc: #0a84ff; --rad: .6em; --sh: inset 0 1px 0 #fff, 0 0 0 1px #aab4c0; }
+  .tt-2010s { --bg: #fff; --fg: #151515; --af: "Space Grotesk", sans-serif; --hc: #ff5a5f; --rad: .4em; --sh: 0 0 0 1px #e3e3e3; }
+  .tt-2020s { --bg: #121212; --fg: #f6f6f4; --af: "Inter", sans-serif; --hc: #2bb673; --rad: 1em; }
+
+  /* ---------- the board ---------- */
+  .board-wrap { min-height: 0; min-width: 0; container-type: size; display: grid; place-items: center; padding: 2px 12px 16px; }
+  .board { position: relative; isolation: isolate; width: min(100cqw, 160cqh, 1500px); margin: 0 auto; aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size;
+    background: var(--paper); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .board::before { content: ""; position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .disc { position: absolute; z-index: 0; left: 52%; top: -22%; width: 46cqw; aspect-ratio: 1; border-radius: 50%; background: var(--accent); opacity: .16; pointer-events: none; }
+  .motif { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .title .place { overflow: visible; overflow-wrap: normal; padding-bottom: .12em; margin-bottom: -.12em; }
+  .title .local { font-size: 1.9cqw; opacity: .7; margin-top: .3cqw; }
+  .title .year small { font-size: .5em; opacity: .6; margin-left: .5em; letter-spacing: .05em; }
+  .title { position: absolute; z-index: 2; left: 69%; top: 6%; right: 3%; }
+  .title .place { font-family: var(--display); font-size: 4.6cqw; line-height: 1; }
+  /* Nastaliq (Urdu) and Naskh (Arabic) reach far above and below the line: more room, or the next line runs into them */
+  html[lang="ur"] .title .place { line-height: 1.55; } html[lang="ar"] .title .place { line-height: 1.3; }
+  .title .year { font-family: var(--display); font-size: 2.6cqw; color: var(--accent); margin-top: .5cqw; letter-spacing: .08em; }
+  .title .sub { font-style: italic; font-size: 1.7cqw; margin-top: .6cqw; opacity: .75; }
+
+  /* a pile of up to three pictures */
+  .pile { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); z-index: var(--z);
+    transform: rotate(var(--r)); transition: transform .45s ease;
+    opacity: 0; animation: drop .7s cubic-bezier(.2,.8,.3,1.1) forwards; animation-delay: var(--d); }
+  @keyframes drop { from { opacity: 0; scale: 1.06; translate: 0 -1.5%; } to { opacity: 1; scale: 1; translate: 0 0; } }
+  .pile:hover, .pile.open { transform: rotate(0deg); }
+  .piece { position: absolute; inset: 0; z-index: var(--k); cursor: pointer; transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
+    transition: transform .55s cubic-bezier(.2,.9,.3,1.1); filter: drop-shadow(0 .25cqw .45cqw rgba(0,0,0,.28)); }
+  .pile:hover .piece, .pile.open .piece { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); }
+  .pile:hover .piece:hover { transform: translate(var(--fx), var(--fy)) scale(1.04); z-index: 5; }
+  .paper { position: absolute; inset: 0; background: #f8f5ee; padding: .5cqw; }
+  .paper img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 30%); display: block; background: #e8e2d6; opacity: 0; transition: opacity .6s; }
+  .paper img.ok { opacity: 1; }
+  /* book covers: never cropped — the whole cover sits on the card, title included */
+  .cover .paper { background: transparent; padding: 0; display: grid; place-items: end center; }
+  .cover .paper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; background: transparent; }
+  .cameo .paper { border-radius: 50%; padding: .35cqw; background: var(--gold); }
+  .cameo .paper img { border-radius: 50%; object-position: var(--pos, 50% 22%); }
+
+  /* caption: a small museum-style label under the picture you point at */
+  .piece::after { content: attr(data-cap); position: absolute; left: 50%; top: 100%; z-index: 6; translate: -50% -35%; rotate: -1deg;
+    max-width: min(150%, calc(var(--capw, 150) * 1cqw)); width: max-content; padding: .3em .8em .35em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; unicode-bidi: plaintext;
+    font: italic clamp(10px, 1.1cqw, 15px)/1.2 var(--serif); color: var(--ink); background: var(--paper);
+    border-top: 2px solid var(--accent); box-shadow: 0 3px 8px rgba(0,0,0,.28); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .piece:hover::after, .piece:focus-visible::after { opacity: 1; transition-delay: .15s; }
+  .pile.cameo .piece::after { rotate: 0deg; }
+  /* right-to-left text (Arabic, Urdu) runs right to left wherever it is mixed with numbers; the layout itself stays geographic */
+  .nav .t small, .nav .t .alt, .nav .tj, .where { unicode-bidi: plaintext; }
+  /* a picture at the bottom edge shows its label inside its lower edge, so the label stays on the board */
+  .piece.capin::after { translate: -50% -100%; }
+  .board.tall .piece::after { font-size: clamp(10px, 2.6cqw, 14px); }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(15,13,11,.94); display: none; place-items: center; cursor: zoom-out; padding: 30px; }
+  .lb.on { display: grid; }
+  .lb figure { margin: 0; text-align: center; color: #eee; }
+  .lb img { max-width: 92vw; max-height: 82vh; box-shadow: 0 10px 60px rgba(0,0,0,.6); background: #f7f2e8; }
+  .lb figcaption { margin-top: 14px; font-size: 21px; font-style: italic; }
+  .lb a { color: #aaa; font-size: 14px; margin-left: 10px; }
+
+
+  /* the pictures slide; the map stays */
+  .content { position: absolute; inset: 0; }
+  /* ---------- the region map ---------- */
+  .map { position: absolute; z-index: 2; left: 69%; top: 75%; width: 28%; height: 21%; overflow: hidden; border-radius: 3px; pointer-events: none;
+    background: var(--sea); border: .32cqw solid var(--frame); box-shadow: 0 .4cqw 1.1cqw rgba(0,0,0,.32); rotate: .8deg; font-family: var(--mfont);
+    transition: background-color .9s, border-color .9s, left .5s, top .5s, width .5s, height .5s; }
+  .board.tall .map { left: 70%; top: 81%; width: 26%; height: 16%; border-width: .8cqw; }
+  .map svg { display: block; position: relative; }
+  .map .rw { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; display: none; pointer-events: none; }
+  .map .rw img { position: absolute; top: 0; width: 3600px; height: 1800px; max-width: none; }
+  .map.raster .rw { display: block; } .map.raster .world { visibility: hidden; }
+  .map .land { fill: var(--land); stroke: var(--coast); stroke-width: var(--cw, 1px); vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .9s, stroke .9s; }
+  .map .grat { fill: none; stroke: var(--grat); stroke-width: var(--gw, .5px); vector-effect: non-scaling-stroke; transition: stroke .9s; }
+  .map .sea-h { opacity: var(--hatch, 0); transition: opacity .9s; } .map .hl { stroke: var(--coast); stroke-width: .1; }
+  .map .dot { r: 2.4px; fill: var(--dot); transition: r .4s, fill .9s; }
+  .map .sign .dot { r: 3.2px; }
+  .map .here .dot { r: 4.6px; fill: var(--here); }
+  .map .ring { fill: none; stroke: var(--here); stroke-width: 1.6px; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .map.moving .here .ring { animation: ping 1.1s ease-out infinite; }
+  .map.moving .cm:not(.here):not(.was) .mlb { display: none; }   /* fewer labels to repaint on every frame of a trip */   /* pulses only while travelling */
+  @keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
+  .map .mlb { font-size: clamp(8px, .75cqw, 11px); fill: var(--ink); paint-order: stroke; stroke: var(--halo); stroke-width: 2.6px; stroke-linejoin: round; opacity: 0; transition: opacity .5s; }
+  /* only the point (and its invisible touch area) is clickable, not the city name */
+  .map .cm { pointer-events: none; } .map .cm .hit, .map .cm .dot, .map .cm .ring { pointer-events: auto; cursor: pointer; }
+  .map .cm .mlb { pointer-events: none; } .map .cm.here .hit, .map .cm.here .dot, .map .cm.here .ring { cursor: default; }
+  .map .hit { fill: transparent; }
+  .map .cm:not(.here):hover .mlb { opacity: 1; } .map .cm:not(.here):hover .dot { r: 4.2px; fill: var(--here); }
+  .map .here .mlb { opacity: 1; font-weight: 700; font-size: clamp(9px, .95cqw, 13px); }
+  .map .trip { fill: none; stroke: var(--here); stroke-width: calc(2.2px * var(--k, .1)); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .map .trip.go { animation: trip 2.1s ease forwards; }
+  @keyframes trip { 0% { stroke-dashoffset: 1; opacity: 1; } 30% { stroke-dashoffset: 0; opacity: 1; } 75% { opacity: .9; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .map .rose { opacity: var(--rose, 0); fill: none; stroke: var(--coast); stroke-width: .8; transition: opacity .9s; }
+  .map .rose path { fill: var(--coast); } .map .rose text { fill: var(--ink); stroke: none; font-size: 7px; text-anchor: middle; }
+  /* map styles through the ages */
+  .map.mg-ancient { --sea: #cdb88c; --land: #ecdcb0; --coast: #6b4f2a; --cw: 1.2px; --grat: rgba(107,79,42,.16); --ink: #3b2a14; --halo: #ecdcb0; --dot: #6b4f2a; --here: #a3342a; --frame: #8a6a3a; --mfont: "Cinzel", serif; --hatch: .22; }
+  .map.mg-old { --sea: #d9c9a0; --land: #f2e6c4; --coast: #5a3d22; --cw: 1.4px; --grat: rgba(90,61,34,.22); --ink: #3a2814; --halo: #f2e6c4; --dot: #5a3d22; --here: #b0302a; --frame: #3a2814; --mfont: "IM Fell English", serif; --hatch: .35; --rose: 1; }
+  .map.mg-atlas { --sea: #bcd3d6; --land: #f2e8cc; --coast: #4d4436; --cw: .9px; --grat: rgba(77,68,54,.22); --ink: #2b241a; --halo: #f2e8cc; --dot: #4d4436; --here: #b5473a; --frame: #f7f1e3; --mfont: "Playfair Display", serif; --rose: .85; }
+  .map.mg-deco { --sea: #1f3b57; --land: #e9cf7a; --coast: #e9cf7a; --cw: 0px; --grat: rgba(233,207,122,.16); --ink: #fff4d0; --halo: #1f3b57; --dot: #fff4d0; --here: #e8553c; --frame: #141414; --mfont: "Josefin Sans", sans-serif; }
+  .map.mg-war { --sea: #9aa58a; --land: #d0c79e; --coast: #3c3a2a; --cw: 1px; --grat: rgba(30,30,20,.4); --gw: .7px; --ink: #1d1d1b; --halo: #d0c79e; --dot: #1d1d1b; --here: #8c2b24; --frame: #3c3a2a; --mfont: "Special Elite", monospace; }
+  .map.mg-mid { --sea: #84cbc6; --land: #f7ecd2; --coast: #e05d4b; --cw: 1.4px; --grat: transparent; --ink: #1b1b1b; --halo: #f7ecd2; --dot: #1b1b1b; --here: #e05d4b; --frame: #fff; --mfont: "DM Serif Display", serif; }
+  .map.mg-retro { --sea: #e9cfa4; --land: #d2691e; --coast: #8b3a12; --cw: 1px; --grat: rgba(139,58,18,.18); --ink: #2a1d12; --halo: #f3e0c0; --dot: #2a1d12; --here: #2a1d12; --frame: #5a3418; --mfont: "Righteous", sans-serif; }
+  .map.mg-neon { --sea: #100c18; --land: #1d1630; --coast: #1fb8d6; --cw: 1.3px; --grat: rgba(255,46,136,.32); --ink: #ff5fa8; --halo: #100c18; --dot: #1fb8d6; --here: #ff2e88; --frame: #1fb8d6; --mfont: "Space Grotesk", sans-serif; }
+  .map.mg-modern { --sea: #aad3ef; --land: #f2efe9; --coast: #c5bfb3; --cw: .8px; --grat: transparent; --ink: #333; --halo: #fff; --dot: #555; --here: #e8433b; --frame: #fff; --mfont: "Inter", sans-serif; }
+  .map.mg-dark { --sea: #16181c; --land: #2b2f36; --coast: #454b55; --cw: .8px; --grat: transparent; --ink: #e8e8e8; --halo: #16181c; --dot: #9aa0a8; --here: #2bb673; --frame: #2b2f36; --mfont: "Inter", sans-serif; }
+
+  /* ---------- period skins: the time machine and the room around the board ---------- */
+  body { background-color: var(--pg, #2a2622); transition: background-color .8s;
+    background-image: radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 75%), var(--pgimg, none); }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: var(--motif, none); background-size: var(--motif-size, 72px); opacity: .07; }
+  .odo { background: var(--dial, #0e0d0c); border-radius: var(--dial-r, 7px); transition: background .6s, box-shadow .6s, border-radius .6s;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.45), var(--ring, 0 0 0 2px #6e531b, 0 0 0 4px var(--gold)), 0 6px 16px rgba(0,0,0,.5); }
+  .odo .d { background: var(--drum, linear-gradient(#141312, #2f2c29 50%, #141312)); }
+  .odo .d::before { opacity: var(--shade, 1); }
+  .odo .strip span { font-family: var(--dfont, var(--type)); color: var(--dcol, #f2e9d0); text-shadow: var(--dglow, none); font-size: var(--dsize, 32px); }
+  .odo .sfx { font-family: var(--dfont, var(--type)); color: var(--dcol, #f2e9d0); text-shadow: var(--dglow, none); }
+  .stick i { background: var(--stick, linear-gradient(90deg, #8a7240, #e8d48f, #8a7240)); }
+  .stick i::before { background: var(--knob, radial-gradient(circle at 35% 35%, #ff9b84, #c8452c 55%, #5e1a0f)); }
+  .stick::after { background: var(--base, linear-gradient(#5b5047, #2b2622)); }
+  .lever .lt { color: var(--ltc, #e9e1d2); font-family: var(--ltf, var(--type)); }
+  .lever .lt b { color: var(--lta, var(--gold)); font-family: var(--ltbf, var(--hand)); }
+  .sk-egypt { --pg: #14213a; --pgimg: repeating-linear-gradient(90deg, rgba(201,162,39,.06) 0 2px, transparent 2px 46px); --dial: linear-gradient(#e0c58a, #b8904a); --ring: 0 0 0 3px #1f3f7a, 0 0 0 6px #c9a227;
+    --drum: linear-gradient(#c9a464, #e6cf98 50%, #c9a464); --dfont: "Marcellus", serif; --dcol: #2a1d10; --dglow: 0 1px 0 rgba(255,255,255,.45); --shade: .25; --dial-r: 4px;
+    --stick: linear-gradient(90deg, #9a7a24, #f2d78a, #9a7a24); --knob: radial-gradient(circle at 35% 35%, #8fb0ff, #2b4c8c 55%, #101f40); --base: linear-gradient(#c9a464, #7a5a24);
+    --ltc: #e9d9b0; --lta: #f2d78a; --ltf: "Marcellus", serif; --ltbf: "Marcellus", serif; }
+  .sk-classical { --pg: #262422; --pgimg: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.04) 41%, transparent 43%), linear-gradient(70deg, transparent 60%, rgba(255,255,255,.035) 61%, transparent 63%);
+    --dial: linear-gradient(#f4f1ea, #d6d0c4); --ring: 0 0 0 3px #9e2a2b; --drum: linear-gradient(#e2ddd2, #fbf9f4 50%, #e2ddd2); --dfont: "Cinzel", serif; --dcol: #222; --shade: .2; --dial-r: 2px;
+    --stick: linear-gradient(90deg, #6a4a22, #c79a52, #6a4a22); --knob: radial-gradient(circle at 35% 35%, #e07a6a, #9e2a2b 55%, #4a1010); --base: linear-gradient(#d6d0c4, #8a8478);
+    --ltc: #d8d2c6; --lta: #e9d9b0; --ltf: "Cinzel", serif; --ltbf: "Cinzel", serif; }
+  .sk-byzantine { --pg: #1f0c22; --pgimg: radial-gradient(circle, rgba(212,175,55,.13) 1px, transparent 1.6px) 0 0 / 9px 9px; --dial: #3b1a3a; --ring: 0 0 0 2px #d4af37, 0 0 0 5px #3b1a3a, 0 0 0 7px #d4af37;
+    --drum: linear-gradient(#2a0f2a, #4a1f4a 50%, #2a0f2a); --dfont: "Cinzel", serif; --dcol: #f3dc8a; --stick: linear-gradient(90deg, #9a7a24, #f3dc8a, #9a7a24);
+    --knob: radial-gradient(circle at 35% 35%, #ff9a9a, #8a1c2c 55%, #3a0810); --ltc: #e8d0e8; --lta: #f3dc8a; --ltf: "Cinzel", serif; --ltbf: "Cinzel", serif; }
+  .sk-medieval { --pg: #1f1610; --pgimg: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 3px, transparent 3px 26px); --dial: #f2e7cf; --ring: 0 0 0 3px #b0302a, 0 0 0 6px #24427a;
+    --drum: linear-gradient(#e6d8b8, #f8efdc 50%, #e6d8b8); --dfont: "UnifrakturMaguntia", serif; --dcol: #1d1710; --shade: .2; --dial-r: 2px;
+    --stick: linear-gradient(90deg, #4a3018, #8a6236, #4a3018); --knob: radial-gradient(circle at 35% 35%, #8aa2e8, #24427a 55%, #0c1a38); --base: linear-gradient(#6a4a28, #2a1a0c);
+    --ltc: #e2d4b0; --lta: #e0c27a; --ltf: "IM Fell English", serif; --ltbf: "UnifrakturMaguntia", serif; }
+  .sk-renaissance { --pg: #251a12; --dial: linear-gradient(#5a3a1e, #3a2410); --ring: 0 0 0 2px #e0c06a, 0 0 0 5px #5a3a1e, 0 0 0 6px #b8963e; --drum: linear-gradient(#2a1a0e, #4a3018 50%, #2a1a0e);
+    --dfont: "IM Fell English", serif; --dcol: #f0e0b0; --stick: linear-gradient(90deg, #8a6a24, #e8cf7a, #8a6a24); --knob: radial-gradient(circle at 35% 35%, #e08a6a, #8c2f1c 55%, #3a1008);
+    --ltc: #e0cfa8; --lta: #e8cf7a; --ltf: "IM Fell English", serif; --ltbf: "IM Fell English", serif; }
+  .sk-baroque { --pg: #240b10; --pgimg: radial-gradient(ellipse 40% 25% at 50% 0%, rgba(184,150,62,.16), transparent); --dial: #120a08;
+    --ring: 0 0 0 2px #b8963e, 0 0 0 4px #120a08, 0 0 0 6px #e8cf7a, 0 0 14px rgba(232,207,122,.35); --drum: linear-gradient(#0a0604, #2a1a10 50%, #0a0604); --dfont: "IM Fell English", serif;
+    --dcol: #e8cf7a; --stick: linear-gradient(90deg, #8a6a24, #f3dc8a, #8a6a24); --knob: radial-gradient(circle at 35% 35%, #d86a7a, #6e1e2a 55%, #2a0810);
+    --ltc: #e0c8b0; --lta: #e8cf7a; --ltf: "IM Fell English", serif; --ltbf: "IM Fell English", serif; }
+  .sk-georgian { --pg: #16241c; --pgimg: repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 22px); --dial: #f6f3ea; --ring: 0 0 0 1px #1b1a18, 0 0 0 4px #f6f3ea, 0 0 0 5px #b89a4e;
+    --drum: linear-gradient(#ece8dc, #fffdf6 50%, #ece8dc); --dfont: "Della Respira", serif; --dcol: #1b1a18; --shade: .15; --dial-r: 40px;
+    --stick: linear-gradient(90deg, #7a7a7a, #e8e8e8, #7a7a7a); --knob: radial-gradient(circle at 35% 35%, #777, #1b1a18 60%); --base: linear-gradient(#3a4a3e, #1a241c);
+    --ltc: #d8e0d4; --lta: #e2c98a; --ltf: "Della Respira", serif; --ltbf: "Della Respira", serif; }
+  .sk-victorian { --pg: #2a1a20; --pgimg: radial-gradient(circle at 50% 50%, rgba(255,255,255,.045) 0 6px, transparent 7px) 0 0 / 34px 34px; --dial: linear-gradient(#e8d48f, #a8823a);
+    --ring: 0 0 0 2px #4a3416, 0 0 0 4px #c9a24a; --drum: linear-gradient(#e8e0cc, #fbf6ea 50%, #e8e0cc); --dfont: "Abril Fatface", serif; --dcol: #1e1a17; --shade: .2;
+    --ltc: #e4d4c8; --lta: #e2bf6a; --ltf: "Abril Fatface", serif; --ltbf: "Playfair Display", serif; }
+  .sk-1900s { --pg: #1e231a; --pgimg: radial-gradient(ellipse 40% 60% at 0% 50%, rgba(201,162,74,.09), transparent), radial-gradient(ellipse 40% 60% at 100% 50%, rgba(201,162,74,.09), transparent);
+    --dial: linear-gradient(#2f4a3a, #1a2c22); --ring: 0 0 0 2px #b87333, 0 0 0 5px #1a2c22, 0 0 0 6px #b87333; --drum: linear-gradient(#f0e6cc, #fffaf0 50%, #f0e6cc); --dfont: "Playfair Display", serif;
+    --dcol: #2b1d16; --shade: .2; --dial-r: 18px; --stick: linear-gradient(90deg, #7a4a20, #e0a070, #7a4a20); --ltc: #dfe4d0; --lta: #e0a070; --ltf: "Playfair Display", serif; --ltbf: "Playfair Display", serif; }
+  .sk-1910s { --pg: #22262a; --dial: linear-gradient(#4a525a, #2a3036); --ring: 0 0 0 2px #8a7a4a, 0 2px 0 3px #1a1e22; --drum: linear-gradient(#1a1e22, #3a4148 50%, #1a1e22); --dfont: "Federo", serif;
+    --dcol: #efe8da; --stick: linear-gradient(90deg, #3a3f44, #9aa2aa, #3a3f44); --knob: radial-gradient(circle at 35% 35%, #c47a84, #7d2e3a 55%, #3a1018);
+    --ltc: #d4d8dc; --lta: #d9b26a; --ltf: "Federo", serif; --ltbf: "Federo", serif; }
+  .sk-1920s { --pg: #121212; --pgimg: repeating-conic-gradient(from 0deg at 50% 0%, rgba(201,162,39,.07) 0 2deg, transparent 2deg 9deg); --dial: #0a0a0a;
+    --ring: 0 0 0 2px #c9a227, 0 0 0 5px #0a0a0a, 0 0 0 6px #c9a227; --dfont: "Limelight", serif; --dcol: #e9cf7a; --dial-r: 3px; --ltc: #e8e0c8; --lta: #e9cf7a; --ltf: "Poiret One", serif; --ltbf: "Limelight", serif; }
+  .sk-1930s { --pg: #0f1e2b; --pgimg: repeating-linear-gradient(0deg, transparent 0 18px, rgba(255,255,255,.035) 18px 20px); --dial: linear-gradient(#f2f6f8, #9aa7b0); --ring: 0 0 0 2px #2f6f8f, 0 0 0 4px #dfe6ea;
+    --drum: linear-gradient(#cfd8de, #ffffff 50%, #cfd8de); --dfont: "Josefin Sans", sans-serif; --dcol: #1c1c1c; --shade: .15; --dial-r: 30px;
+    --stick: linear-gradient(90deg, #8a96a0, #ffffff, #8a96a0); --knob: radial-gradient(circle at 35% 35%, #fff0b0, #f2c14e 55%, #8a6410); --base: linear-gradient(#cfd8de, #6a7680);
+    --ltc: #d8e4ec; --lta: #f2c14e; --ltf: "Josefin Sans", sans-serif; --ltbf: "Josefin Sans", sans-serif; }
+  .sk-1940s { --pg: #2a2c20; --pgimg: repeating-linear-gradient(45deg, rgba(0,0,0,.13) 0 10px, transparent 10px 20px); --dial: #c8bf96; --ring: 0 0 0 3px #1d1d1b;
+    --drum: linear-gradient(#bab08a, #d8cfa8 50%, #bab08a); --dfont: "Stardos Stencil", "Special Elite", monospace; --dcol: #1d1d1b; --shade: .15; --dial-r: 2px;
+    --stick: linear-gradient(90deg, #2a2c22, #6a6e5a, #2a2c22); --knob: radial-gradient(circle at 35% 35%, #d07060, #8c2b24 55%, #3a0c08); --base: linear-gradient(#5a5c48, #2a2c20);
+    --ltc: #d8d4bc; --lta: #e0c87a; --ltf: "Special Elite", monospace; --ltbf: "Stardos Stencil", monospace; }
+  .sk-1950s { --pg: #10302e; --pgimg: radial-gradient(circle, rgba(255,209,102,.13) 1.5px, transparent 2px) 0 0 / 28px 28px; --dial: #f4efe4; --ring: 0 0 0 3px #e05d4b, 0 0 0 5px #f4efe4;
+    --drum: linear-gradient(#ebe4d4, #fffaf0 50%, #ebe4d4); --dfont: "DM Serif Display", serif; --dcol: #1b1b1b; --shade: .12; --dial-r: 14px;
+    --stick: linear-gradient(90deg, #9aa4aa, #ffffff, #9aa4aa); --knob: radial-gradient(circle at 35% 35%, #ffb3a8, #e05d4b 55%, #7a2018); --base: linear-gradient(#2a8c8c, #145050);
+    --ltc: #d8f0ec; --lta: #ffd166; --ltf: "DM Serif Display", serif; --ltbf: "DM Serif Display", serif; }
+  .sk-1960s { --pg: #2b0f2a; --pgimg: repeating-radial-gradient(circle at 50% 120%, rgba(232,51,111,.09) 0 14px, transparent 14px 28px); --dial: #ffffff; --ring: 0 0 0 4px #e8336f;
+    --drum: linear-gradient(#f2f2f2, #ffffff 50%, #f2f2f2); --dfont: "Shrikhand", serif; --dcol: #111; --shade: .08; --dial-r: 26px;
+    --stick: linear-gradient(90deg, #ddd, #fff, #ddd); --knob: radial-gradient(circle at 35% 35%, #ffc070, #ff7a00 55%, #8a3a00); --base: linear-gradient(#e8336f, #8a1040);
+    --ltc: #f8d8e8; --lta: #ffe14d; --ltf: "Shrikhand", serif; --ltbf: "Shrikhand", serif; }
+  .sk-1970s { --pg: #24180e; --pgimg: repeating-linear-gradient(0deg, rgba(210,105,30,.12) 0 6px, rgba(212,160,23,.08) 6px 12px, transparent 12px 60px); --dial: #1a120c;
+    --ring: 0 0 0 3px #d2691e, 0 0 0 5px #1a120c, 0 0 0 7px #d4a017; --drum: linear-gradient(#0e0a06 49%, #000 50%, #1e160e 51%); --dfont: "Righteous", sans-serif; --dcol: #fff3d6; --dial-r: 12px;
+    --stick: linear-gradient(90deg, #6a3a14, #b07040, #6a3a14); --knob: radial-gradient(circle at 35% 35%, #fff0a0, #ffd23f 55%, #8a6a00); --base: linear-gradient(#8b3a12, #3a1a08);
+    --ltc: #f3e0c0; --lta: #ffd23f; --ltf: "Righteous", sans-serif; --ltbf: "Righteous", sans-serif; }
+  .sk-1980s { --pg: #0b0812; --pgimg: linear-gradient(rgba(255,46,136,.17) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(90deg, rgba(31,184,214,.13) 1px, transparent 1px) 0 0 / 32px 100%;
+    --dial: #050307; --ring: 0 0 0 2px #1fb8d6, 0 0 14px #ff2e88; --drum: linear-gradient(#0a060c, #140c18 50%, #0a060c); --dfont: "VT323", monospace; --dcol: #ff4f9e;
+    --dglow: 0 0 6px #ff2e88, 0 0 12px #ff2e88; --dsize: 42px; --stick: linear-gradient(90deg, #1fb8d6, #bff4ff, #1fb8d6); --knob: radial-gradient(circle at 35% 35%, #ffd0ea, #ff2e88 55%, #6a0838);
+    --base: linear-gradient(#2a1a3a, #0b0812); --ltc: #bff4ff; --lta: #ff4f9e; --ltf: "VT323", monospace; --ltbf: "VT323", monospace; }
+  .sk-1990s { --pg: #1c1c22; --pgimg: radial-gradient(circle, rgba(255,210,63,.11) 2px, transparent 2.5px) 0 0 / 30px 30px, repeating-linear-gradient(60deg, transparent 0 40px, rgba(63,81,181,.09) 40px 44px);
+    --dial: linear-gradient(#d8d8d0, #a8a8a0); --ring: 0 0 0 2px #3f51b5, 0 2px 0 3px #6a6a64; --drum: linear-gradient(#93a67e, #b4c79c 50%, #93a67e); --dfont: "VT323", monospace; --dcol: #1c2a14;
+    --dsize: 42px; --shade: .1; --dial-r: 10px; --stick: linear-gradient(90deg, #888, #ddd, #888); --knob: radial-gradient(circle at 35% 35%, #9aa8ff, #3f51b5 55%, #141c50);
+    --base: linear-gradient(#a8a8a0, #5a5a54); --ltc: #e0e0e8; --lta: #ffd23f; --ltf: "Anton", sans-serif; --ltbf: "Anton", sans-serif; }
+  .sk-2000s { --pg: #0f1824; --pgimg: linear-gradient(180deg, rgba(255,255,255,.05), transparent 40%); --dial: linear-gradient(#ffffff, #cfe2f3 50%, #a8c8e8 51%, #e6f2ff);
+    --ring: 0 0 0 1px #6a90b8, 0 0 10px rgba(10,132,255,.45); --drum: linear-gradient(#f4f8fc, #ffffff 50%, #e2ecf6); --dfont: "Jost", sans-serif; --dcol: #16181c; --shade: .08; --dial-r: 20px;
+    --stick: linear-gradient(90deg, #9aa8b8, #ffffff, #9aa8b8); --knob: radial-gradient(circle at 35% 35%, #d8f4ff, #3ab0ff 55%, #0a5aa0); --base: linear-gradient(#d8e4f0, #7a90a8);
+    --ltc: #d8e8f8; --lta: #7cc8ff; --ltf: "Jost", sans-serif; --ltbf: "Jost", sans-serif; }
+  .sk-2010s { --pg: #18191b; --dial: #ffffff; --ring: 0 0 0 1px #e3e3e3; --drum: #ffffff; --dfont: "Space Grotesk", sans-serif; --dcol: #151515; --shade: 0; --dial-r: 8px;
+    --stick: #cfcfcf; --knob: #ff5a5f; --base: #5a5a5a; --ltc: #e8e8e8; --lta: #ff5a5f; --ltf: "Space Grotesk", sans-serif; --ltbf: "Space Grotesk", sans-serif; }
+  .sk-2020s { --pg: #0c0c0d; --pgimg: radial-gradient(ellipse 50% 40% at 50% 0%, rgba(91,91,214,.2), transparent); --dial: rgba(255,255,255,.07); --ring: 0 0 0 1px rgba(255,255,255,.22);
+    --drum: transparent; --dfont: "Inter", sans-serif; --dcol: #f6f6f4; --shade: 0; --dial-r: 16px; --stick: #3a3a3e; --knob: #2bb673; --base: #2a2a2e;
+    --ltc: #c8c8cc; --lta: #2bb673; --ltf: "Inter", sans-serif; --ltbf: "Inter", sans-serif; }
+
+  /* faint city patterns around the board */
+  .ct-paris { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 44c0-12 14-12 14 0 0 7-9 7-9 0M42 44c0-12 14-12 14 0 0 7-9 7-9 0M0 52h64M32 30v22'/%3E%3C/svg%3E"); }
+  .ct-london { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='12' stroke-width='4'/%3E%3Cpath d='M14 32h36' stroke-width='6'/%3E%3C/svg%3E"); }
+  .ct-new-york { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 16h64M0 48h64M16 0v64M48 0v64M24 22l8 8-8 8 8 8'/%3E%3C/svg%3E"); }
+  .ct-berlin { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 16h64M0 32h64M0 48h64M16 0v16M48 0v16M0 16v16M32 16v16M16 32v16M48 32v16M0 48v16M32 48v16'/%3E%3C/svg%3E"); }
+  .ct-vienna { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='10' height='10'/%3E%3Crect x='36' y='36' width='10' height='10'/%3E%3Crect x='22' y='22' width='4' height='4' fill='white'/%3E%3Crect x='54' y='54' width='4' height='4' fill='white'/%3E%3C/svg%3E"); }
+  .ct-tokyo { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0a16 16 0 0 1 32 0M6 32a10 10 0 0 1 20 0M38 32a10 10 0 0 1 20 0M-16 64a16 16 0 0 1 32 0M16 64a16 16 0 0 1 32 0M48 64a16 16 0 0 1 32 0M-10 64a10 10 0 0 1 20 0M22 64a10 10 0 0 1 20 0M54 64a10 10 0 0 1 20 0'/%3E%3C/svg%3E"); }
+  .ct-buenos-aires { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 32a14 14 0 1 1 14 14a9 9 0 1 1-9-9a5 5 0 1 1 5 5M4 60q10-8 20 0M40 4q10 8 20 0'/%3E%3C/svg%3E"); }
+  .ct-cairo { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 12l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate%2845 32 32%29'/%3E%3C/svg%3E"); }
+  .ct-rome { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 52h10V26h26v18H22V34h-4v18h28V18h18'/%3E%3C/svg%3E"); }
+  .ct-luxor { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 52c-10-6-12-18-12-28 6 4 10 10 12 16 2-6 6-12 12-16 0 10-2 22-12 28zM32 52v12M8 64V46M56 64V46'/%3E%3C/svg%3E"); }
+  .ct-alexandria { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 20q8-8 16 0t16 0 16 0 16 0M0 44q8-8 16 0t16 0 16 0 16 0'/%3E%3C/svg%3E"); }
+  .ct-amsterdam { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 64V34h4v-6h4v-6h8v6h4v6h4v30M36 64V38l10-12 10 12v26M14 46h6v8h-6zM42 46h8v8h-8z'/%3E%3C/svg%3E"); }
+  .ct-madrid { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='60' height='60'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 2v20M32 42v20M2 32h20M42 32h20'/%3E%3Ccircle cx='2' cy='2' r='8'/%3E%3Ccircle cx='62' cy='62' r='8'/%3E%3Ccircle cx='62' cy='2' r='8'/%3E%3Ccircle cx='2' cy='62' r='8'/%3E%3C/svg%3E"); }
+  .ct-istanbul { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 46c-8-4-10-14-8-24 3 4 5 6 8 6s5-2 8-6c2 10 0 20-8 24zM32 46v14M24 56q8-6 8 0M40 56q-8-6-8 0'/%3E%3C/svg%3E"); }
+  .ct-prague { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 64V36l8-20 8 20v28M40 64V44l8-24 8 24v20M16 16V8M48 20V10'/%3E%3C/svg%3E"); }
+  .ct-moscow { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 56V38c-8-4-10-12 0-20 4-3 4-6 4-8 0 2 0 5 4 8 10 8 8 16 0 20v18M46 60V48c-5-3-6-8 0-12 2-2 2-4 2-5 0 1 0 3 2 5 6 4 5 9 0 12v12'/%3E%3C/svg%3E"); }
+  .ct-chisinau { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 6l20 26-20 26-20-26zM32 18l10 14-10 14-10-14zM0 6l6 6-6 6M64 46l-6 6 6 6'/%3E%3C/svg%3E"); }
+  .ct-athens { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 60V4h56v48H20V20h24v16H32'/%3E%3C/svg%3E"); }
+  .ct-st-petersburg { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 2v26M27 28h10v34H27zM0 54h64M6 54q26-34 52 0'/%3E%3C/svg%3E"); }
+  .ct-shanghai { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2h60v60H2zM18 2v60M46 2v60M2 32h60M18 18h28v28H18z'/%3E%3C/svg%3E"); }
+  .ct-mumbai { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 64V32a24 24 0 0 1 48 0v32M20 64V36a12 12 0 0 1 24 0v28'/%3E%3C/svg%3E"); }
+  .ct-mexico-city { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 48h16V32h16V16h16V0M16 64V48h16V32h16V16h16'/%3E%3C/svg%3E"); }
+  .ct-rio-de-janeiro { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 20c16 0 16 24 32 24s16-24 32-24M0 -4c16 0 16 24 32 24s16-24 32-24M0 44c16 0 16 24 32 24s16-24 32-24'/%3E%3C/svg%3E"); }
+  .ct-baghdad { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3Cpath d='M32 10l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3C/svg%3E"); }
+  .ct-delhi { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 64V32Q32 6 52 32v32M32 6v-6M22 64V38q10-12 20 0v26'/%3E%3C/svg%3E"); }
+  .ct-kolkata { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 44h64M6 44l12-26h28l12 26M18 18l14 26 14-26M2 56h60'/%3E%3C/svg%3E"); }
+  .ct-beijing { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 26q30-14 60 0M10 26v12h44V26M18 38v18M46 38v18M4 56h56'/%3E%3C/svg%3E"); }
+  .ct-lahore { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 40a14 14 0 0 1 28 0M32 18v8M14 40h36v20H14zM26 60V50a6 6 0 0 1 12 0v10'/%3E%3C/svg%3E"); }
+  .ct-lisbon { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0h32v32H0zM32 32h32v32H32zM16 0a16 16 0 0 0 16 16M0 16a16 16 0 0 1 16 16M48 32a16 16 0 0 0 16 16M32 48a16 16 0 0 1 16 16'/%3E%3C/svg%3E"); }
+  .ct-los-angeles { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 52h64M10 44h44M18 36h28M26 28h12M32 62V52'/%3E%3C/svg%3E"); }
+  .ct-sydney { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 52q8-34 26-36M24 52q8-28 24-30M42 52q6-20 18-22M0 52h64'/%3E%3C/svg%3E"); }
+  .ct-nairobi { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 26q26-16 52 0M32 22v40M14 62h36M20 26q12 8 24 0'/%3E%3C/svg%3E"); }
+  .ct-jerusalem { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 46V34h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6M32 6v14M26 12h12'/%3E%3C/svg%3E"); }
+  .ct-cape-town { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 42l14-14h36l14 14M0 54h64M8 62h48'/%3E%3C/svg%3E"); }
+  .ct-tbilisi { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0l32 32M32 0L0 32M32 32l32 32M64 32L32 64M16 0v64M48 0v64'/%3E%3C/svg%3E"); }
+  .ct-tashkent { --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 6l6 18h18l-14 11 5 19-15-11-15 11 5-19-14-11h18z'/%3E%3C/svg%3E"); }
+  /* narrow screens: footer links spread along the bottom edge, bottom signs sit just above them */
+  @media (max-width: 640px) {
+    .lang { left: 6px; transform: none; } .legal { left: auto; right: 4px; }
+    .nav.sw, .nav.se { bottom: 24px !important; }
+    .board-wrap { padding-bottom: 22px; }
+  }
+  /* tall board for portrait screens */
+  .board.tall { aspect-ratio: 10 / 16; width: min(100cqw, 62.5cqh); }
+  .board.tall .title { left: 5%; top: 2.5%; right: 28%; }
+  .board.tall .title .place { font-size: 9.5cqw; } .board.tall .title .year { font-size: 5.6cqw; } .board.tall .title .sub { font-size: 3.8cqw; } .board.tall .title .local { font-size: 3.6cqw; }
+  .board.tall .disc { left: 40%; top: -12%; width: 80cqw; }
+  .board.tall .paper { padding: 1cqw; }
+  /* narrow screens: corner signs go above and below, the machine gets the full width */
+  @media (max-width: 900px) and (min-height: 501px) {
+    .nav .body { font-size: 13px; }
+  }
+  @media (max-width: 520px) {
+    .machine { gap: 6px; padding: 4px 4px 14px; } .lever { gap: 4px; padding: 2px; } .lever .lt { font-size: 10px; } .lever .lt b { font-size: 14px; }
+    .stick { width: 26px; height: 30px; } .stick i { height: 22px; }
+    .odo { --dh: 30px; padding: 4px 5px; gap: 3px; } .odo .d { width: 20px; } .odo .strip span { font-size: 20px; } .odo .sfx { font-size: 15px; }
+    .where { font-size: 12px; letter-spacing: .2em; margin-top: 4px; } .ruler { width: min(220px, 52vw); } .ruler .lbl { font-size: 7px; }
+    .nav .body { font-size: 11px; padding: .4em .6em; }
+  }
+  @media (max-width: 420px) {
+    .machine { gap: 9px; } .lever { gap: 2px; } .lever .lt small { font-size: 9px; letter-spacing: 0; white-space: nowrap; } .lever .lt b { font-size: 13px; }
+    .stick { width: 20px; height: 26px; } .stick i { height: 18px; width: 3px; } .stick i::before { width: 12px; height: 12px; left: -4.5px; top: -7px; }
+    .odo { --dh: 26px; } .odo .d { width: 15px; } .odo .strip span { font-size: 16px; } .odo .sfx { font-size: 13px; }
+    .ruler { width: min(170px, 46vw); } .ruler .lbl { display: none; }
+    .nav .body { font-size: 10px; } .nav .t small { display: none; }
+  }
+  /* very short screens (phones held sideways): signs beside the board, not above/below it */
+  @media (max-height: 500px) {
+    .nav .body { font-size: 11px; padding: .4em .6em; }
+    .machine { padding: 2px 4px 12px; gap: 8px; }
+    .odo { --dh: 26px; padding: 3px 5px; } .odo .d { width: 18px; } .odo .strip span { font-size: 18px; } .odo .sfx { font-size: 14px; }
+    .where { font-size: 11px; margin-top: 2px; } .ruler .lbl { display: none; } .ruler { height: 8px; width: min(190px, 24vw); } .machine { flex-wrap: nowrap; } .lever .lt small { font-size: 9px; white-space: nowrap; }
+    .stick { width: 26px; height: 28px; } .stick i { height: 20px; } .lever .lt { font-size: 10px; } .lever .lt b { font-size: 14px; }
+  }
+  /* short screens (laptops, phones held sideways): a slimmer machine */
+  @media (max-height: 640px) {
+    .machine { padding-top: 4px; padding-bottom: 14px; } .odo { --dh: 32px; } .odo .strip span { font-size: 22px; } .odo .d { width: 22px; }
+    .where { margin-top: 3px; font-size: 13px; }
+  }
+  @media (max-height: 640px) and (min-width: 421px) { .nav .body { font-size: 13px; } }
+
+</style>
+</head>
+<body>
+
+<header class="machine">
+  <button class="lever earlier" id="earlier" title="Back in time (↓)"><span class="stick"><i></i></span><span class="lt"><small>◂ earlier</small><b></b></span></button>
+  <div class="dial" id="dial" title="Scroll to travel in time">
+    <div class="odo" id="odo"></div>
+    <div class="where" id="where" hidden></div>
+    <div class="ruler" id="ruler" hidden><i class="mark"></i></div>
+  </div>
+  <button class="lever later" id="later" title="Forward in time (↑)"><span class="lt"><small>later ▸</small><b></b></span><span class="stick"><i></i></span></button>
+</header>
+<nav id="navs"></nav>
+
+<div class="board-wrap"><div class="board" id="board"><div class="content" id="content"></div><div class="map" id="map" aria-hidden="true"></div></div></div>
+<label class="lang" id="lang"><span aria-hidden="true">◐</span><select id="langsel" aria-label="Language"></select></label>
+<nav class="legal"><a id="credits" href="credits.html">Credits</a></nav>
+<div class="lb" id="lb"><figure><img alt=""><figcaption></figcaption></figure></div>
+
+<script>
+/* =====================================================================
+   THE TEMPLATE — identical for every period, generic for any set of piles.
+   No fixed slots: the piles a board has share the free space of the board (see arrange()).
+   Each kind of pile has a preferred shape; piles are packed in columns (wide board) or rows (tall board)
+   so that their shapes change as little as possible, and the space is used evenly.
+   ===================================================================== */
+const ORDER = ["people", "street", "building", "canvas", "interior", "book", "famous"];
+const MAIN = ["people", "street", "building", "canvas", "interior"];
+// preferred width/height of each kind of pile (the map is packed like a pile on tall boards)
+const SHAPE = { people: .75, street: 1.75, building: 1.2, canvas: 1.25, interior: 1.45, book: .68, famous: .74, map: 1.15 };
+const PILE = { people: { r: -1, z: 4 }, street: { r: .8, z: 3 }, building: { r: -1, z: 3 }, canvas: { r: 1.2, z: 4 }, interior: { r: -.8, z: 3 },
+  book: { r: -1.5, z: 5, style: "cover" }, famous: { r: 0, z: 6, style: "cameo" } };
+const STRETCH = 1.55;   // how far a pile may leave its preferred shape before space is left around it instead
+// largest width of a pile, % of the board's width (wide board, tall board): famous faces stay small ovals
+const MAXW = { famous: [19, 24], book: [30, 40] };
+// all ways to cut a list into consecutive groups (at most maxG groups of at most maxP items)
+function groupings(list, maxG, maxP) {
+  const out = [];
+  (function rec(i, acc) {
+    if (i === list.length) return void out.push(acc);
+    if (acc.length >= maxG) return;
+    for (let k = 1; k <= maxP && i + k <= list.length; k++) rec(i + k, [...acc, list.slice(i, i + k)]);
+  })(0, []);
+  return out;
+}
+const maxW = k => (MAXW[k] && MAXW[k][tall ? 1 : 0]) || Infinity;
+// a pile wider than its kind allows shrinks around its centre, keeping its shape
+function capBox(k, b) {
+  const m = MAXW[k] && MAXW[k][tall ? 1 : 0]; if (!m || b.w <= m) return b;
+  const f = m / b.w; return { x: b.x + (b.w - m) / 2, y: b.y + b.h * (1 - f) / 2, w: m, h: b.h * f };
+}
+// how good a packing is: piles close to their preferred shape, the zone well covered, no giant piles
+function packCost(box, Z, K, extra) {
+  let dist = 0, used = 0;
+  for (const [k, b] of Object.entries(box)) { dist += Math.abs(Math.log(b.w / b.h * K / SHAPE[k])); used += b.w * b.h; }
+  // balance: the piles (not the map, not the small famous ovals) should be of similar size — no giant next to a dwarf
+  const a = Object.entries(box).filter(([k]) => k !== "map" && k !== "famous").map(([, b]) => Math.log(b.w * b.h));
+  if (a.length > 1) { const m = a.reduce((x, y) => x + y, 0) / a.length; dist += .8 * a.reduce((x, y) => x + Math.abs(y - m), 0); }
+  // the map fills spare room, but is never more than twice the size of the biggest pile
+  if (box.map && a.length) { const over = Math.log(box.map.w * box.map.h / 2) - Math.max(...a); if (over > 0) dist += 1.2 * over; }
+  return { dist: dist + extra, fill: Math.min(1, used / (Z.w * Z.h)) };
+}
+// piles side by side in columns, stacked inside a column (wide boards). Z = zone in % of the board; K = board width / height.
+// Real lengths: 1% of the height = 1/K % of the width. Returns { box: {key: {x,y,w,h}}, dist, fill }.
+function packColumns(keys, Z, K, gap) {
+  if (!keys.length) return { box: {}, dist: 0, fill: 0 };
+  const gy = gap * K;                                    // the same visual gap vertically, in % of the height
+  let best = null;
+  for (const cols of groupings(keys, 3, 3)) {
+    const availW = Z.w - gap * (cols.length - 1);
+    // width at which a column fills its height, but no wider than its kinds allow (a capped column stays shorter)
+    const nat = cols.map(c => Math.min((Z.h - gy * (c.length - 1)) / K / c.reduce((s, k) => s + 1 / SHAPE[k], 0), ...c.map(k => maxW(k))));
+    const s = availW / nat.reduce((a, b) => a + b, 0);  // > 1: piles get wider than preferred, < 1: narrower
+    const wf = Math.min(s, STRETCH), hf = s < 1 / STRETCH ? s * STRETCH : 1;
+    const widths = nat.map((w, i) => Math.min(w * wf, ...cols[i].map(k => maxW(k)))), spare = availW - widths.reduce((a, b) => a + b, 0), box = {};
+    let x = Z.x + spare / (cols.length + 1);            // leftover width: spread evenly between and around the columns
+    cols.forEach((c, i) => {
+      const inv = c.reduce((s, k) => s + 1 / SHAPE[k], 0), full = Z.h - gy * (c.length - 1);
+      const H = Math.min(full, nat[i] * K * inv * hf);
+      let y = Z.y + (Z.h - gy * (c.length - 1) - H) / 2;
+      for (const k of c) { const h = H / SHAPE[k] / inv; box[k] = capBox(k, { x, y, w: widths[i], h }); y += h + gy; }
+      x += widths[i] + gap + spare / (cols.length + 1);
+    });
+    const c = packCost(box, Z, K, .03 * cols.length), cost = c.dist + 3 * (1 - c.fill);
+    if (!best || cost < best.cost) best = { cost, box, ...c };
+  }
+  return best;
+}
+// piles in rows, side by side inside a row (tall boards, and the zone beside the title). fixed: { key: [min, max width] }
+function packRows(keys, Z, K, gap, maxRows = 4, fixed = {}) {
+  if (!keys.length) return { box: {}, dist: 0, fill: 0 };
+  const gy = gap * K;
+  let best = null;
+  for (const rows of groupings(keys, maxRows, 3)) {
+    const availH = (Z.h - gy * (rows.length - 1)) / K;   // real height for the rows
+    // height at which a row fills the width, but no taller than its capped kinds allow (such a row stays narrower)
+    const nat = rows.map(r => Math.min((Z.w - gap * (r.length - 1)) / r.reduce((s, k) => s + SHAPE[k], 0), ...r.map(k => maxW(k) / SHAPE[k])));
+    const s = availH / nat.reduce((a, b) => a + b, 0);  // > 1: piles get taller than preferred
+    const hf = Math.min(s, STRETCH), wf = s < 1 / STRETCH ? s * STRETCH : 1;
+    const heights = nat.map(h => h * hf * K), spare = Z.h - gy * (rows.length - 1) - heights.reduce((a, b) => a + b, 0), box = {};
+    let y = Z.y + spare / (rows.length + 1), pen = .03 * rows.length;
+    rows.forEach((r, i) => {
+      // a map alone in its row takes the full width: its view adapts to any shape
+      const sum = r.reduce((s, k) => s + SHAPE[k], 0), W = r.length === 1 && r[0] === "map" ? Z.w : Math.min(Z.w - gap * (r.length - 1), nat[i] * sum * wf);
+      let x = Z.x + (Z.w - gap * (r.length - 1) - W) / 2;
+      for (const k of r) {
+        const w = W * SHAPE[k] / sum; box[k] = capBox(k, { x, y, w, h: heights[i] }); x += w + gap;
+        if (fixed[k] && (w < fixed[k][0] || w > fixed[k][1])) pen += 1 + Math.abs(Math.log(w / (w < fixed[k][0] ? fixed[k][0] : fixed[k][1])));
+      }
+      y += heights[i] + gy + spare / (rows.length + 1);
+    });
+    const c = packCost(box, Z, K, pen), cost = c.dist + 3 * (1 - c.fill);
+    if (!best || cost < best.cost) best = { cost, box, ...c };
+  }
+  return best;
+}
+// fanning out: each picture of a pile moves about one picture-length in a direction that keeps every picture
+// fully on the board (hover zoom, tilt and caption included) and shows as much of each picture as possible
+const FANS = { right: [[1, 0], [2, 0]], left: [[-1, 0], [-2, 0]], x: [[-1, 0], [1, 0]], down: [[0, 1], [0, 2]], up: [[0, -1], [0, -2]], y: [[0, -1], [0, 1]],
+  dr: [[1, 0], [0, 1]], dl: [[-1, 0], [0, 1]], ur: [[1, 0], [0, -1]], ul: [[-1, 0], [0, -1]] };
+const inter = (a, b) => { const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y), r = Math.min(a.x + a.w, b.x + b.w), t = Math.min(a.y + a.h, b.y + b.h); return r > x && t > y ? { x, y, w: r - x, h: t - y } : null; };
+const ar = a => a ? a.w * a.h : 0;
+function fanFor(b, n, m) {
+  let best = null;
+  for (const [name, dirs] of Object.entries(FANS)) {
+    const cards = [b], off = [];
+    for (let i = 0; i < n - 1; i++) {
+      const [dx, dy] = dirs[i];
+      let x = b.x + dx * b.w * .94, y = b.y + dy * b.h * .94 + (dx ? (i ? -.6 : .8) : 0);
+      x = b.w > 100 - m.l - m.r ? (100 - b.w) / 2 : Math.min(Math.max(x, m.l), 100 - m.r - b.w);
+      y = b.h > 100 - m.t - m.b ? (100 - b.h) / 2 : Math.min(Math.max(y, m.t), 100 - m.b - b.h);
+      cards.push({ x, y, w: b.w, h: b.h }); off.push([x - b.x, y - b.y]);
+    }
+    // area of the union of the cards (inclusion-exclusion), as a share of what all of them would show apart
+    let u = cards.reduce((s, c) => s + ar(c), 0);
+    for (let i = 0; i < cards.length; i++) for (let j = i + 1; j < cards.length; j++) u -= ar(inter(cards[i], cards[j]));
+    if (cards.length === 3) u += ar(inter(cards[0], inter(cards[1], cards[2]) || { x: 0, y: 0, w: 0, h: 0 }));
+    const moved = off.reduce((s, [x, y]) => s + Math.hypot(x, y), 0);
+    const score = u / (cards.length * ar(b)) - (name.length === 2 ? .04 : 0) - moved * .0004;   // straight fans first
+    if (!best || score > best.score) best = { score, off };
+  }
+  return best.off;
+}
+
+/* =====================================================================
+   ERA STYLES — shared by every city in that era. A board can still bring its own font and colours.
+   ===================================================================== */
+const THEMES = {
+  egypt:       { font: "Marcellus",          colors: c("#efe2c0", "#2a1d10", "#2b4c8c", "#2c8a7f", "#c9a227") },
+  classical:   { font: "Cinzel",             colors: c("#f1ede4", "#222222", "#9e2a2b", "#3b5b4f", "#b8963e") },
+  byzantine:   { font: "Cinzel",             colors: c("#f3ead6", "#1f1a14", "#6b1d4a", "#1f4b6e", "#d4af37") },
+  medieval:    { font: "UnifrakturMaguntia", colors: c("#f2e7cf", "#1d1710", "#b0302a", "#24427a", "#c9a227") },
+  renaissance: { font: "IM Fell English",    colors: c("#f0e6d2", "#241c14", "#8c2f1c", "#2f4f3f", "#b8963e") },
+  baroque:     { font: "IM Fell English",    colors: c("#efe6d2", "#1e1812", "#6e1e2a", "#2c3e57", "#b8963e") },
+  georgian:    { font: "Della Respira",      colors: c("#f2ece0", "#1b1a18", "#7a2e3a", "#3d5a6c", "#b89a4e") },
+  victorian:   { font: "Abril Fatface",      colors: c("#ece4d2", "#1e1a17", "#6b2737", "#2e4b5f", "#b9a37e") },
+  "1900s":     { font: "Playfair Display",   colors: c("#f4ead8", "#2b1d16", "#b5473a", "#4f6d4a", "#c9a24a") },
+  "1910s":     { font: "Federo",             colors: c("#efe8da", "#1f1b16", "#7d2e3a", "#3c5566", "#b89a4e") },
+  "1920s":     { font: "Limelight",          colors: c("#efe6d4", "#1d1a17", "#c8452c", "#1f3b57", "#c9a227") },
+  "1930s":     { font: "Josefin Sans",       colors: c("#eee8dc", "#1c1c1c", "#2f6f8f", "#b5532e", "#c9a227") },
+  "1940s":     { font: "Bebas Neue",         colors: c("#e8e2d2", "#1d1d1b", "#8c2b24", "#3e5240", "#b89a4e") },
+  "1950s":     { font: "DM Serif Display",   colors: c("#f4efe4", "#1b1b1b", "#e05d4b", "#2a8c8c", "#e0b400") },
+  "1960s":     { font: "Shrikhand",          colors: c("#f5f1e8", "#111111", "#e8336f", "#2b5d8a", "#e0b400") },
+  "1970s":     { font: "Righteous",          colors: c("#f3e9d6", "#2a1d12", "#d2691e", "#6b8e23", "#d4a017") },
+  "1980s":     { font: "Monoton",            colors: c("#f4f1f6", "#141018", "#ff2e88", "#1fb8d6", "#ffd23f") },
+  "1990s":     { font: "Anton",              colors: c("#eeeeea", "#141414", "#3f51b5", "#e2511f", "#c9a227") },
+  "2000s":     { font: "Jost",               colors: c("#f2f3f5", "#16181c", "#0a84ff", "#9bbf1f", "#c0c0c0") },
+  "2010s":     { font: "Space Grotesk",      colors: c("#f5f4f0", "#151515", "#ff5a5f", "#00a699", "#c9a227") },
+  "2020s":     { font: "Inter",              colors: c("#f6f6f4", "#121212", "#5b5bd6", "#2bb673", "#c9a227") },
+};
+function themeFor(y) {
+  if (y < -330) return "egypt"; if (y < 400) return "classical"; if (y < 1000) return "byzantine"; if (y < 1450) return "medieval";
+  if (y < 1600) return "renaissance"; if (y < 1720) return "baroque"; if (y < 1830) return "georgian"; if (y < 1900) return "victorian";
+  return Math.min(2020, Math.floor(y / 10) * 10) + "s";
+}
+
+/* =====================================================================
+   PERIODS. Each slot lists up to three pictures:
+   "File:…" = a Wikimedia Commons file, anything else = a Wikipedia article (its lead image).
+   ===================================================================== */
+const PERIODS = __PERIODS__;
+function c(paper, ink, accent, accent2, gold) { return { paper, ink, accent, accent2, gold }; }
+
+const PICTURES = __PICTURES__;
+// captions in English/German: { file: { deA: German article title } | { en, de: Commons captions } }
+const CAPTIONS = __CAPTIONS__;
+
+const CITIES = { "Paris": [48.86, 2.35], "London": [51.51, -0.13], "New York": [40.71, -74.0], "Berlin": [52.52, 13.40], "Vienna": [48.21, 16.37],
+  "Tokyo": [35.68, 139.69], "Buenos Aires": [-34.60, -58.38], "Cairo": [30.04, 31.24],
+  "Rome": [41.90, 12.50], "Luxor": [25.70, 32.64], "Alexandria": [31.20, 29.92], "Amsterdam": [52.37, 4.90], "Madrid": [40.42, -3.70], "Istanbul": [41.01, 28.98], "Prague": [50.08, 14.44], "Moscow": [55.76, 37.62], "Chișinău": [47.01, 28.86],
+  "Athens": [37.98, 23.73], "St. Petersburg": [59.94, 30.31], "Shanghai": [31.23, 121.47], "Mumbai": [19.08, 72.88], "Mexico City": [19.43, -99.13], "Rio de Janeiro": [-22.91, -43.17], "Baghdad": [33.31, 44.36],
+  "Babylon": [32.54, 44.42], "Persepolis": [29.94, 52.89], "Xi'an": [34.34, 108.94], "Kyoto": [35.01, 135.77], "Angkor": [13.41, 103.87], "Timbuktu": [16.77, -3.00], "Samarkand": [39.63, 66.97], "Cusco": [-13.53, -71.97], "Venice": [45.44, 12.32], "Florence": [43.77, 11.26], "Isfahan": [32.65, 51.67], "Córdoba": [37.89, -4.78], "Granada": [37.18, -3.60], "Bruges": [51.21, 3.22], "Delhi": [28.61, 77.21], "Kolkata": [22.57, 88.36], "Beijing": [39.90, 116.41], "Lahore": [31.52, 74.36], "Lisbon": [38.72, -9.14], "Los Angeles": [34.05, -118.24], "Sydney": [-33.87, 151.21], "Nairobi": [-1.29, 36.82], "Jerusalem": [31.77, 35.21], "Cape Town": [-33.92, 18.42], "Tbilisi": [41.72, 44.83], "Tashkent": [41.30, 69.24],
+  "Jakarta": [-6.21, 106.85], "Seoul": [37.57, 126.98], "Lagos": [6.52, 3.38], "Havana": [23.14, -82.36], "Bangkok": [13.76, 100.50], "Chicago": [41.88, -87.63], "Singapore": [1.35, 103.82], "Hanoi": [21.03, 105.85], "Ho Chi Minh City": [10.78, 106.70], "Manila": [14.60, 120.98], "Kuala Lumpur": [3.14, 101.69], "Yangon": [16.87, 96.20], "Hong Kong": [22.32, 114.17], "Taipei": [25.03, 121.57], "Osaka": [34.69, 135.50], "Busan": [35.18, 129.08], "Dhaka": [23.81, 90.41], "Karachi": [24.86, 67.01], "Colombo": [6.93, 79.85], "Kathmandu": [27.72, 85.32], "Tehran": [35.69, 51.39], "Beirut": [33.89, 35.50], "Damascus": [33.51, 36.28], "Amman": [31.95, 35.93], "Baku": [40.41, 49.87], "Almaty": [43.24, 76.89], "Accra": [5.60, -0.19], "Dakar": [14.72, -17.47], "Addis Ababa": [9.03, 38.75], "Johannesburg": [-26.20, 28.05], "Casablanca": [33.57, -7.59], "Tunis": [36.81, 10.18], "Algiers": [36.75, 3.06], "Lima": [-12.05, -77.04], "Bogotá": [4.71, -74.07], "Santiago": [-33.45, -70.67], "São Paulo": [-23.55, -46.63], "Montevideo": [-34.90, -56.19], "San Juan": [18.47, -66.11], "Montreal": [45.50, -73.57], "Toronto": [43.65, -79.38], "San Francisco": [37.77, -122.42], "New Orleans": [29.95, -90.07], "Barcelona": [41.39, 2.17], "Naples": [40.85, 14.27], "Warsaw": [52.23, 21.01], "Kyiv": [50.45, 30.52], "Sarajevo": [43.86, 18.41], "Melbourne": [-37.81, 144.96], "Auckland": [-36.85, 174.76], "Belgrade": [44.82, 20.46], "Bucharest": [44.43, 26.10],
+  "Budapest": [47.50, 19.04], "Stockholm": [59.33, 18.07], "Copenhagen": [55.68, 12.57], "Dublin": [53.35, -6.26], "Edinburgh": [55.95, -3.19], "Brussels": [50.85, 4.35], "Munich": [48.14, 11.58], "Hamburg": [53.55, 9.99], "Milan": [45.46, 9.19], "Oslo": [59.91, 10.75], "Helsinki": [60.17, 24.94], "Zurich": [47.38, 8.54], "Kraków": [50.06, 19.94], "Sofia": [42.70, 23.32], "Zagreb": [45.81, 15.98], "Riga": [56.95, 24.11], "Vilnius": [54.69, 25.28], "Marseille": [43.30, 5.37], "Glasgow": [55.86, -4.25], "Manchester": [53.48, -2.24], "Odesa": [46.48, 30.72], "Minsk": [53.90, 27.56], "Boston": [42.36, -71.06], "Philadelphia": [39.95, -75.17], "Washington": [38.90, -77.04], "Detroit": [42.33, -83.05], "Seattle": [47.61, -122.33], "Vancouver": [49.28, -123.12], "Caracas": [10.48, -66.90], "Medellín": [6.24, -75.58], "Quito": [-0.22, -78.51], "La Paz": [-16.50, -68.13], "Guadalajara": [20.68, -103.35], "Valparaíso": [-33.05, -71.62], "Kinshasa": [-4.32, 15.31], "Dar es Salaam": [-6.82, 39.28], "Kampala": [0.31, 32.58], "Khartoum": [15.50, 32.56], "Yerevan": [40.18, 44.50], "Kabul": [34.53, 69.17], "Chennai": [13.08, 80.27], "Hyderabad": [17.39, 78.49], "Macau": [22.20, 113.54], "Ulaanbaatar": [47.92, 106.92], "Seville": [37.39, -5.98], "Porto": [41.16, -8.63], "Lviv": [49.84, 24.03], "Antwerp": [51.22, 4.40], "Salzburg": [47.81, 13.05], "Trieste": [45.65, 13.78], "Thessaloniki": [40.64, 22.94], "İzmir": [38.42, 27.13], "Tangier": [35.76, -5.83], "Marrakesh": [31.63, -7.98], "Fez": [34.03, -5.00], "Turin": [45.07, 7.69] };
+
+/* =====================================================================
+   LOCAL DETAILS — every period speaks its own language on the board:
+   city names on the arrows, units, numerals, how the year is written,
+   and a faint background motif drawn from the art of that time and place.
+   ===================================================================== */
+const LANG = { "Paris": "fr", "London": "en", "New York": "en", "Berlin": "de", "Vienna": "de", "Tokyo": "ja", "Buenos Aires": "es", "Cairo": "ar",
+  "Rome": "it", "Amsterdam": "nl", "Madrid": "es", "Istanbul": "tr", "Prague": "cs", "Moscow": "ru", "Chișinău": "ro",
+  "Athens": "el", "St. Petersburg": "ru", "Shanghai": "zh", "Mumbai": "mr", "Mexico City": "es", "Rio de Janeiro": "pt", "Baghdad": "ar" };
+// Japanese era name for the middle of a decade (Meiji, Taishō, Shōwa, Heisei, Reiwa)
+function jaEra(y, short) {
+  const mid = y + 5, E = [[2019, "令和"], [1989, "平成"], [1926, "昭和"], [1912, "大正"], [1868, "明治"]].find(([s]) => mid >= s);
+  return short ? `${E[1]}${mid - E[0] + 1}年` : `${E[1]}時代`;
+}
+const arabicDigits = s => String(s).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+/* ---------- language: everything in English or German ---------- */
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const LANGS = { en: "English", de: "Deutsch", zh: "中文", hi: "हिन्दी", es: "Español", fr: "Français", ar: "العربية", bn: "বাংলা", pt: "Português", ru: "Русский", ur: "اردو" };
+let LNG = (() => { for (const l of [new URLSearchParams(location.search).get("lang"), store.get("lang"), ...(navigator.languages || [navigator.language])]) {
+  const b = String(l || "").toLowerCase().split("-")[0]; if (LANGS[b]) return b; } return "en"; })();
+const UI = {
+  en: { earlier: "◂ earlier", later: "later ▸", today: "today", source: "source", dial: "Scroll to travel in time", back: "Back in time (↓)", fwd: "Forward in time (↑)" },
+  de: { earlier: "◂ früher", later: "später ▸", today: "heute", source: "Quelle", dial: "Scrollen, um durch die Zeit zu reisen", back: "Zurück in der Zeit (↓)", fwd: "Vorwärts in der Zeit (↑)" },
+  zh: { earlier: "◂ 更早", later: "更晚 ▸", today: "今", dial: "滚动以穿越时间", back: "回到过去 (↓)", fwd: "前往未来 (↑)" },
+  hi: { earlier: "◂ पहले", later: "बाद में ▸", today: "आज", dial: "समय में यात्रा के लिए स्क्रॉल करें", back: "समय में पीछे (↓)", fwd: "समय में आगे (↑)" },
+  es: { earlier: "◂ antes", later: "después ▸", today: "hoy", dial: "Desplázate para viajar en el tiempo", back: "Atrás en el tiempo (↓)", fwd: "Adelante en el tiempo (↑)" },
+  fr: { earlier: "◂ plus tôt", later: "plus tard ▸", today: "aujourd’hui", dial: "Faites défiler pour voyager dans le temps", back: "Remonter le temps (↓)", fwd: "Avancer dans le temps (↑)" },
+  ar: { earlier: "◂ أقدم", later: "أحدث ▸", today: "اليوم", dial: "مرّر للسفر عبر الزمن", back: "إلى الماضي (↓)", fwd: "إلى المستقبل (↑)" },
+  bn: { earlier: "◂ আগে", later: "পরে ▸", today: "আজ", dial: "সময়ে ভ্রমণ করতে স্ক্রল করুন", back: "সময়ে পিছনে (↓)", fwd: "সময়ে সামনে (↑)" },
+  pt: { earlier: "◂ antes", later: "depois ▸", today: "hoje", dial: "Role para viajar no tempo", back: "Voltar no tempo (↓)", fwd: "Avançar no tempo (↑)" },
+  ru: { earlier: "◂ раньше", later: "позже ▸", today: "сегодня", dial: "Прокрутите, чтобы путешествовать во времени", back: "Назад во времени (↓)", fwd: "Вперёд во времени (↑)" },
+  ur: { earlier: "◂ پہلے", later: "بعد میں ▸", today: "آج", dial: "وقت میں سفر کے لیے اسکرول کریں", back: "وقت میں پیچھے (↓)", fwd: "وقت میں آگے (↑)" },
+};
+const UI2 = { // credits link, time-jump tag, site name
+  en: ["Credits", "Time jump", "Elsewhere, Elsewhen"], de: ["Bildnachweise", "Zeitsprung", "Anderswo, Andermal"], zh: ["图片来源", "时间跳跃", "彼处，彼时"],
+  hi: ["चित्र श्रेय", "समय की छलांग", "कहीं और, कभी और"], es: ["Créditos", "Salto temporal", "En otro lugar, en otro tiempo"], fr: ["Crédits", "Saut dans le temps", "Ailleurs, autrefois"],
+  ar: ["حقوق الصور", "قفزة زمنية", "مكان آخر، زمن آخر"], bn: ["ছবির কৃতিত্ব", "সময়ের লাফ", "অন্য কোথাও, অন্য কখনো"], pt: ["Créditos", "Salto no tempo", "Noutro lugar, noutro tempo"],
+  ru: ["Источники", "Скачок во времени", "Где-то, когда-то"], ur: ["تصاویر کا حوالہ", "وقت کی چھلانگ", "کہیں اور، کبھی اور"] };
+// how years are written: BC, AD, decades, and the small suffix on the odometer [BC, decade, AD]
+const ERA = {
+  en: [y => `${y} BC`, y => `${y} AD`, y => `${y}s`, ["BC", "s", "AD"]], de: [y => `${y} v. Chr.`, y => `${y} n. Chr.`, y => `${y}er`, ["v. Chr.", "er", "n. Chr."]],
+  fr: [y => `${y} av. J.-C.`, y => `${y} apr. J.-C.`, y => `années ${y}`, ["av. J.-C.", "", "apr. J.-C."]], es: [y => `${y} a. C.`, y => `${y} d. C.`, y => `años ${y}`, ["a. C.", "", "d. C."]],
+  pt: [y => `${y} a.C.`, y => `${y} d.C.`, y => `anos ${y}`, ["a.C.", "", "d.C."]], ru: [y => `${y} до н. э.`, y => `${y} н. э.`, y => `${y}-е`, ["до н. э.", "-е", "н. э."]],
+  zh: [y => `公元前${y}年`, y => `公元${y}年`, y => `${y}年代`, ["公元前", "年代", "公元"]], hi: [y => `${y} ई.पू.`, y => `${y} ई.`, y => `${y} का दशक`, ["ई.पू.", "", "ई."]],
+  bn: [y => `খ্রিস্টপূর্ব ${y}`, y => `${y} খ্রিস্টাব্দ`, y => `${y}-এর দশক`, ["খ্রি.পূ.", "", "খ্রি."]], ar: [y => `${y} ق.م`, y => `${y} م`, y => `عقد ${y}`, ["ق.م", "", "م"]],
+  ur: [y => `${y} ق م`, y => `${y} عیسوی`, y => `${y} کی دہائی`, ["ق م", "", "ء"]] };
+const I18N = __I18N__;
+const DE_NAMES = { "Vienna": "Wien", "Tokyo": "Tokio", "Cairo": "Kairo", "Rome": "Rom", "Prague": "Prag", "Moscow": "Moskau",
+  "Thebes": "Theben", "Kishinev": "Kischinjow", "Constantinople": "Konstantinopel", "Roma": "Roma",
+  "Athens": "Athen", "St. Petersburg": "Sankt Petersburg", "Mexico City": "Mexiko-Stadt", "Baghdad": "Bagdad",
+  "Venice": "Venedig", "Florence": "Florenz", "Bruges": "Brügge", "Calcutta": "Kalkutta", "Lisbon": "Lissabon", "Cape Town": "Kapstadt", "Tbilisi": "Tbilissi", "Tashkent": "Taschkent",
+  "Havana": "Havanna", "Singapore": "Singapur", "Ho Chi Minh City": "Ho-Chi-Minh-Stadt", "Rangoon": "Rangun", "Hong Kong": "Hongkong", "Taipei": "Taipeh", "Karachi": "Karatschi", "Tehran": "Teheran", "Damascus": "Damaskus", "Addis Ababa": "Addis Abeba", "Algiers": "Algier", "Bogotá": "Bogota", "Naples": "Neapel", "Warsaw": "Warschau", "Kyiv": "Kiew", "Kiev": "Kiew", "Belgrade": "Belgrad", "Bucharest": "Bukarest",
+  "Copenhagen": "Kopenhagen", "Brussels": "Brüssel", "Munich": "München", "Milan": "Mailand", "Zurich": "Zürich", "Kraków": "Krakau", "Vilna": "Wilna", "Wilno": "Wilna", "Odesa": "Odessa", "Dar es Salaam": "Daressalam", "Khartoum": "Khartum", "Yerevan": "Jerewan", "Seville": "Sevilla", "Lviv": "Lemberg", "Lwów": "Lemberg", "Lvov": "Lemberg", "Antwerp": "Antwerpen", "Trieste": "Triest", "Salonica": "Saloniki", "İzmir": "Izmir", "Tangier": "Tanger", "Marrakesh": "Marrakesch", "Fez": "Fès" };
+const cityName = c => LNG === "en" ? c : LNG === "de" ? DE_NAMES[c] || c : (I18N.cities[c] || {})[LNG] || c;
+// "1920s" / "1920er", "2500 BC" / "2500 v. Chr.", "550 AD" / "550 n. Chr."
+function eraText(p) {
+  const y = p.y, E = ERA[LNG];
+  if (y < 0) return E[0](-y);
+  if (/s$/.test(p.year)) return E[2](p.year.slice(0, -1));
+  if (y < 1000) return E[1](y);
+  return String(y);
+}
+const titleOf = p => LNG === "en" ? p.title : LNG === "de" ? p.title_de || p.title : (p.tr || {})[LNG] || p.title;
+// how the year is written in the title: [big, small] — a few boards add a local flourish in small type
+function yearLabel(p) {
+  const k = slug(p), L = LANG[p.place], e = eraText(p);
+  if (L === "ja" && p.y >= 1868) return [e, jaEra(p.y)];
+  if (L === "ar" && p.y > 0) return [e, arabicDigits(String(p.y))];
+  if (k === "vienna-1900s") return [e, "MCM"];
+  if (k === "paris-1900s") return ["Exposition 1900", ""];
+  if (k === "london-1960s" || k === "new-york-1960s") return [LNG === "de" ? "die ’60er" : LNG === "en" ? "the ’60s" : e, ""];
+  return [e, ""];
+}
+// the city's own name for itself, shown under the title where the script differs
+const SELF = { "Tokyo": "東京", "Cairo": "القاهرة", "Moscow": "Москва", "Athens": "Αθήνα", "St. Petersburg": "Санкт-Петербург", "Shanghai": "上海", "Mumbai": "मुंबई", "Baghdad": "بغداد",
+  "Babylon": "بابل", "Persepolis": "تخت جمشید", "Xi'an": "西安", "Kyoto": "京都", "Angkor": "អង្គរ", "Timbuktu": "Tombouctou", "Samarkand": "Samarqand", "Cusco": "Qosqo", "Venice": "Venezia", "Florence": "Firenze", "Isfahan": "اصفهان", "Bruges": "Brugge", "Delhi": "दिल्ली", "Kolkata": "কলকাতা", "Beijing": "北京", "Lahore": "لاہور", "Lisbon": "Lisboa", "Jerusalem": "ירושלים / القدس", "Cape Town": "Kaapstad", "Tbilisi": "თბილისი", "Tashkent": "Toshkent",
+  "Seoul": "서울", "Bangkok": "กรุงเทพมหานคร", "Hanoi": "Hà Nội", "Ho Chi Minh City": "Thành phố Hồ Chí Minh", "Yangon": "ရန်ကုန်", "Hong Kong": "香港", "Taipei": "臺北", "Osaka": "大阪", "Busan": "부산", "Dhaka": "ঢাকা", "Karachi": "کراچی", "Colombo": "කොළඹ", "Kathmandu": "काठमाडौँ", "Tehran": "تهران", "Beirut": "بيروت", "Damascus": "دمشق", "Amman": "عمّان", "Baku": "Bakı", "Almaty": "Алматы", "Addis Ababa": "አዲስ አበባ", "Casablanca": "الدار البيضاء", "Tunis": "تونس", "Algiers": "الجزائر", "Montreal": "Montréal", "Naples": "Napoli", "Warsaw": "Warszawa", "Kyiv": "Київ", "Auckland": "Tāmaki Makaurau", "Belgrade": "Београд", "Bucharest": "București",
+  "Copenhagen": "København", "Brussels": "Bruxelles", "Munich": "München", "Milan": "Milano", "Zurich": "Zürich", "Sofia": "София", "Riga": "Rīga", "Odesa": "Одеса", "Minsk": "Мінск", "Khartoum": "الخرطوم", "Yerevan": "Երևան", "Kabul": "کابل", "Chennai": "சென்னை", "Hyderabad": "హైదరాబాద్", "Macau": "澳門", "Ulaanbaatar": "Улаанбаатар", "Seville": "Sevilla", "Lviv": "Львів", "Antwerp": "Antwerpen", "Thessaloniki": "Θεσσαλονίκη", "Tangier": "طنجة", "Marrakesh": "مراكش", "Fez": "فاس", "Turin": "Torino" };
+// the language of a city's own name and era (lets the browser pick e.g. Japanese or Chinese forms of the same characters)
+const selfLang = c => ({ JP: "ja", KR: "ko", CN: "zh-Hans", SG: "zh-Hans", TW: "zh-Hant", HK: "zh-Hant", MO: "zh-Hant" })[(I18N.cities[c] || {}).country || COUNTRY[c]] || LANG[c] || "";
+function arrowLabel(p, n) {
+  const dist = Math.round(n.d).toLocaleString(LNG);
+  return { name: cityName(n.city), alt: "", meta: `${eraText(n.period)} · ${dist} km` };
+}
+const GLYPH_ARROWS = new Set(["london-1900s"]);   // printer's pointing hand instead of an arrow
+const HEADS = { "paris-1920s": "hp-chev", "paris-1960s": "", "london-1900s": "", "new-york-1920s": "hp-tri", "new-york-1960s": "hp-tri", "berlin-1900s": "hp-iron",
+  "vienna-1900s": "hp-tri", "vienna-1960s": "hp-thin", "tokyo-1900s": "hp-tri", "tokyo-1920s": "hp-thin", "buenos-aires-1920s": "hp-tri", "cairo-1900s": "hp-tri", "cairo-1920s": "hp-chev", "paris-1900s": "hp-thin", "new-york-1900s": "hp-iron" };
+
+/* background motifs, drawn on a 160×100 board */
+function motif(p) {
+  const { accent: a, accent2: b, gold: g, ink: k } = p.colors, k2 = slug(p);
+  const R = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  const art = {
+    "paris-1900s": `<g fill="none" stroke="${b}" stroke-width=".7" opacity=".35">
+        ${R(5, i => `<path d="M${100 + i * 9} 100 C ${92 + i * 9} 70, ${150 - i * 6} 55, ${118 + i * 7} 28 S ${150 + i * 2} 2, ${136 + i * 5} -4"/>`)}</g>
+      <g fill="${a}" opacity=".18"><circle cx="139" cy="24" r="10"/><circle cx="146" cy="44" r="5"/></g>`,
+    "paris-1920s": `<g stroke="${g}" stroke-width=".45" opacity=".55">${R(19, i => { const t = Math.PI * (.05 + i * .05); return `<line x1="130" y1="-6" x2="${130 + 90 * Math.cos(t)}" y2="${-6 + 90 * Math.sin(t)}"/>`; })}</g>
+      <g fill="none" stroke="${a}" stroke-width=".8" opacity=".35">${R(4, i => `<circle cx="130" cy="-6" r="${16 + i * 9}"/>`)}</g>`,
+    "paris-1960s": `<g opacity=".2">${R(5, x => R(5, y => `<rect x="${104 + x * 11}" y="${44 + y * 11}" width="10" height="10" fill="${(x + y) % 2 ? a : b}"/><circle cx="${109 + x * 11}" cy="${49 + y * 11}" r="${2 + ((x * 3 + y) % 3)}" fill="${(x + y) % 2 ? b : a}"/>`))}</g>`,
+    "london-1900s": `<g fill="none" stroke="${k}" opacity=".35"><rect x="2" y="2" width="156" height="96" stroke-width=".5"/><rect x="3.4" y="3.4" width="153.2" height="93.2" stroke-width=".2"/></g>
+      <g fill="${a}" opacity=".35">${[[3, 3], [157, 3], [3, 97], [157, 97]].map(([x, y]) => `<path transform="translate(${x} ${y})" d="M0 -2.2 L.7 -.7 L2.2 0 L.7 .7 L0 2.2 L-.7 .7 L-2.2 0 L-.7 -.7Z"/>`).join("")}</g>`,
+    "london-1920s": `<g opacity=".16"><circle cx="134" cy="20" r="21" fill="none" stroke="${a}" stroke-width="7"/><rect x="104" y="16" width="60" height="8" fill="${b}"/></g>`,
+    "london-1960s": `<g opacity=".2">${R(5, i => `<circle cx="134" cy="20" r="${34 - i * 7}" fill="${[b, "#fff", a, "#fff", b][i]}"/>`)}</g>`,
+    "new-york-1900s": `<g fill="none" stroke="${g}" stroke-width=".25" opacity=".6">${R(24, i => `<ellipse cx="132" cy="22" rx="26" ry="9" transform="rotate(${i * 7.5} 132 22)"/>`)}</g>`,
+    "new-york-1920s": `<g fill="${b}" opacity=".14">${[[104, 30, 8], [112, 12, 9], [121, 22, 7], [128, 4, 10], [138, 18, 8], [146, 8, 9], [155, 26, 6]].map(([x, y, w]) =>
+        `<path d="M${x} 100 V${y + 8} h1.5 v-4 h1.5 v-4 h${w - 6} v4 h1.5 v4 h1.5 V100Z"/>`).join("")}</g>
+      <g stroke="${g}" stroke-width=".35" opacity=".5">${R(12, i => `<line x1="132" y1="100" x2="${100 + i * 6}" y2="0"/>`)}</g>`,
+    "new-york-1960s": `<defs><pattern id="dots" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".75" fill="${a}"/></pattern></defs>
+      <circle cx="134" cy="20" r="30" fill="url(#dots)" opacity=".35"/>`,
+    "berlin-1900s": `<defs><pattern id="iron" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 L3 0 L6 3 L3 6Z" fill="none" stroke="${k}" stroke-width=".25"/><circle cx="3" cy="3" r=".5" fill="${k}"/></pattern></defs>
+      <rect x="104" y="0" width="56" height="34" fill="url(#iron)" opacity=".22"/>`,
+    "berlin-1920s": `<g opacity=".2"><circle cx="124" cy="18" r="15" fill="${a}"/><rect x="138" y="22" width="18" height="18" fill="${b}"/><path d="M106 40 L120 14 L134 40Z" fill="${g}"/><rect x="102" y="44" width="58" height="2" fill="${k}"/></g>`,
+    "berlin-1960s": `<g opacity=".22">${R(9, i => `<rect x="${103 + i * 6.4}" y="0" width="6" height="12" fill="#8c8a84"/>`)}<rect x="102" y="11.5" width="58" height="2.4" rx="1.2" fill="#6d6b66"/></g>
+      <path d="M102 16 ${R(20, i => `l1.5 ${i % 2 ? -1.2 : 1.2}`)}" fill="none" stroke="${k}" stroke-width=".3" opacity=".4"/>`,
+    "vienna-1900s": `<g opacity=".3">${R(80, i => `<rect x="${i * 2}" y="0" width="1" height="1" fill="${i % 2 ? g : k}"/><rect x="${i * 2 + 1}" y="1" width="1" height="1" fill="${i % 2 ? k : g}"/>`)}</g>
+      <g opacity=".25"><circle cx="134" cy="22" r="17" fill="${g}"/>${R(60, i => { const t = i * 2.39996, r = 1.5 * Math.sqrt(i + 1); return `<circle cx="${134 + r * Math.cos(t)}" cy="${22 + r * Math.sin(t)}" r=".7" fill="${k}"/>`; })}</g>`,
+    "vienna-1920s": `<g fill="${a}" opacity=".16"><rect x="100" y="0" width="60" height="5"/>${R(5, i => `<path d="M${102 + i * 12} 100 V88 a5 5 0 0 1 10 0 V100Z"/>`)}<rect x="100" y="84" width="60" height="1.6"/></g>`,
+    "vienna-1960s": `<g opacity=".25">${[[118, 14, a], [148, 30, b], [130, 44, g]].map(([x, y, c]) =>
+        `<g transform="translate(${x} ${y})" stroke="${c}" stroke-width=".5">${R(8, i => `<line x1="0" y1="0" x2="${6 * Math.cos(i * .785)}" y2="${6 * Math.sin(i * .785)}"/>`)}<circle r="1" fill="${c}"/></g>`).join("")}
+      <path d="M104 30 q14 -12 26 0 q-12 -6 -26 0Z" fill="${b}"/><path d="M136 8 q10 8 20 0 q-10 4 -20 0Z" fill="${a}"/></g>`,
+    "tokyo-1900s": `<defs><pattern id="wave" width="8" height="4" patternUnits="userSpaceOnUse">${[[4, 4], [0, 2], [8, 2]].map(([x, y]) =>
+        R(3, i => `<circle cx="${x}" cy="${y}" r="${3.6 - i * 1.1}" fill="${i % 2 ? "none" : "none"}" stroke="${b}" stroke-width=".25"/>`)).join("")}</pattern></defs>
+      <rect x="100" y="0" width="60" height="40" fill="url(#wave)" opacity=".35"/>`,
+    "tokyo-1920s": `<g opacity=".18"><circle cx="136" cy="18" r="15" fill="${a}"/>${R(8, i => `<rect x="${100 + i * 8}" y="38" width="3" height="62" fill="${b}"/>`)}</g>`,
+    "tokyo-1960s": `<circle cx="134" cy="22" r="24" fill="${a}" opacity=".2"/>`,
+    "buenos-aires-1900s": `<g opacity=".22">${R(32, i => { const t = i * Math.PI / 16, x = 134 + 13 * Math.cos(t), y = 20 + 13 * Math.sin(t), X = 134 + 22 * Math.cos(t), Y = 20 + 22 * Math.sin(t);
+        return i % 2 ? `<path d="M${x} ${y} Q ${(x + X) / 2 + 2 * Math.sin(t)} ${(y + Y) / 2 - 2 * Math.cos(t)} ${X} ${Y}" fill="none" stroke="${g}" stroke-width=".6"/>` : `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${g}" stroke-width=".8"/>`; })}
+      <circle cx="134" cy="20" r="11" fill="${g}"/></g><g opacity=".12">${R(3, i => `<rect x="100" y="${46 + i * 14}" width="60" height="7" fill="${b}"/>`)}</g>`,
+    "buenos-aires-1920s": `<g fill="none" stroke-width=".8" opacity=".35">${[[118, 14, a], [148, 22, g], [130, 40, b], [154, 52, a]].map(([x, y, c]) =>
+        `<path d="M${x} ${y} m-8 0 a8 8 0 1 1 8 8 a6 6 0 1 1 -6 -6 a4 4 0 1 1 4 4 a2 2 0 1 1 -2 -2" stroke="${c}"/>`).join("")}</g>`,
+    "buenos-aires-1960s": `<g fill="none" stroke="${k}" stroke-width="1.1" opacity=".18">${R(14, i => `<path d="M${102 + i * 4.2} 0 C ${102 + i * 4.2 + (i - 7) * 1.4} 30, ${102 + i * 4.2 - (i - 7) * 1.4} 60, ${102 + i * 4.2} 100"/>`)}</g>`,
+    "cairo-1900s": `<defs><pattern id="star" width="10" height="10" patternUnits="userSpaceOnUse"><g fill="none" stroke="${g}" stroke-width=".35"><rect x="2.2" y="2.2" width="5.6" height="5.6"/><rect x="2.2" y="2.2" width="5.6" height="5.6" transform="rotate(45 5 5)"/></g></pattern></defs>
+      <rect x="102" y="0" width="58" height="44" fill="url(#star)" opacity=".55"/>`,
+    "cairo-1920s": `<g opacity=".2"><circle cx="134" cy="16" r="9" fill="${g}"/>${R(11, i => `<line x1="134" y1="16" x2="${110 + i * 4.8}" y2="52" stroke="${g}" stroke-width=".5"/>`)}
+      <path d="M112 100 L134 72 L156 100Z" fill="${a}"/><path d="M104 22 q15 -10 22 -6 M164 22 q-15 -10 -22 -6" fill="none" stroke="${b}" stroke-width="1.6"/></g>`,
+    "cairo-1960s": `<g opacity=".16"><rect x="100" y="0" width="60" height="9" fill="${a}"/><rect x="100" y="18" width="60" height="9" fill="${k}"/>
+      <path d="M134 11 l1.2 3.4 h3.6 l-2.9 2.1 1.1 3.4 -3 -2.1 -3 2.1 1.1 -3.4 -2.9 -2.1 h3.6z" fill="${g}"/></g>`,
+  };
+  return `<svg class="motif" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[k2] || ""}</svg>`;
+}
+
+/* ===================================================================== */
+const $content = document.getElementById("content"), $board = document.getElementById("board"), $lb = document.getElementById("lb"), $lbImg = $lb.querySelector("img"), $lbCap = $lb.querySelector("figcaption");
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const slug = p => (p.place + "-" + p.year).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+// every picture is "File:<name>" or "File:<name>|<Wikipedia article>"; en.wikipedia's FilePath serves Commons and local files alike
+const fileOf = s => s.split("|")[0].slice(5), articleOf = s => s.split("|")[1];
+// pictures from the site's own img/ folder; Wikimedia only for any picture not downloaded yet
+const LOCAL = __LOCAL__;
+const IMG = "img/";   // where self-hosted pictures live (publish.js points this to the picture site); Wikimedia is the fallback
+const THUMB = __THUMBS__;   // file -> Wikimedia host + path of its 500 px thumbnail ("W" stands for the width)
+const fpUrl = (s, w) => `https://en.wikipedia.org/wiki/Special:FilePath/${encodeURIComponent(fileOf(s))}?width=${w}`;
+const imgUrl = (s, w) => LOCAL[fileOf(s)] ? `${IMG}${LOCAL[fileOf(s)]}.webp` : THUMB[fileOf(s)] ? "https://" + THUMB[fileOf(s)].replace("Wpx-", w + "px-") : fpUrl(s, w);
+const imgSet = s => LOCAL[fileOf(s)] || !THUMB[fileOf(s)] || !THUMB[fileOf(s)].includes("Wpx-") ? "" : ` srcset="${imgUrl(s, 500)} 500w, ${imgUrl(s, 960)} 960w" sizes="(max-width: 700px) 45vw, 30vw"`;
+const CAPS = {};      // per language: { a: { English article: local article }, c: { file: Commons caption }, w: { picture: article using it } } (+ x in en)
+async function loadCaps(l) { if (CAPS[l]) return; try { CAPS[l] = await (await fetch(`captions/${l}.json`)).json(); } catch { CAPS[l] = { a: {}, c: {} }; } }
+const localArt = a => a && LNG !== "en" && CAPS[LNG] && CAPS[LNG].a[a];
+const wiki = (l, t) => `https://${l}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, "_"))}`;
+// a Wikipedia article that uses the picture (for pictures without one of their own): the reader's language, else English,
+// else another language; keyed by the start of the picture's self-hosted name (see v2/i18n-build.js)
+const picArticle = s => { const f = fileOf(s), k = LOCAL[f] ? LOCAL[f].slice(0, 10) : f, L = CAPS[LNG] || {}, E = CAPS.en || {};
+  if (L.w && L.w[k]) return [LNG, L.w[k]];
+  if (E.w && E.w[k]) return ["en", E.w[k]];
+  const x = E.x && E.x[k]; if (x) { const i = x.indexOf(":"); return [x.slice(0, i), x.slice(i + 1)]; } };
+// where a picture leads: its own article (in the reader's language where there is one), an article that uses it, or its Commons page
+const sourceUrl = s => { const a = articleOf(s), la = localArt(a), pa = !a && picArticle(s);
+  if (la) return wiki(LNG, la);
+  if (pa) return wiki(...pa);
+  return a ? wiki("en", a) : `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(fileOf(s).replace(/ /g, "_"))}${LNG === "en" ? "" : "?uselang=" + LNG}`; };
+// a readable caption: the article title (in the reader's language where Wikipedia has it), a Commons caption, or a tidied file name
+const caption = s => { const a = articleOf(s), la = localArt(a);
+  if (la) return la.replace(/\s*[(（].*?[)）]\s*$/, "");
+  if (!a) { const c = (CAPS[LNG] && CAPS[LNG].c[fileOf(s)]) || (CAPS.en && CAPS.en.c[fileOf(s)]); if (c) return c; }
+  return rawCaption(s); };
+const rawCaption = s => articleOf(s) ? articleOf(s).replace(/\s*\(.*?\)\s*$/, "") : fileOf(s).replace(/\.[a-z]+$/i, "").replace(/_/g, " ")
+  .replace(/\s*-\s*btv1b\w+/g, "").replace(/\s*\((?:\d{6,}|LOC|cropped|crop)\)/gi, "").replace(/\s*,?\s*Bestanddeelnr.*$/i, "").replace(/\s*\(.*?\)\s*$/, "").trim();
+const yearOf = label => { const m = String(label).match(/(\d+)\s*(BC)?/); return m[2] ? -+m[1] : +m[1]; };
+PERIODS.forEach(p => {
+  p.y = yearOf(p.year); p.slots = PICTURES[slug(p)] || {};
+  const t = THEMES[p.theme || themeFor(p.y)];               // shared era style, unless the board brings its own
+  p.theme = p.theme || themeFor(p.y);
+  if (!p.font) p.font = t.font;
+  if (!p.colors) p.colors = t.colors;
+});
+
+// seeded random: every period gets its own, but stable, small tilts
+function rng(seed) { let h = 2166136261; for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+
+let tall = false;                                  // portrait board on tall screens
+// where the corner signs lie over the board: { nw: { w, h }, ... } in % of the board (0 where a sign does not touch it)
+function signCuts(bd) {
+  const cut = {};
+  for (const q of ["nw", "ne", "sw", "se"]) {
+    cut[q] = { w: 0, h: 0 };
+    const el = $navs.querySelector(`.nav.${q} .body`); if (!el) continue;
+    const r = el.getBoundingClientRect(), pad = 7;   // the signs bob up and down a little
+    const w = q[1] === "w" ? r.right + pad - bd.left : bd.right - r.left + pad, h = q[0] === "n" ? r.bottom + pad - bd.top : bd.bottom - r.top + pad;
+    if (w > 0 && h > 0 && r.width) cut[q] = { w: w / bd.width * 100, h: h / bd.height * 100 };
+  }
+  return cut;
+}
+const pct = (v, a, b) => (v - a) / b * 100;
+// largest empty rectangle on the board (share of the board, 4% grid) around the given boxes in board % — one big hole looks
+// worse than several small gaps, so layouts are also judged by this
+function largestHole(boxes) {
+  const N = 25, occ = Array.from({ length: N }, () => new Uint8Array(N));
+  for (const r of boxes) {
+    const x0 = Math.max(0, Math.floor(r.x / 100 * N + .25)), x1 = Math.min(N, Math.ceil((r.x + r.w) / 100 * N - .25));
+    const y0 = Math.max(0, Math.floor(r.y / 100 * N + .25)), y1 = Math.min(N, Math.ceil((r.y + r.h) / 100 * N - .25));
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) occ[y][x] = 1;
+  }
+  let best = 0; const h = new Array(N).fill(0);
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) h[x] = occ[y][x] ? 0 : h[x] + 1;
+    const st = []; for (let x = 0; x <= N; x++) { const v = x < N ? h[x] : 0; while (st.length && h[st[st.length - 1]] >= v) { const hh = h[st.pop()]; best = Math.max(best, hh * (st.length ? x - st[st.length - 1] - 1 : x)); } st.push(x); }
+  }
+  return best / (N * N);
+}
+// places the piles, the title and the map of the current board for the board's present size (called after every render and resize)
+function arrange() {
+  if (!current) return;
+  const bd = $board.getBoundingClientRect(); if (!bd.width || !bd.height) return;
+  const K = bd.width / bd.height, cut = signCuts(bd), G = 2.6;   // G: gap between piles, % of the board's width
+  const piles = {}; $content.querySelectorAll(".pile").forEach(el => piles[el.dataset.slot] = el);
+  const keys = ORDER.filter(k => piles[k]), title = $content.querySelector(".title");
+  let box = {}, map;
+  if (!tall) {
+    // wide board: the title top right, the map bottom right; piles fill the left part and the space between title and map
+    title.style.top = Math.max(6, cut.ne.w > 3 ? cut.ne.h + 1 : 0) + "%"; title.style.right = "";
+    const tb = pct(title.getBoundingClientRect().bottom, bd.top, bd.height);
+    // a sign that reaches only a little into the board (slim) pushes the piles sideways, not up or down
+    const slim = c => c.w > 3 && c.w <= 6, deep = c => c.w > 3 && !slim(c);
+    const top = Math.max(5, deep(cut.nw) ? cut.nw.h + 1 : 0), bottom = Math.min(96, deep(cut.sw) ? 100 - cut.sw.h - 1 : 96);
+    const mb = Math.min(96, deep(cut.se) ? 100 - cut.se.h - 1 : 96);
+    const L0 = Math.max(3, ...["nw", "sw"].map(q => slim(cut[q]) ? cut[q].w + 1 : 0)), R1 = Math.min(97, slim(cut.se) ? 99 - cut.se.w : 97);
+    // the left zone and the zone below the title share the width; the split moves so that few piles can still be balanced
+    const main = keys.filter(k => MAIN.includes(k)), side = keys.filter(k => !MAIN.includes(k));
+    const usable = 94 * (bottom - top), ar2 = b => b.w * b.h, options = [];
+    const add = (box, map, dist) => {
+      const covered = Object.values(box).reduce((s, b) => s + ar2(b), 0) + ar2(map) + 28 * Math.max(0, tb - 6);
+      // the margins count as empty (as the eye sees them), only the corners under the signs are taken
+      const edge = [...Object.entries(cut).map(([q, c]) => ({ x: q[1] === "w" ? 0 : 100 - c.w, y: q[0] === "n" ? 0 : 100 - c.h, w: c.w, h: c.h }))];
+      const hole = largestHole([...Object.values(box), map, { x: 69, y: 0, w: 31, h: tb }, ...edge]);
+      options.push({ box, map, cost: dist + 8 * Math.max(0, 1 - covered / usable) + 25 * Math.max(0, hole - .08) });
+    };
+    // the left zone: columns or rows, whichever fits these piles better
+    const packL = (lk, Z) => { const c = packColumns(lk, Z, K, G), r = lk.length > 1 ? packRows(lk, Z, K, G, 3) : null; return r && r.cost < c.cost ? r : c; };
+    const tryIt = (lk, rk) => {
+      if (!lk.length && !rk.length) return;
+      if (!rk.length) {   // nothing below the title: the map grows up into that space
+        const l = packL(lk, { x: L0, y: top, w: R1 - 31 - L0, h: bottom - top }), h = Math.min(60, mb - tb - 3);
+        return add(l.box, { x: R1 - 28, y: mb - h, w: 28, h }, l.dist + .05);
+      }
+      // the map bottom right: small, or bigger when the piles leave room (never bigger than the biggest pile)
+      for (const wL of lk.length ? [63, 54, 46, 38] : [0]) for (const [mw, mh] of [[28, 21], [33, 27], [38, 33]]) {
+        const R = { x: wL ? 6 + wL : 3, y: tb + 2.5, w: wL ? 91 - wL : 94, h: mb - mh - 3 - (tb + 2.5) };
+        if (R.h < 12 || mw > R.w || (wL && R1 - mw < 3 + wL + G)) continue;
+        const l = packL(lk, { x: L0, y: top, w: wL + 3 - L0, h: bottom - top }), r = packRows(rk, R, K, G, R.w > 40 && R.h > 30 ? 2 : 1);   // a wide, tall zone may take two rows
+        const all = { ...l.box, ...r.box }, big = Math.max(0, ...Object.values(all).map(ar2));
+        if (mh > 21 && mw * mh > 2 * big) continue;
+        add(all, { x: R1 - mw, y: mb - mh, w: mw, h: mh }, l.dist + r.dist);
+      }
+    };
+    tryIt(main, side);
+    tryIt([...main, ...side], []);
+    if (main.length > 1 && side.length < 2) for (const k of main) tryIt(main.filter(x => x !== k), [...side, k].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)));
+      // balance over the whole board, not only inside each zone
+    for (const o of options) { const a = Object.entries(o.box).filter(([k]) => k !== "famous").map(([, b]) => Math.log(b.w * b.h));
+      if (a.length > 1) { const m = a.reduce((x, y) => x + y, 0) / a.length; o.cost += 1.2 * a.reduce((x, y) => x + Math.abs(y - m), 0); } }
+    const best = options.sort((a, b) => a.cost - b.cost)[0];
+    if (best) { box = best.box; map = best.map; }
+  } else {
+    // tall board: the title top left, famous faces in the top right corner, the other piles in rows; the map ends the last row
+    const fam = piles.famous && keys.length > 1;
+    title.style.right = fam ? "" : "5%";
+    title.style.top = Math.max(2.5, cut.nw.w > 3 ? cut.nw.h + 1 : 0, !fam && cut.ne.w > 3 ? cut.ne.h + 1 : 0) + "%";
+    const tb = pct(title.getBoundingClientRect().bottom, bd.top, bd.height);
+    let top = tb + 1.5;
+    if (fam) {
+      const y = Math.max(2.5, cut.ne.w > 3 ? cut.ne.h + 1 : 0), w = 19, h = w / SHAPE.famous * K;
+      box.famous = { x: 96 - w, y, w, h }; top = Math.max(top, y + h + 1.5);
+    }
+    const bottom = Math.min(97.5, 100 - Math.max(cut.sw.w > 3 ? cut.sw.h : 0, cut.se.w > 3 ? cut.se.h : 0) - 1);
+    const r = packRows([...keys.filter(k => !box[k]), "map"], { x: 4, y: top, w: 92, h: bottom - top }, K, G, 4, { map: [30, 96] });
+    map = r.box.map; delete r.box.map; Object.assign(box, r.box);
+  }
+  for (const k of keys) {
+    const b = box[k], el = piles[k];
+    if (!b) { el.style.display = "none"; continue; }
+    el.style.display = "";
+    for (const [v, n] of [["--x", b.x], ["--y", b.y], ["--w", b.w], ["--h", b.h]]) el.style.setProperty(v, n.toFixed(2) + "%");
+    if (el.dataset.r === undefined) el.dataset.r = parseFloat(el.style.getPropertyValue("--r")) || 0;
+    el.style.setProperty("--r", (el.dataset.r * Math.min(1, 22 / Math.max(b.w, b.h / K))).toFixed(2) + "deg");
+  }
+  if (map) { Object.assign($map.style, { left: map.x.toFixed(2) + "%", top: map.y.toFixed(2) + "%", width: map.w.toFixed(2) + "%", height: map.h.toFixed(2) + "%" }); if (view) applyView(view); fitMapLabels(); }
+  // fanning out, clamped to the board; captions stay on the board too
+  const fs = tall ? Math.min(14, Math.max(10, bd.width * .026)) : Math.min(15, Math.max(10, bd.width * .011));
+  const capBelow = .65 * (fs * 1.85 + 2) / bd.height * 100, sin = Math.sin(3 * Math.PI / 180);
+  for (const k of keys) {
+    const b = box[k]; if (!b) continue;
+    const pcs = [...piles[k].querySelectorAll(".piece")];
+    const rx = b.h / K * sin / 2 + .02 * b.w + .5, ry = b.w * K * sin / 2 + .02 * b.h + .5;
+    const off = pcs.length > 1 ? fanFor(b, pcs.length, { l: rx, r: rx, t: ry, b: Math.max(ry, capBelow + .6) }) : [];
+    // the loose look of a pile at rest: small shifts and tilts, smaller on big piles so their corners stay on the board
+    const jit = Math.min(1, 22 / Math.max(b.w, b.h / K));
+    pcs.forEach((pc, i) => {
+      const [sx, sy, sr] = (pc.dataset.rest || "0,0,0").split(",").map(Number);
+      pc.style.setProperty("--sx", (sx * jit).toFixed(2) + "%"); pc.style.setProperty("--sy", (sy * jit).toFixed(2) + "%"); pc.style.setProperty("--sr", (sr * jit).toFixed(2) + "deg");
+      const [dx, dy] = i ? off[i - 1] : [0, 0];
+      pc.style.setProperty("--fx", (dx / b.w * 100).toFixed(1) + "%"); pc.style.setProperty("--fy", (dy / b.h * 100).toFixed(1) + "%");
+      pc.style.setProperty("--fr", i ? (i === 1 ? -2 : 2.5) * (dx < 0 ? -1 : 1) + "deg" : "0deg");
+      const cx = b.x + dx + b.w / 2, bot = b.y + dy + b.h;
+      pc.style.setProperty("--capw", Math.max(8, 2 * Math.min(cx - .8, 99.2 - cx)).toFixed(1));
+      pc.classList.toggle("capin", bot + capBelow > 99.3);
+    });
+  }
+}
+let current, busy = false;
+const citySlug = c => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+// long names (Constantinople, Konstantinopel, …) shrink until every word fits the title area
+function fitTitle() {
+  for (const el of $content.querySelectorAll(".title .place, .title .local")) {
+    el.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 9 && n++ < 60) { fs *= .95; el.style.fontSize = fs + "px"; }
+  }
+}
+if (document.fonts) document.fonts.ready.then(() => fitTitle());
+function render(p) {
+  current = p; zTop = 40;
+  document.body.className = document.body.className.replace(/\b(sk|ct)-\S+/g, "").trim();
+  document.body.classList.add("sk-" + p.theme, "ct-" + citySlug(p.place));
+  $board.classList.toggle("tall", tall);
+  const rand = rng(slug(p)), s = document.documentElement.style;
+  Object.entries(p.colors).forEach(([k, v]) => s.setProperty("--" + k, v));
+  s.setProperty("--display", `"${p.font}", serif`);
+  document.title = `${cityName(p.place)} ${eraText(p)} — ${UI2[LNG][2]}`;
+
+  let order = 0;
+  // the piles get their place in arrange(), once the title is set and the corner signs are known
+  const piles = ORDER.map(key => {
+    const items = (p.slots[key] || []).slice(0, 3); if (!items.length) return "";
+    const L = PILE[key];
+    const vars = `--r:${(L.r + (rand() - .5) * .8).toFixed(2)}deg;--z:${L.z};--d:${order++ * 90}ms`;
+    const cards = items.map((it, i) => {
+      const rest = i === 0 ? [0, 0, 0] : [(rand() * 3 - 1.5), (rand() * 3 - .5), (i === 1 ? 1 : -1) * (1.5 + rand() * 2)];
+      return `<div class="piece" data-slot="${key}" data-i="${i}" data-cap="${esc(caption(it))}" data-rest="${rest.map(v => v.toFixed(2)).join(",")}" tabindex="0" style="--k:${3 - i}">
+        <div class="paper"><img src="${imgUrl(it, 960)}"${imgSet(it)} alt="${esc(caption(it))}" decoding="async"></div></div>`;
+    }).join("");
+    return `<div class="pile ${L.style || ""}" data-slot="${key}" style="${vars}">${cards}</div>`;
+  }).join("");
+
+  const [yBig, ySmall] = yearLabel(p);
+  $content.innerHTML = `${motif(p)}
+    <div class="title"${RTL() ? ' dir="rtl"' : ""}><div class="place">${esc(cityName(p.alias || p.place))}</div>${p.alias ? `<div class="local">${UI[LNG].today} ${esc(cityName(p.place))}</div>` : SELF[p.place] && SELF[p.place] !== cityName(p.place) ? `<div class="local" lang="${selfLang(p.place)}">${SELF[p.place]}</div>` : ""}
+      <div class="year">${esc(yBig)}${ySmall ? `<small lang="${selfLang(p.place)}">${ySmall}</small>` : ""}</div><div class="sub">${esc(titleOf(p))}</div></div>
+    ${piles}`;
+  fitTitle();
+
+  const drop = im => { const piece = im.closest(".piece"); if (!piece) return; const pile = piece.parentElement; piece.remove(); if (!pile.querySelector(".piece")) pile.remove(); if (current === p) arrange(); };
+  // Wikimedia sometimes turns away bursts of requests: retry twice, a little later, before giving up on a picture
+  $board.querySelectorAll(".piece img").forEach(im => {
+    let tries = 0;
+    im.onload = () => im.classList.add("ok");
+    im.onerror = () => { if (current !== p) return;
+      if (!im.src.includes("Special:FilePath")) { const pc = im.closest(".piece"), it = pc && p.slots[pc.dataset.slot][pc.dataset.i]; if (it) { im.src = `https://en.wikipedia.org/wiki/Special:FilePath/${encodeURIComponent(fileOf(it))}?width=900`; return; } }
+      if (tries++ < 2) setTimeout(() => im.src = im.src.replace(/&r=\d+$/, "") + "&r=" + tries, 1200 * tries + Math.random() * 800); else drop(im); };
+  });
+  updateChrome(p);
+  arrange();
+  // a font that arrives later changes the title's size: fit and arrange again
+  document.fonts.ready.then(() => { if (current === p) { placeSigns(); fitTitle(); arrange(); } });
+}
+
+/* ---------- the map: it stays on the desk and glides to every new place ---------- */
+const LAND = "__LAND__";
+const $map = document.getElementById("map");
+const MAP_SPAN = 34;                                   // degrees of longitude shown around a city
+const MAP_GROUP = { egypt: "ancient", classical: "ancient", byzantine: "ancient", medieval: "old", renaissance: "old", baroque: "old",
+  georgian: "atlas", victorian: "atlas", "1900s": "atlas", "1910s": "atlas", "1920s": "deco", "1930s": "deco", "1940s": "war",
+  "1950s": "mid", "1960s": "mid", "1970s": "retro", "1980s": "neon", "1990s": "modern", "2000s": "modern", "2010s": "modern", "2020s": "dark" };
+const wx = c => CITIES[c][1] + 180, wy = c => 90 - CITIES[c][0];
+// while travelling, a pre-drawn picture of the world slides and zooms (smooth on the graphics card);
+// at rest the crisp vector map is shown again. One picture per map style, drawn ahead of time.
+const RASTER = 10, rasterCache = {}; let lastRaster = null;
+// only places with at least one board get a point on the map (a point must always lead somewhere)
+const HAS_BOARD = new Set(PERIODS.map(p => p.place));
+function rasterFor(group) {
+  if (rasterCache[group]) return rasterCache[group];
+  const cs = getComputedStyle($map), v = n => cs.getPropertyValue(n).trim();
+  let grat = ""; for (let x = 0; x <= 360; x += 10) grat += `M${x} 0V180`; for (let y = 0; y <= 180; y += 10) grat += `M0 ${y}H360`;
+  const cw = parseFloat(v("--cw")) || 0, gw = parseFloat(v("--gw")) || .5, hatch = parseFloat(v("--hatch")) || 0;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${360 * RASTER}" height="${180 * RASTER}" viewBox="0 0 360 180">
+    <defs><pattern id="h" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="1.4" stroke="${v("--coast")}" stroke-width=".1"/></pattern></defs>
+    ${hatch ? `<rect width="360" height="180" fill="url(#h)" opacity="${hatch}"/>` : ""}<path d="${grat}" fill="none" stroke="${v("--grat")}" stroke-width="${gw / RASTER}"/>
+    <g id="t"><path d="${LAND}" fill="${v("--land")}" stroke="${v("--coast")}" stroke-width="${cw / RASTER}" stroke-linejoin="round"/></g>
+    <use href="#t" xlink:href="#t" x="-360"/><use href="#t" xlink:href="#t" x="360"/></svg>`;
+  const entry = { url: URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })), ready: false }, img = new Image();
+  img.src = entry.url; img.decode().then(() => { entry.ready = true; lastRaster = entry; }).catch(() => {});
+  return rasterCache[group] = entry;
+}
+(function buildMap() {
+  let grat = ""; for (let x = 0; x <= 360; x += 10) grat += `M${x} 0V180`; for (let y = 0; y <= 180; y += 10) grat += `M0 ${y}H360`;
+  $map.innerHTML = `<div class="rw"><img alt="" style="left:-${360 * RASTER}px"><img alt="" style="left:0"><img alt="" style="left:${360 * RASTER}px"></div><svg width="100%" height="100%"><defs><pattern id="hatch" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line class="hl" x1="0" y1="0" x2="0" y2="1.4"/></pattern></defs>
+    <g class="world"><rect class="sea-h" x="-360" y="-180" width="1080" height="540" fill="url(#hatch)"/><g class="tile" id="mt"><path class="grat" style="fill: none; stroke: var(--grat); stroke-width: var(--gw, .5px); vector-effect: non-scaling-stroke" d="${grat}"/><path class="land" style="fill: var(--land); stroke: var(--coast); stroke-width: var(--cw, 1px); vector-effect: non-scaling-stroke; stroke-linejoin: round" d="${LAND}"/></g><use href="#mt" x="-360"/><use href="#mt" x="360"/>
+      </g><g class="route"><path class="trip" pathLength="1"/></g>
+    <g class="cms">${Object.keys(CITIES).filter(c => HAS_BOARD.has(c)).map(c => `<g class="cm" data-c="${esc(c)}"><circle class="hit" r="9"/><circle class="ring" r="5"/><circle class="dot"/><text class="mlb" x="10" y="3.5"></text></g>`).join("")}</g>
+    <g class="rose" transform="translate(20 20)"><circle r="11"/><path d="M0 -14 L2.6 0 L0 14 L-2.6 0Z M-14 0 L0 -2.6 L14 0 L0 2.6Z"/><text y="-15.5">N</text></g></svg>`;
+})();
+let mapAt = null, mapSeq = 0, view = null, raf, cmList = null;
+// keep the view between ~82°N and ~62°S (no empty edge of the world at the top or bottom)
+const Y_TOP = 8, Y_BOT = 152;
+function clampView(v, w, h) {
+  const span = Math.min(v.span, (Y_BOT - Y_TOP) * w / h), vh = span * h / w;
+  return { x: v.x, span, y: Math.min(Y_BOT - vh / 2, Math.max(Y_TOP + vh / 2, v.y)) };
+}
+// draw the map for a view { x, y, span }: the world scales, dots and names stay crisp in their own layer
+function applyView(v) {
+  const w = $map.clientWidth || 1, h = $map.clientHeight || 1;
+  v = clampView(v, w, h); const sc = w / v.span;
+  const tr = `translate(${w / 2} ${h / 2}) scale(${sc}) translate(${-v.x} ${-v.y})`;
+  if ($map.classList.contains("raster")) $map.querySelector(".rw").style.transform = `translate(${w / 2 - v.x * sc}px, ${h / 2 - v.y * sc}px) scale(${sc / RASTER})`;
+  else $map.querySelector(".world").setAttribute("transform", tr);
+  $map.querySelector(".route").setAttribute("transform", tr);
+  $map.style.setProperty("--k", (1 / sc).toFixed(5));
+  (cmList || (cmList = [...$map.querySelectorAll(".cm")])).forEach(g => { const c = g.dataset.c;
+    g.setAttribute("transform", `translate(${(w / 2 + ((((wx(c) - v.x) % 360) + 540) % 360 - 180) * sc).toFixed(1)} ${(h / 2 + (wy(c) - v.y) * sc).toFixed(1)})`); });
+}
+// names on the map stay inside it: a name that would run off the right edge goes to the left of its point;
+// the current place's name, if neither side has room, goes below its point (smaller if needed)
+function fitMapLabels() {
+  const w = $map.clientWidth, h = $map.clientHeight; if (!w) return;
+  (cmList || (cmList = [...$map.querySelectorAll(".cm")])).forEach(g => {
+    const t = g.querySelector(".mlb"), m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(g.getAttribute("transform") || ""); if (!m) return;
+    const x = +m[1], here = g.classList.contains("here");
+    t.style.fontSize = ""; t.setAttribute("y", "3.5");
+    const left = x > w * .55 && !here; t.setAttribute("x", left ? "-10" : "10"); t.setAttribute("text-anchor", left ? "end" : "start");
+    if (!here || !t.textContent) return;
+    const len = t.getComputedTextLength();
+    if (x + 10 + len <= w - 4) return;
+    if (x - 10 - len >= 4) { t.setAttribute("x", "-10"); t.setAttribute("text-anchor", "end"); return; }
+    t.setAttribute("x", "0"); t.setAttribute("text-anchor", "middle"); t.setAttribute("y", "17");
+    const room = 2 * Math.min(x, w - x) - 8; if (len > room) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * room / len).toFixed(1) + "px";
+  });
+}
+// glide to a view (zooming evenly in log scale), then call done
+function viewTo(x, y, span, ms, done) {
+  cancelAnimationFrame(raf);
+  const to = { x, y, span }, from = view || to;
+  if (!ms || !view) { view = to; applyView(view); if (done) done(); return; }
+  const t0 = performance.now(), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  (function step(now) {
+    const t = Math.min(1, (now - t0) / ms), e = ease(t);
+    view = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, span: Math.exp(Math.log(from.span) + (Math.log(to.span) - Math.log(from.span)) * e) };
+    applyView(view);
+    if (t < 1) raf = requestAnimationFrame(step); else if (done) done();
+  })(t0);
+}
+// the board a map dot leads to: same time if that city has one, otherwise its board closest in time
+function mapTarget(city, p) {
+  const list = PERIODS.filter(x => x.place === city);
+  return list.sort((a, b) => Math.abs(a.y - p.y) - Math.abs(b.y - p.y))[0];
+}
+// the map changes size between boards (smoothly): redraw it for its final size
+$map.addEventListener("transitionend", e => { if (e.target === $map && /width|height/.test(e.propertyName) && view) { applyView(view); fitMapLabels(); } });
+$map.addEventListener("click", e => {
+  const g = e.target.closest(".cm"); if (!g || !g._to || g.dataset.c === current.place) return;
+  e.stopPropagation();
+  const b = mapBearing(CITIES[current.place], CITIES[g.dataset.c]) * Math.PI / 180;
+  go(g._to, Math.round(Math.sin(b)), Math.round(-Math.cos(b)), g._to.y !== current.y);
+});
+function updateMap(p, nb) {
+  const group = MAP_GROUP[p.theme] || "modern";
+  $map.className = "map mg-" + group;
+  rasterFor(group);
+  const signs = new Set(Object.values(nb).map(n => n.city));
+  $map.querySelectorAll(".cm").forEach(g => { const c = g.dataset.c;
+    g.classList.toggle("here", c === p.place); g.classList.toggle("sign", signs.has(c));
+    let t = cityName(c === p.place ? (p.alias || p.place) : c);
+    if (c !== p.place) { const q = mapTarget(c, p); if (q && q.y !== p.y) t += " · " + eraText(q); g._to = q; }
+    g.querySelector(".mlb").textContent = t; });
+  const to = p.place, from = mapAt, seq = ++mapSeq; mapAt = to;
+  if (!from || from === to) { if (view) view.x = ((view.x % 360) + 360) % 360; return viewTo(wx(to), wy(to), MAP_SPAN, from ? 500 : 0, fitMapLabels); }
+  // a change of place: zoom out to show the old and the new place with the route between them, then settle on the new one
+  if (view) view.x = ((view.x % 360) + 360) % 360;
+  const x1 = view ? view.x : wx(from), y1 = wy(from), y2 = wy(to), w = $map.clientWidth || 1, h = $map.clientHeight || 1;
+  const x2 = x1 + ((((wx(to) - x1) % 360) + 540) % 360 - 180);   // the nearer way round the globe
+  const span = Math.max(MAP_SPAN, Math.abs(x2 - x1) * 1.6, Math.abs(y2 - y1) * 1.6 * w / h);
+  const len = Math.hypot(x2 - x1, y2 - y1), cx = (x1 + x2) / 2 + (y2 - y1) * .18, cy = (y1 + y2) / 2 - (x2 - x1) * .18 - len * .05;
+  const trip = $map.querySelector(".trip"); trip.setAttribute("d", `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`);
+  trip.classList.remove("go"); void trip.getBoundingClientRect(); trip.classList.add("go"); $map.classList.add("moving");
+  $map.querySelectorAll(".cm.was").forEach(g => g.classList.remove("was")); const fromG = [...$map.querySelectorAll(".cm")].find(g => g.dataset.c === from); if (fromG) fromG.classList.add("was");
+  const r = rasterCache[group] && rasterCache[group].ready ? rasterCache[group] : lastRaster;
+  if (r && r.ready) { $map.querySelectorAll(".rw img").forEach(i => { if (i.getAttribute("src") !== r.url) i.src = r.url; }); $map.classList.add("raster"); }
+  viewTo((x1 + x2) / 2, (y1 + y2) / 2, span, 800, () => setTimeout(() => { if (seq === mapSeq) viewTo(x2, y2, MAP_SPAN, 1100, () => { if (seq === mapSeq) { $map.classList.remove("moving", "raster"); trip.classList.remove("go"); applyView(view); fitMapLabels(); } }); }, 250));
+}
+
+/* corner signs float over the board; if a top sign would touch the year controls, both top signs drop below them */
+function placeSigns() {
+  // two signs on one edge that would touch: both get smaller text until they fit side by side
+  const navs = q => document.querySelector(".nav." + q + " .body");
+  for (const [a, b] of [["nw", "ne"], ["sw", "se"]]) {
+    const A = navs(a), B = navs(b); if (!A || !B) continue;
+    A.style.fontSize = B.style.fontSize = "";
+    for (let f = parseFloat(getComputedStyle(A).fontSize); f > 8 && A.getBoundingClientRect().right + 8 > B.getBoundingClientRect().left; f -= .5) A.style.fontSize = B.style.fontSize = f - .5 + "px";
+  }
+  const m = document.querySelector(".machine");
+  document.body.classList.remove("drop");
+  document.documentElement.style.setProperty("--mh", m.offsetHeight + "px");
+  const r = m.getBoundingClientRect(), hit = el => { if (!el) return false; const b = el.getBoundingClientRect(); return b.right > r.left - 6 && b.left < r.right + 6 && b.top < r.bottom && b.bottom > r.top; };
+  if (hit(document.querySelector(".nav.nw")) || hit(document.querySelector(".nav.ne"))) document.body.classList.add("drop");
+}
+
+/* ---------- moving around: corner arrows (place) and the time machine (time) ---------- */
+const $navs = document.getElementById("navs"), $odo = document.getElementById("odo"), $where = document.getElementById("where");
+const $earlier = document.getElementById("earlier"), $later = document.getElementById("later"), $ruler = document.getElementById("ruler");
+const YEARS = [...new Set(PERIODS.map(p => p.y))].sort((a, b) => a - b);
+// piecewise scale: [year, position %]
+const SCALE = [[-3000, 1], [0, 12], [1000, 20], [1600, 32], [1800, 44], [1900, 56], [2030, 99]];
+function atYear(y) {
+  y = Math.max(-3000, Math.min(2030, y));
+  for (let i = 1; i < SCALE.length; i++) { const [y0, p0] = SCALE[i - 1], [y1, p1] = SCALE[i]; if (y <= y1) return (p0 + (y - y0) / (y1 - y0) * (p1 - p0)).toFixed(2) + "%"; }
+}
+const RULER_LABELS = [[-2500, "2500 BC|2500 v. Chr."], [0, "0"], [1000, "1000"], [1600, "1600"], [1800, "1800"], [1900, "1900"], [1960, "1960"], [2020, "2020"]];
+function km(a, b) {
+  const r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+// how far in time an arrow may jump: a decade in modern times, centuries in antiquity
+const reach = y => y >= 1900 ? 10 : y >= 1700 ? 40 : y >= 1000 ? 150 : 1200;
+// the four corner signs, by direction as on a map (0° = north/up, 90° = east/right)
+const CORNERS = { ne: 45, se: 135, sw: 225, nw: 315 };
+const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+// map direction from one city to another: right = east, up = north
+function mapBearing(from, to) {
+  const dLon = ((to[1] - from[1] + 540) % 360) - 180, dLat = to[0] - from[0];
+  return (Math.atan2(dLon, dLat) * 180 / Math.PI + 360) % 360;
+}
+// corner signs: one network of cities per time (all cities with a board at that time)
+// - shortest links first, so no city is skipped; a far link only where nothing nearer lies that way (e.g. across an ocean)
+// - every link works both ways: if A's sign points to B, B has a sign back to A
+// - each city has the same four signs; cut-off groups are joined by their shortest possible link
+// - empty corners: the nearest city on that side from another time (the sign says so)
+// - the way back is always there: the city you just came from gets the corner facing it
+const GRAPHS = {};
+let cameFrom = null;
+const members = p => [...new Set(PERIODS.filter(x => p.y >= 1900 ? x.y === p.y : Math.abs(x.y - p.y) <= reach(p.y)).map(x => x.place))].filter(c => CITIES[c]);
+function graphFor(cities) {
+  const key = cities.slice().sort().join("|"); if (GRAPHS[key]) return GRAPHS[key];
+  const slots = {}; cities.forEach(c => slots[c] = {});
+  const slotFor = (c, b, tol) => Object.keys(CORNERS).filter(q => !slots[c][q] && angDiff(b, CORNERS[q]) <= tol).sort((x, y) => angDiff(b, CORNERS[x]) - angDiff(b, CORNERS[y]))[0];
+  const pairs = [];
+  for (let i = 0; i < cities.length; i++) for (let j = i + 1; j < cities.length; j++) pairs.push({ a: cities[i], b: cities[j], d: km(CITIES[cities[i]], CITIES[cities[j]]) });
+  pairs.sort((x, y) => x.d - y.d);
+  const link = (p, tol) => { const qa = slotFor(p.a, mapBearing(CITIES[p.a], CITIES[p.b]), tol), qb = slotFor(p.b, mapBearing(CITIES[p.b], CITIES[p.a]), tol);
+    if (!qa || !qb) return false; slots[p.a][qa] = p.b; slots[p.b][qb] = p.a; return true; };
+  // a sign may lean up to 68° off its diagonal, but only when the better-fitting sign is taken
+  for (const p of pairs) link(p, 52) || link(p, 68);
+  for (let guard = 0; guard < cities.length; guard++) {
+    const comp = {}; let n = 0;
+    for (const c of cities) { if (comp[c] !== undefined) continue; const st = [c]; comp[c] = n;
+      while (st.length) { const x = st.pop(); for (const y of Object.values(slots[x])) if (comp[y] === undefined) { comp[y] = n; st.push(y); } } n++; }
+    if (n <= 1) break;
+    if (![52, 90, 180].some(tol => pairs.some(p => comp[p.a] !== comp[p.b] && link(p, tol)))) break;
+  }
+  return GRAPHS[key] = slots;
+}
+function neighbours(p) {
+  const here = CITIES[p.place], qs = Object.keys(CORNERS);
+  const info = city => ({ city, d: km(here, CITIES[city]), b: mapBearing(here, CITIES[city]) });
+  const closest = city => PERIODS.filter(x => x.place === city).sort((a, b) => Math.abs(a.y - p.y) - Math.abs(b.y - p.y))[0];
+  const out = {}, g = graphFor(members(p))[p.place] || {};
+  for (const q of qs) if (g[q]) { const period = closest(g[q]); out[q] = { ...info(g[q]), period, jump: period.y !== p.y }; }
+  const free = qs.filter(q => !out[q]);
+  if (free.length) {
+    const used = new Set([p.place, ...Object.values(out).map(n => n.city)]);
+    const now = new Set(members(p));   // cities of this time first, other times only if none lies that way
+    const cand = Object.keys(CITIES).filter(c => !used.has(c) && PERIODS.some(x => x.place === c)).map(info).sort((a, b) => (now.has(b.city) - now.has(a.city)) || a.d - b.d);
+    for (const q of free) { const c = cand.find(c => !used.has(c.city) && angDiff(c.b, CORNERS[q]) <= 52); if (c) { used.add(c.city); const period = closest(c.city); out[q] = { ...c, period, jump: period.y !== p.y }; } }
+  }
+  const from = cameFrom;
+  if (from && from.place !== p.place && CITIES[from.place] && !Object.values(out).some(n => n.city === from.place)) {
+    const c = info(from.place), q = qs.slice().sort((a, b) => angDiff(c.b, CORNERS[a]) - angDiff(c.b, CORNERS[b]))[0];
+    out[q] = { ...c, period: from, jump: from.y !== p.y };
+  }
+  return out;
+}
+// earlier / later: only ever within the same city — changing the year never changes the place
+function timeStep(p, dir) {
+  return PERIODS.filter(x => x.place === p.place && (dir > 0 ? x.y > p.y : x.y < p.y))
+    .sort((a, b) => Math.abs(a.y - p.y) - Math.abs(b.y - p.y))[0];
+}
+function buildChrome(rulerOnly) {
+  if (!rulerOnly) $odo.innerHTML = [0, 1, 2, 3].map(i => `<div class="d"><div class="strip" style="--dd:${i * .08}s">${"0123456789".split("").map(n => `<span>${n}</span>`).join("")}</div></div>`).join("") + `<div class="sfx"></div>`;
+  $ruler.insertAdjacentHTML("beforeend", YEARS.map(y => `<i class="tick" data-y="${y}" style="left:${atYear(y)}"></i>`).join("") +
+    RULER_LABELS.map(([y, t]) => `<span class="lbl" style="left:${atYear(y)}">${y < 0 ? ERA[LNG][0](-y) : t.split("|")[0]}</span>`).join(""));
+}
+/* how the year counter changes, true to the device each period's counter imitates */
+const ODO_MODE = { egypt: "carve", classical: "carve", byzantine: "carve", medieval: "ink", renaissance: "type", baroque: "type", "1970s": "flap", "1980s": "led", "1990s": "lcd",
+  "2000s": "slide", "2010s": "slide", "2020s": "fade" };                       // everything else (from about 1800): mechanical counter wheels ("roll")
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+// a copy of a digit as it looked before the change, laid over the new one (for fades, ghosts and flaps)
+function ghostOf(d, n, clip) {
+  const g = d.querySelector(".strip").cloneNode(true); g.classList.add("ghost"); g.style.setProperty("--n", n);
+  if (clip) g.style.clipPath = clip; d.appendChild(g); return g;
+}
+function changeDigit(d, from, to, i, mode) {
+  const strip = d.querySelector(".strip"), set = n => strip.style.setProperty("--n", n), done = a => a.finished.then(() => a.effect.target.remove(), () => a.effect.target.remove());
+  d.querySelectorAll(".ghost").forEach(g => g.remove());
+  if (mode === "roll" || mode === "slide" || from === to || from == null || calm.matches) return set(to);
+  const lag = i * 110;
+  if (mode === "carve") {            // chiselled into stone: dust and blur, then the sharp new figure
+    set(to); strip.animate([{ opacity: 0, filter: "blur(3px)", transform: "translateY(calc(var(--n) * var(--dh) * -1)) scale(1.25)" },
+      { opacity: 1, filter: "blur(0)", transform: "translateY(calc(var(--n) * var(--dh) * -1)) scale(1)" }], { duration: 650, delay: lag, easing: "ease-out", fill: "backwards" });
+  } else if (mode === "ink") {       // written by hand: the old figure is scraped away, the new one drawn left to right
+    done(ghostOf(d, from).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: lag, fill: "forwards" }));
+    set(to); strip.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 520, delay: lag + 150, easing: "ease-in-out", fill: "backwards" });
+  } else if (mode === "type") {      // letterpress: the old type is lifted out, the new one set and pressed into the paper, left to right
+    done(ghostOf(d, from).animate([{ opacity: 1, transform: `translateY(calc(${from} * var(--dh) * -1))` },
+      { opacity: 0, transform: `translateY(calc(${from} * var(--dh) * -1 - 10px)) scale(1.05)` }], { duration: 240, delay: lag * 1.6, easing: "ease-in", fill: "both" }));
+    set(to); strip.animate([{ opacity: 0, filter: "blur(1px)", transform: "translateY(calc(var(--n) * var(--dh) * -1 - 10px)) scale(1.06)" },
+      { opacity: 1, filter: "blur(.8px)", transform: "translateY(calc(var(--n) * var(--dh) * -1 + 1px)) scale(.98)", offset: .75 },
+      { opacity: 1, filter: "blur(0)", transform: "translateY(calc(var(--n) * var(--dh) * -1)) scale(1)" }], { duration: 380, delay: lag * 1.6 + 200, easing: "ease-out", fill: "backwards" });
+  } else if (mode === "led") {       // glowing segments: switch at once, with a short flicker as the new figure lights up
+    set(to); strip.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1, offset: .45 }, { opacity: .35, offset: .6 }, { opacity: 1 }], { duration: 170, delay: i * 30 });
+  } else if (mode === "lcd") {       // liquid crystal: the new figure appears instantly, the old one lingers as a fading ghost
+    set(to); done(ghostOf(d, from).animate([{ opacity: .55 }, { opacity: 0 }], { duration: 520, easing: "ease-out", fill: "forwards" }));
+  } else if (mode === "fade") {      // today: a soft crossfade
+    done(ghostOf(d, from).animate([{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(4px)" }], { duration: 380, delay: lag / 2, fill: "both" }));
+    set(to); strip.animate([{ opacity: 0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 380, delay: lag / 2, fill: "backwards" });
+  } else if (mode === "flap") {      // split-flap board: every flap falls one figure at a time until the wanted one shows
+    const steps = (to - from + 10) % 10, T = 75;
+    for (let k = 1; k <= steps; k++) setTimeout(() => {
+      const prev = (from + k - 1) % 10; set((from + k) % 10);
+      done(ghostOf(d, prev, `inset(calc(${prev} * var(--dh)) 0 calc(${9 - prev} * var(--dh) + var(--dh) / 2) 0)`).animate([{ transform: `translateY(calc(${prev} * var(--dh) * -1)) rotateX(0deg)` },
+        { transform: `translateY(calc(${prev} * var(--dh) * -1)) rotateX(-90deg)` }], { duration: T, easing: "ease-in" }));
+    }, i * 40 + (k - 1) * T);
+  }
+}
+let odoShown = null;
+function updateChrome(p) {
+  const mode = ODO_MODE[p.theme] || "roll", digits = [...String(Math.abs(p.y)).padStart(4, "0")].map(Number);
+  $odo.className = $odo.className.replace(/\bm-\S+/g, "").trim() + " m-" + mode;
+  digits.forEach((n, i) => changeDigit($odo.children[i], odoShown && odoShown[i], n, i, mode));
+  odoShown = digits;
+  $odo.querySelector(".sfx").textContent = p.y < 0 ? ERA[LNG][3][0] : /s$/.test(p.year) ? ERA[LNG][3][1] : p.y < 1000 ? ERA[LNG][3][2] : "";
+  $where.textContent = cityName(p.place);
+  $ruler.style.setProperty("--at", atYear(p.y));
+  $ruler.querySelectorAll(".tick").forEach(t => t.classList.toggle("here", +t.dataset.y === p.y));
+  for (const [btn, dir] of [[$earlier, -1], [$later, 1]]) {
+    const t = timeStep(p, dir); btn.disabled = !t; btn._to = t;
+    btn.querySelector("b").textContent = t ? eraText(t) : "—";
+  }
+  const nb = neighbours(p);
+  $navs.innerHTML = Object.entries(nb).map(([q, n], i) => `
+    <a class="nav ${q} ${n.jump ? "jump" : ""} th-${slug(p)} tt-${p.theme} ${HEADS[slug(p)] || ""} ${GLYPH_ARROWS.has(slug(p)) ? "hg" : ""}" href="#${slug(n.period)}" data-q="${q}" style="--bd:${-i * .9}s" title="${esc(cityName(n.city))} ${eraText(n.period)}${n.jump ? (LNG === "de" ? " — Zeitsprung" : " — time jump") : ""}">
+      <span class="body">${n.jump ? `<span class="tj" aria-hidden="true"><i>⚠</i>${UI2[LNG][1]} → ${eraText(n.period)}</span>` : ""}<span class="head"></span><span class="t">${esc(arrowLabel(p, n).name)}${arrowLabel(p, n).alt ? `<span class="alt">${arrowLabel(p, n).alt}</span>` : ""}<small>${arrowLabel(p, n).meta}</small></span></span></a>`).join("");
+  $navs.querySelectorAll(".nav").forEach(a => a._to = nb[a.dataset.q].period);
+  placeSigns();
+  updateMap(p, nb);
+  history.replaceState(null, "", "#" + slug(p));
+}
+// the board slides away opposite to the direction of travel; time travel adds a sepia blur
+async function go(to, dx, dy, time) {
+  if (!to || busy || to === current) return; busy = true;
+  const fx = time ? " sepia(1) blur(5px)" : "";
+  // a change of year in the same place: the map shifts together with the board (a change of place keeps the map's own trip)
+  const els = to.place === current.place ? [$content, $map] : [$content];
+  const out = [{ transform: "none", opacity: 1, filter: "none" }, { transform: `translate(${-dx * 6}%, ${-dy * 6}%)`, opacity: 0, filter: "brightness(1.08)" + fx }];
+  const back = [{ transform: `translate(${dx * 6}%, ${dy * 6}%)`, opacity: 0, filter: "brightness(1.08)" + fx }, { transform: "none", opacity: 1, filter: "none" }];
+  await Promise.all(els.map(el => el.animate(out, { duration: 300, easing: "ease-in" }).finished));
+  cameFrom = current; render(to); window.scrollTo({ top: 0, behavior: "smooth" });
+  await Promise.all(els.map(el => el.animate(back, { duration: 450, easing: "cubic-bezier(.2,.8,.3,1)" }).finished));
+  busy = false;
+}
+const DIRS = { nw: [-1, -1], ne: [1, -1], sw: [-1, 1], se: [1, 1] };
+$navs.addEventListener("click", e => { const a = e.target.closest(".nav"); if (!a) return; e.preventDefault(); go(a._to, ...DIRS[a.dataset.q], a.classList.contains("jump")); });
+function travel(dir) {
+  const btn = dir > 0 ? $later : $earlier; if (btn.disabled || busy) return;
+  btn.classList.add("pull"); setTimeout(() => btn.classList.remove("pull"), 260);
+  go(btn._to, 0, dir > 0 ? -1 : 1, true);   // later = up, earlier = down
+}
+$earlier.onclick = () => travel(-1);
+$later.onclick = () => travel(1);
+let wheelLock = 0;
+document.getElementById("dial").addEventListener("wheel", e => { e.preventDefault(); if (Date.now() < wheelLock) return; wheelLock = Date.now() + 900; travel(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+
+/* ---------- opening a picture ---------- */
+// (not called "open": a global function of that name would replace window.open, and the picture would never open)
+function openPicture(piece) {
+  const it = current.slots[piece.dataset.slot][piece.dataset.i];
+  if (it) window.open(sourceUrl(it), "_blank", "noopener");
+}
+// mouse: hover fans a pile out, click opens a picture. touch: first tap fans out, second tap opens.
+const touch = matchMedia("(hover: none)");
+// stacking while fanning out: every pile you move onto gets a fresh, higher level, so it is always above the one you just left;
+// a pile you leave keeps its level until its pictures have fully folded back (.6s), then returns to its place
+let zTop = 40;
+function raise(pile) { clearTimeout(pile._z); pile.style.zIndex = ++zTop; }
+function lower(pile) {
+  clearTimeout(pile._z);
+  pile._z = setTimeout(() => { if (!pile.matches(":hover") && !pile.classList.contains("open") && !pile.contains(document.activeElement)) pile.style.zIndex = ""; }, 600);
+}
+$board.addEventListener("pointerover", e => { const pile = e.target.closest(".pile"); if (pile && !pile.contains(e.relatedTarget)) raise(pile); });
+$board.addEventListener("pointerout", e => {
+  const pile = e.target.closest(".pile"); if (!pile || pile.contains(e.relatedTarget)) return;
+  if (e.pointerType === "mouse" || e.pointerType === "pen") { pile.classList.remove("open"); if (pile.contains(document.activeElement)) document.activeElement.blur(); }
+  lower(pile);
+});
+new MutationObserver(ms => ms.forEach(m => m.target.classList && m.target.classList.contains("pile") && (m.target.classList.contains("open") ? raise(m.target) : lower(m.target))))
+  .observe($board, { subtree: true, attributes: true, attributeFilter: ["class"] });
+
+$board.addEventListener("click", e => {
+  const piece = e.target.closest(".piece"), pile = e.target.closest(".pile");
+  if (touch.matches && pile && !pile.classList.contains("open") && innerWidth > 720) {
+    $board.querySelectorAll(".pile.open").forEach(x => x.classList.remove("open"));
+    return pile.classList.add("open");
+  }
+  if (piece) openPicture(piece); else $board.querySelectorAll(".pile.open").forEach(x => x.classList.remove("open"));
+});
+$board.addEventListener("keydown", e => { const p = e.target.closest(".piece"); if (p && e.key === "Enter") openPicture(p); });
+$board.addEventListener("focusin", e => { if (!e.target.matches(":focus-visible")) return; const pile = e.target.closest(".pile"); $board.querySelectorAll(".pile.open").forEach(x => x !== pile && x.classList.remove("open")); if (pile) pile.classList.add("open"); });
+$lb.addEventListener("click", e => { if (e.target.tagName !== "A") $lb.classList.remove("on"); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") $lb.classList.remove("on");
+  if ($lb.classList.contains("on")) return;
+  if (e.key === "ArrowUp") { e.preventDefault(); travel(1); }
+  if (e.key === "ArrowDown") { e.preventDefault(); travel(-1); }
+});
+
+// scripts that the page's own fonts lack get a proper font, for the current language only: every font family of the page is
+// extended (same name, limited unicode range) by the visitor's system font for that script — Chinese text in Chinese forms
+// (never in a Japanese display font), Devanagari, Bengali, Urdu in Nastaliq, Arabic and Urdu in Amiri (served with the page)
+const ARABIC = "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF", AMIRI = "url(fonts/amiri-v30-J7aRnpd8CGxBHpUrtLMA7w.woff2) format('woff2')";
+const SCRIPT_FONTS = {
+  zh: ["U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+3200-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF",
+    ["Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "PingFangSC-Regular", "Microsoft YaHei", "Hiragino Sans GB", "WenQuanYi Zen Hei", "Droid Sans Fallback"]],
+  hi: ["U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF", ["Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "Mangal", "Lohit Devanagari", "FreeSerif"]],
+  bn: ["U+0980-09FF", ["Noto Sans Bengali", "Nirmala UI", "Kohinoor Bangla", "Bangla Sangam MN", "Vrinda", "Lohit Bengali", "FreeSerif"]],
+  ar: [ARABIC, [], AMIRI],
+  ur: [ARABIC, ["Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting"], AMIRI],
+};
+let scriptFaces = [];
+function scriptFonts() {
+  if (!document.fonts || typeof FontFace === "undefined") return;
+  scriptFaces.forEach(f => document.fonts.delete(f)); scriptFaces = [];
+  const sf = SCRIPT_FONTS[LNG]; if (!sf) return;
+  const src = [...sf[1].map(n => `local("${n}")`), ...(sf[2] ? [sf[2]] : [])].join(", ");
+  // one twin per family, weight and style: the browser merges faces only when these match exactly
+  const seen = new Set();
+  for (const ff of [...document.fonts]) {
+    const fam = ff.family.replace(/^["']|["']$/g, ""), key = [fam, ff.weight, ff.style, ff.stretch].join("|");
+    if (seen.has(key)) continue; seen.add(key);
+    try { const f = new FontFace(fam, src, { unicodeRange: sf[0], weight: ff.weight, style: ff.style, stretch: ff.stretch, display: "swap" }); document.fonts.add(f); scriptFaces.push(f); } catch {}
+  }
+}
+const RTL = () => LNG === "ar" || LNG === "ur";
+function applyLang() {
+  document.documentElement.lang = LNG; scriptFonts();
+  document.getElementById("credits").textContent = UI2[LNG][0]; document.getElementById("langsel").value = LNG;
+  $earlier.querySelector("small").textContent = UI[LNG].earlier; $later.querySelector("small").textContent = UI[LNG].later;
+  $earlier.title = UI[LNG].back; $later.title = UI[LNG].fwd; document.getElementById("dial").title = UI[LNG].dial;
+  $ruler.querySelectorAll(".tick, .lbl").forEach(x => x.remove());
+}
+document.getElementById("langsel").innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+document.getElementById("langsel").onchange = async e => {
+  LNG = e.target.value; store.set("lang", LNG); await Promise.all([loadCaps(LNG), loadCaps("en")]);
+  applyLang(); buildChrome(true); render(current);
+};
+applyLang();
+// pick the board shape from the space it gets; re-render only when it flips
+const $wrap = document.querySelector(".board-wrap");
+// tall vs. wide layout, with a dead band so a window near the threshold can't flip back and forth
+// (a re-render can add/remove a scrollbar, which changes the width and used to trigger the next flip, endlessly)
+const ratio = () => $wrap.clientWidth / Math.max(1, $wrap.clientHeight);
+const wantTall = () => { const r = ratio(); return tall ? r < 1.12 : r < 0.98; };
+tall = ratio() < 1.05;
+// react only to real window size changes, never to layout changes caused by our own rendering
+let rz, winW = innerWidth, winH = innerHeight;
+addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => {
+  if (innerWidth === winW && innerHeight === winH) return; winW = innerWidth; winH = innerHeight;
+  const t = wantTall(); if (t !== tall) { tall = t; render(current); } else { placeSigns(); fitTitle(); arrange(); } }, 150); });
+buildChrome();
+// old links (#paris-1925) still land on the right decade
+const wanted = location.hash.slice(1).replace(/-(19\d)\d$/, "-$10s");
+const COUNTRY = { "Paris": "FR", "London": "GB", "New York": "US", "Berlin": "DE", "Vienna": "AT", "Tokyo": "JP", "Buenos Aires": "AR", "Cairo": "EG", "Rome": "IT",
+  "Luxor": "EG", "Alexandria": "EG", "Amsterdam": "NL", "Madrid": "ES", "Istanbul": "TR", "Prague": "CZ", "Moscow": "RU", "Chișinău": "MD", "Athens": "GR",
+  "St. Petersburg": "RU", "Shanghai": "CN", "Mumbai": "IN", "Mexico City": "MX", "Rio de Janeiro": "BR", "Baghdad": "IQ",
+  "Babylon": "IQ", "Persepolis": "IR", "Xi'an": "CN", "Kyoto": "JP", "Angkor": "KH", "Timbuktu": "ML", "Samarkand": "UZ", "Cusco": "PE", "Venice": "IT", "Florence": "IT", "Isfahan": "IR", "Córdoba": "ES", "Granada": "ES", "Bruges": "BE", "Delhi": "IN", "Kolkata": "IN", "Beijing": "CN", "Lahore": "PK", "Lisbon": "PT", "Los Angeles": "US", "Sydney": "AU", "Nairobi": "KE", "Jerusalem": "IL", "Cape Town": "ZA", "Tbilisi": "GE", "Tashkent": "UZ",
+  "Jakarta": "ID", "Seoul": "KR", "Lagos": "NG", "Havana": "CU", "Bangkok": "TH", "Chicago": "US", "Singapore": "SG", "Hanoi": "VN", "Ho Chi Minh City": "VN", "Manila": "PH", "Kuala Lumpur": "MY", "Yangon": "MM", "Hong Kong": "HK", "Taipei": "TW", "Osaka": "JP", "Busan": "KR", "Dhaka": "BD", "Karachi": "PK", "Colombo": "LK", "Kathmandu": "NP", "Tehran": "IR", "Beirut": "LB", "Damascus": "SY", "Amman": "JO", "Baku": "AZ", "Almaty": "KZ", "Accra": "GH", "Dakar": "SN", "Addis Ababa": "ET", "Johannesburg": "ZA", "Casablanca": "MA", "Tunis": "TN", "Algiers": "DZ", "Lima": "PE", "Bogotá": "CO", "Santiago": "CL", "São Paulo": "BR", "Montevideo": "UY", "San Juan": "PR", "Montreal": "CA", "Toronto": "CA", "San Francisco": "US", "New Orleans": "US", "Barcelona": "ES", "Naples": "IT", "Warsaw": "PL", "Kyiv": "UA", "Sarajevo": "BA", "Melbourne": "AU", "Auckland": "NZ", "Belgrade": "RS", "Bucharest": "RO",
+  "Budapest": "HU", "Stockholm": "SE", "Copenhagen": "DK", "Dublin": "IE", "Edinburgh": "GB", "Brussels": "BE", "Munich": "DE", "Hamburg": "DE", "Milan": "IT", "Oslo": "NO", "Helsinki": "FI", "Zurich": "CH", "Kraków": "PL", "Sofia": "BG", "Zagreb": "HR", "Riga": "LV", "Vilnius": "LT", "Marseille": "FR", "Glasgow": "GB", "Manchester": "GB", "Odesa": "UA", "Minsk": "BY", "Boston": "US", "Philadelphia": "US", "Washington": "US", "Detroit": "US", "Seattle": "US", "Vancouver": "CA", "Caracas": "VE", "Medellín": "CO", "Quito": "EC", "La Paz": "BO", "Guadalajara": "MX", "Valparaíso": "CL", "Kinshasa": "CD", "Dar es Salaam": "TZ", "Kampala": "UG", "Khartoum": "SD", "Yerevan": "AM", "Kabul": "AF", "Chennai": "IN", "Hyderabad": "IN", "Macau": "MO", "Ulaanbaatar": "MN", "Seville": "ES", "Porto": "PT", "Lviv": "UA", "Antwerp": "BE", "Salzburg": "AT", "Trieste": "IT", "Thessaloniki": "GR", "İzmir": "TR", "Tangier": "MA", "Marrakesh": "MA", "Fez": "MA", "Turin": "IT" };
+// the default year: the 1920s, or the board closest to them
+const nearest1920 = list => list.slice().sort((a, b) => Math.abs(a.y - 1920) - Math.abs(b.y - 1920))[0];
+if (location.hostname === "www.maximilianmews.com") location.replace("https://maximilianmews.com" + location.pathname + location.search + location.hash);
+const TZ = __TZ__;   // time zone -> [country, lat, lon], from the IANA time zone database (zone.tab)
+function startBoard(where) {
+  const cities = [...new Set(PERIODS.filter(p => /s$/.test(p.year)).map(p => p.place))];   // cities with modern decades
+  let pick = null;
+  if (where && isFinite(where.lat)) {
+    const d = c => { const [la, lo] = CITIES[c], r = Math.PI / 180, x = (lo - where.lon) * r * Math.cos((la + where.lat) / 2 * r), y = (la - where.lat) * r; return Math.hypot(x, y); };
+    const own = cities.filter(c => COUNTRY[c] === where.c);
+    pick = (own.length ? own : cities).sort((a, b) => d(a) - d(b))[0];
+  } else if (where && where.c) pick = cities.find(c => COUNTRY[c] === where.c);
+  const of = (pick && PERIODS.filter(p => p.place === pick)) || [];
+  return nearest1920(of);
+}
+(async () => {
+  let first = PERIODS.find(p => slug(p) === wanted);
+  const caps = Promise.all([loadCaps(LNG), loadCaps("en")]);
+  if (!first) {
+    let where = null;
+    // where is the visitor? from the browser's time zone (country + its reference city), no server involved;
+    // otherwise only the country from the language setting (e.g. "pt-BR")
+    try { const z = TZ[Intl.DateTimeFormat().resolvedOptions().timeZone]; if (z) where = { c: z[0], lat: z[1], lon: z[2] }; } catch {}
+    if (!where) { const m = (navigator.language || "").match(/-([A-Z]{2})$/i); if (m) where = { c: m[1].toUpperCase() }; }
+    first = startBoard(where);
+  }
+  await caps; applyLang();
+  render(first || nearest1920(PERIODS.filter(p => p.place === "Paris")) || PERIODS[0]);
+})();
+</script>
+</body>
+</html>

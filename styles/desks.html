@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Machine · Three desks</title>
+<link rel="icon" href="art/sunroom.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+* { box-sizing:border-box }
+body {
+  margin:0; min-height:100svh; display:grid; place-items:center;
+  font:400 17px/1.45 "Jost",sans-serif; color:#303f36;
+  background:radial-gradient(ellipse at 42% 34%,#fffcf2,transparent 83%),#ede6d7;
+}
+main { width:min(94%,1960px); padding:3em 0; text-align:center }
+header { display:flex; align-items:center; justify-content:center; gap:1.1em }
+header span { font-size:.8em; text-transform:uppercase; letter-spacing:.19em; font-weight:500; color:#805938 }
+header::before,header::after { content:""; height:1px; background:#ab805a85; width:clamp(23px,7vw,105px) }
+h1,h2 { margin:0; font:400 clamp(2.4em,4vw,4.5em)/1.14 "DM Serif Display",Georgia,serif }
+h1 { margin:.17em 0 .76em; letter-spacing:-.02em }
+nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.1vw }
+a { display:block; text-decoration:none; color:inherit; text-align:left }
+a:focus-visible { outline:2px solid #81583a; outline-offset:8px }
+img { display:block; width:100%; aspect-ratio:1.6; height:auto; border-radius:5px; box-shadow:0 2px 3px #55300d4f,0 .6em 1.4em -.6em #49240c55; transition:transform .28s,box-shadow .3s }
+h2 { display:flex; gap:.52em; align-items:center; margin-top:.67em; font-size:clamp(1.65em,2.1vw,2.3em) }
+h2 small { font:500 .56em/1 "Jost",sans-serif; color:#876240; font-variant-numeric:tabular-nums }
+h2::after { content:"→"; margin-left:auto; font:400 1em/1 Georgia,serif; color:#896444; transition:transform .28s }
+p { margin:.3em 0 0; font-size:clamp(15px,1.14vw,20px); color:#625847 }
+footer { margin-top:clamp(2.6em,6vh,5em); font-size:.92em; color:#706650 }
+kbd { font:500 .91em/1.2 "Jost",sans-serif; color:#3e493f; border:1px solid #b7ab96; border-radius:.25em; border-bottom-width:2px; padding:0 .45em; background:#fff9eec7 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  a:hover img { transform:translateY(-5px); box-shadow:0 .9em 1.6em -.55em #49240c65 }
+  a:hover h2::after { transform:translateX(4px) }
+}
+@media (max-width:820px) {
+  main { width:min(90%,560px); padding-block:2.3em }
+  nav { grid-template-columns:1fr; gap:2em }
+  header { gap:.68em }
+  header span { font-size:.7em }
+  h2 { margin-top:.55em }
+  footer { display:none }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>Time Machine &nbsp;·&nbsp; Paris, 1920s</span></header>
+<h1>Choose a desk</h1>
+<nav aria-label="Interactive demos">
+  <a href="linen.html">
+    <img alt="Paris photographs on a cream cloth, with daisies and a pencil" width="1440" height="900" src="previews/linen.jpg">
+    <h2><small>01</small> Linen</h2><p>Soft daylight, handwritten notes and pressed flowers.</p>
+  </a>
+  <a href="walnut.html">
+    <img alt="Paris photographs on a wooden desk between a journal and coffee cup" width="1440" height="900" src="previews/walnut.jpg">
+    <h2><small>02</small> Walnut</h2><p>Warm wood, a cup of coffee and brass paper clips.</p>
+  </a>
+  <a href="midnight.html">
+    <img alt="Paris photographs on dark blue bookcloth with a pocket watch and fountain pen" width="1440" height="900" src="previews/midnight.jpg">
+    <h2><small>03</small> Midnight</h2><p>Deep blue bookcloth, a pocket watch and gilt corners.</p>
+  </a>
+</nav>
+<footer>Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to switch desks while keeping the same photos.</footer>
+</main>
+<script>
+document.addEventListener("keydown",event=>{
+  if (/^[123]$/.test(event.key) && !event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey)
+    document.links[Number(event.key)-1].click();
+});
+</script>
+</body>
+</html>

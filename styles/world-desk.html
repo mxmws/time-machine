@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-scene="desk" data-desk="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Machine · The world desk</title>
+<link rel="icon" href="art/sunroom.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="desks/desk.css">
+<link rel="stylesheet" href="study/study.css">
+<link rel="stylesheet" href="voyage/voyage.css">
+<link rel="stylesheet" href="board-assets/desk-props.css">
+<link rel="stylesheet" href="board-assets/historic-original.css">
+<link rel="stylesheet" href="board-assets/historic-ui.css">
+</head>
+<body>
+<div class="scenery voyage" aria-hidden="true"></div>
+<header class="machine">
+  <button class="lever earlier" id="earlier" title="Back in time (↓)"><span class="stick"><i></i></span><span class="lt"><small>◂ earlier</small><b></b></span></button>
+  <div class="dial" id="dial" title="Scroll to travel in time">
+    <div class="odo" id="odo"></div>
+    <div class="where" id="where" hidden></div>
+    <div class="ruler" id="ruler" hidden><i class="mark"></i></div>
+  </div>
+  <button class="lever later" id="later" title="Forward in time (↑)"><span class="lt"><small>later ▸</small><b></b></span><span class="stick"><i></i></span></button>
+</header>
+<nav id="navs"></nav>
+
+<div class="board-wrap"><div id="featured-prop" aria-hidden="true" hidden><img alt=""></div><div class="board" id="board"><div class="content" id="content"></div><div class="map" id="map" aria-hidden="true"></div></div></div>
+
+<footer class="tools">
+  <label class="lang" id="lang">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+    <select id="langsel" aria-label="Language"></select>
+  </label>
+  <nav class="chooser" aria-label="Explore the boards">
+    <button id="index" aria-haspopup="dialog" aria-controls="boards" title="All boards (B)">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>
+      <span>Boards</span><span id="counter"></span>
+    </button>
+    <div id="stops" aria-label="Timeline"></div>
+    <button id="tune" aria-label="Adjust desk" aria-expanded="false" aria-controls="panel" title="Adjust desk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h2m4 0h12"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Adjust</span>
+    </button>
+  </nav>
+  <nav class="legal"><a href="../credits.html" id="credits">Credits</a></nav>
+</footer>
+
+
+<dialog id="boards" aria-labelledby="galleryTitle">
+  <div class="panel-top"><h2 id="galleryTitle">Find a board</h2><button id="dismiss" aria-label="Close">×</button></div>
+  <div class="board-finder"><input id="board-search" type="search" aria-label="Search boards" placeholder="Search city or period"><output id="board-results" aria-live="polite"></output></div><div id="gallery"></div><button id="board-more" type="button">Show more boards</button>
+</dialog>
+<aside id="panel" aria-label="Adjust desk" hidden>
+  <div class="panel-top"><h2>Adjust desk</h2><button id="close" aria-label="Close settings">×</button></div>
+  <label class="picker">Edit <select id="layer" aria-label="Choose layer"></select></label>
+  <div id="settings"></div>
+  <div class="panel-actions"><button id="restore">Reset</button><button id="copy">Copy settings</button></div>
+</aside>
+<div class="lb" id="lb"><figure><img alt=""><figcaption></figcaption></figure></div>
+<script>if (location.protocol === 'file:') document.write('<script src="file-captions.js"><\/script>')</script>
+<script src="world-desk/plates.js"></script>
+<script src="voyage/objects.js"></script>
+<script src="board-assets/historic-ui.js"></script>
+<script src="board-assets/prop-layout.js"></script>
+<script src="voyage/voyage.js" data-collection="world-desk"></script>
+<script src="world-desk/engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "people": [
+    "File:Man with green hat and musical instrument in Catedral, Old San Juan, Puerto Rico.jpg"
+  ],
+  "street": [
+    "File:Old San Juan - Calle del Cristo.jpg",
+    "File:San Juan - Caleta de las Monjas.jpg",
+    "File:San Juan - Calle de la Cruz 2.jpg"
+  ],
+  "building": [
+    "File:San Juan - Antiguo Diputacion Provincial.jpg",
+    "File:San Juan - Antiguo Manicomio.jpg",
+    "File:San Juan - Arsenal de la Puntilla, entrance.jpg"
+  ],
+  "canvas": [],
+  "interior": [
+    "File:Arches through hallway.jpg",
+    "File:Arched kitchen.jpg"
+  ],
+  "book": [],
+  "famous": [
+    "File:Ozuna-2019.jpg|Ozuna"
+  ],
+  "notes": "interior = fortress rooms only; no canvas/book; famous only Ozuna (no Bad Bunny candidate)"
+}

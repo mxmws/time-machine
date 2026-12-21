@@ -1,0 +1,17 @@
+{
+  "model": "claude-haiku-5-5",
+  "state": "complete",
+  "saved": {
+    "size": 1663,
+    "style": 1614,
+    "cities": 149
+  },
+  "totals": {
+    "size": 1663,
+    "style": 1614,
+    "cities": 149
+  },
+  "active": [],
+  "attempts": {},
+  "pause_epoch": 0
+}

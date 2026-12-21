@@ -1,0 +1,125 @@
+/* Shared by the Wall layouts (wall-edges, wall-split, wall-sheet) */
+:root { --bg: #0f0f0f; --panel: #141414; --ink: #efece6; --muted: #8f8a82; --line: #2a2928; --accent: #d9c29a;
+  --sea: #101418; --land: #2c2b28; --coast: #48443d; --serif: "Cormorant Garamond", Georgia, serif; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, system-ui, sans-serif; overflow: hidden;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+button { font: inherit; color: inherit; }
+
+/* the wall: every picture of a time at once */
+.wstage { position: relative; overflow: hidden; min-height: 0; min-width: 0; touch-action: none; }
+.wall { position: absolute; inset: var(--pad, 12px); transition: transform .45s cubic-bezier(.2, .7, .2, 1), opacity .4s ease; will-change: transform; }
+.wall.leaving { pointer-events: none; }
+.wall button { position: absolute; padding: 0; border: 0; background: #1c1c1c; cursor: zoom-in; overflow: hidden;
+  transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; }
+.wall img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; -webkit-user-drag: none; user-select: none; }
+@media (hover: hover) { .wall button:hover img { transform: scale(1.03); } }
+.wall button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* enlarged picture */
+.wfocus { position: fixed; inset: 0; background: #0b0b0bf6; display: none; grid-template: 1fr auto / 64px 1fr 64px; align-items: center; z-index: 50; touch-action: none; }
+.wfocus.open { display: grid; }
+.wfocus .pic { display: contents; }   /* only the picture itself is the link; the space around it still closes the view */
+.wfocus img { grid-row: 1; grid-column: 2; max-width: 100%; max-height: calc(100% - 24px); justify-self: center; object-fit: contain; min-height: 0; box-shadow: 0 10px 40px #000a; cursor: pointer; }
+.wfocus .cap { grid-column: 1 / -1; text-align: center; padding: 8px 20px calc(18px + env(safe-area-inset-bottom)); color: #cfcac2; font-size: 14px; }
+.wfocus .cap a { color: var(--muted); font-size: 12px; margin-inline-start: 8px; }
+.wfocus .cap .k { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.wfocus > button { grid-row: 1; background: none; border: 0; color: var(--muted); font-size: 32px; cursor: pointer; height: 100%; }
+.wfocus > button:hover { color: var(--ink); }
+.wfocus .back { grid-column: 1; } .wfocus .fwd { grid-column: 3; }
+.wfocus .x { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 14px; height: auto; font-size: 30px; }
+@media (max-width: 760px) { .wfocus { grid-template-columns: 0 1fr 0; } .wfocus .back, .wfocus .fwd { display: none; } }
+
+/* place search */
+.wsearch { border: 0; padding: 0; background: #181818; color: var(--ink); width: min(720px, 94vw); max-height: 86vh; border-radius: 12px; }
+.wsearch::backdrop { background: #000c; }
+.wsearch .pick { display: flex; flex-direction: column; max-height: 86vh; }
+.wsearch input { margin: 16px; font: 16px Inter; padding: 10px 12px; border-radius: 8px; border: 1px solid #3a3836; background: #0f0f0f; color: var(--ink); }
+.wsearch ul { list-style: none; margin: 0; padding: 0 8px 12px; overflow: auto; columns: 2 240px; }
+.wsearch li button { width: 100%; text-align: left; background: none; border: 0; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.wsearch li button:hover { background: #262524; } .wsearch li small { color: var(--muted); margin-left: 6px; }
+
+/* map: a calm, fixed view that glides to each new place; every dot has a hover area up to halfway to its neighbour */
+.wmap { position: relative; background: var(--sea); overflow: hidden; touch-action: manipulation; }
+.wmap svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.wmap .cd { fill: #a9a49a; pointer-events: none; }
+.wmap .pt.dim .cd { fill: #5d5a55; } .wmap .pt.big.dim .cd { fill: #8e887d; } .wmap .pt.sign .cd { fill: #f2ede3; } .wmap .cd.here { fill: var(--accent); }
+.wmap .hit { fill: transparent; pointer-events: all; cursor: pointer; }
+.wmap .pt:hover .cd { fill: #fff; }
+.wmap .halo { fill: var(--accent); fill-opacity: .18; pointer-events: none; }
+.wmap text { fill: #cfcac2; font-family: Inter, sans-serif; paint-order: stroke; stroke: #101418; stroke-linejoin: round; pointer-events: none; }
+.wmap text.sign { fill: #f2ede3; font-weight: 500; } .wmap text.dim { fill: #8a857c; } .wmap text.here { fill: var(--accent); font-weight: 600; }
+.wmap .tip { position: absolute; pointer-events: none; background: #000d; color: #fff; font-size: 12px; padding: 3px 7px; border-radius: 4px;
+  transform: translate(-50%, -150%); white-space: nowrap; display: none; z-index: 2; }
+
+/* timeline: every time of this place, the current one large */
+.wruler { display: flex; flex-direction: column; align-items: flex-end; --line-at: 20px; min-height: 0; }
+.wruler .ar { flex: none; width: 30px; height: 30px; margin-right: calc(var(--line-at) - 15px); border: 1px solid var(--line); border-radius: 50%;
+  background: var(--bg); color: var(--muted); cursor: pointer; font: 15px/1 Inter; padding: 0; position: relative; z-index: 1; }
+.wruler .ar span { display: inline-block; transform: rotate(90deg); }
+.wruler .ar:hover:not(:disabled) { color: var(--ink); border-color: var(--muted); }
+.wruler .ar:disabled { opacity: .25; cursor: default; }
+.wruler .track { position: relative; flex: 1; width: 100%; margin: 18px 0; }
+.wruler .track::before { content: ""; position: absolute; right: var(--line-at); top: 0; bottom: 0; width: 1px; background: var(--line); }
+.wruler .t { position: absolute; left: 0; right: 0; height: 24px; margin-top: -12px; display: flex; align-items: center; justify-content: flex-end;
+  padding: 0 calc(var(--line-at) + 14px) 0 0; border: 0; background: none; cursor: pointer; color: var(--muted); font: 500 14px/1 var(--serif); }
+.wruler .t::after { content: ""; position: absolute; right: calc(var(--line-at) - 4px); top: 50%; width: 9px; height: 1px; background: #5b5751; }
+.wruler .t span { white-space: nowrap; transition: font-size .4s cubic-bezier(.2, .7, .2, 1), color .4s; }
+.wruler .t:hover { color: var(--ink); }
+.wruler .t.on { cursor: default; } .wruler .t.on span { font-size: 26px; color: var(--accent); }
+.wruler .dot { position: absolute; right: calc(var(--line-at) - 6px); width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--accent); transition: top .45s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+.wruler .dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+
+/* the four signs as a 2 × 2 grid */
+.wcompass { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+.wcompass button { background: var(--panel); border: 0; padding: 10px 14px; cursor: pointer; text-align: left; color: var(--muted); min-width: 0; }
+.wcompass button:nth-child(even) { text-align: right; }
+.wcompass button:hover:not(:disabled) { background: #1b1a18; }
+.wcompass button:disabled { cursor: default; opacity: .4; }
+.wcompass .city { display: block; font: 500 19px/1.15 var(--serif); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wcompass .meta { font-size: 11px; }
+.wcompass i { display: inline-block; font-style: normal; font-size: 12px; font-family: Inter, sans-serif; }
+.wcompass .jump { color: var(--accent); }
+
+/* edge labels: where a swipe (or a click) leads; "drag" mode shows them only while a finger pulls */
+.wedges .e { position: absolute; z-index: 3; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 6px 10px;
+  font: 500 17px/1.1 var(--serif); white-space: nowrap; transition: color .2s, opacity .2s, transform .2s; }
+.wedges .e:hover { color: var(--ink); }
+.wedges .e[hidden] { display: none; }
+.wedges .e small { font: 11px Inter; color: var(--accent); margin: 0 4px; }
+.wedges .e.pull { color: var(--accent); }
+.wedges.drag-only .e { pointer-events: none; opacity: 0; background: #0f0f0fd9; border-radius: 999px; padding: 7px 14px; color: var(--ink);
+  transform: scale(calc(.85 + var(--p, 0) * .15)); }
+.wedges.drag-only .e.pull { opacity: calc(.35 + var(--p, 0) * .65); }
+.wedges.drag-only .e.pull.ready { background: var(--accent); color: #111; }
+.wedges.drag-only .e small { color: inherit; opacity: .7; }
+.wedges .cap { display: block; } .wedges .nm { display: block; }
+.wedges.drag-only .cap, .wedges.drag-only .nm { display: inline; } .wedges.drag-only .cap { margin-right: 6px; opacity: .7; font-size: 12px; }
+.wedges.drag-only .top { top: 10px; left: 50%; translate: -50% 0; } .wedges.drag-only .bottom { bottom: 10px; left: 50%; translate: -50% 0; }
+.wedges.drag-only .left { left: 8px; top: 50%; translate: 0 -50%; } .wedges.drag-only .right { right: 8px; top: 50%; translate: 0 -50%; }
+
+/* draggable map: major cities (the swipe line) brighter, hints toward the next major city, a way back to the current place */
+.wmap.drag { cursor: grab; touch-action: none; user-select: none; } .wmap.dragging { cursor: grabbing; }
+.wmap .pt.big .cd { fill: #ece6da; }
+.wmap text.big { fill: #ece6da; font-weight: 500; } .wmap text.big.dim { fill: #a39d92; }
+.wmap .recentre { position: absolute; z-index: 3; left: 50%; bottom: 12px; translate: -50% 0; border: 1px solid #3a3d40; background: #0e1114e6;
+  color: var(--accent); border-radius: 999px; padding: 6px 13px; font: 13px Inter; cursor: pointer; white-space: nowrap; max-width: 60%;
+  overflow: hidden; text-overflow: ellipsis; backdrop-filter: blur(4px); box-shadow: 0 4px 14px #0008; animation: hint-in .3s ease; }
+.wmap .recentre:hover { border-color: var(--accent); }
+.wmap .recentre[hidden] { display: none; }
+/* hint toward the next major city: gold, placed on the way to it, arrow pointing at it */
+.wmap .sugg .hint { position: absolute; z-index: 3; translate: -50% -50%; display: flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  background: var(--accent); color: #17130d; border-radius: 999px; padding: 8px 16px 8px 12px; white-space: nowrap;
+  box-shadow: 0 6px 22px #000b, 0 0 0 4px #d9c29a2e; animation: hint-in .35s ease, hint-breathe 2.4s ease-in-out .4s 2; }
+.wmap .sugg .hint i { font: 600 16px/1 Inter; font-style: normal; display: inline-block; }
+.wmap .sugg .hint span { font: 600 17px/1 var(--serif); font-size: 19px; }
+.wmap .sugg .hint small { font: 12px Inter; opacity: .7; }
+.wmap .sugg .hint:hover { background: #ecd8b0; }
+@keyframes hint-breathe { 50% { box-shadow: 0 6px 22px #000b, 0 0 0 9px #d9c29a24; } }
+@keyframes hint-in { from { opacity: 0; } }
+@media (max-width: 760px) {
+  .wmap .sugg .hint { padding: 6px 12px 6px 9px; gap: 6px; box-shadow: 0 4px 14px #000b, 0 0 0 3px #d9c29a2e; }
+  .wmap .sugg .hint span { font-size: 16px; } .wmap .sugg .hint i { font-size: 13px; } .wmap .sugg .hint small { font-size: 10px; }
+}

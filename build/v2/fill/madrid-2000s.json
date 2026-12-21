@@ -1,0 +1,35 @@
+{
+  "people": [
+    "File:Chueca.jpg",
+    "File:Abuelitapaz.jpg",
+    "File:Batalla.jpg"
+  ],
+  "street": [
+    "File:Plaza de las Cortes (Madrid) 04.jpg",
+    "File:Calle Sevilla (Madrid).jpg",
+    "File:Calle de Sevilla (Madrid) 03.jpg"
+  ],
+  "building": [
+    "File:Edificio Metrópolis (Madrid) 24.jpg",
+    "File:Museo de El Prado (527812399).jpg",
+    "File:PalacioReal1.jpg"
+  ],
+  "canvas": [
+    "File:Escultura La Mano de Botero de Madrid.jpg",
+    "File:Metro Madrid Retiro.jpg",
+    "File:Puerta de la Tolerancia, 2005.jpg"
+  ],
+  "interior": [
+    "File:Atocha 2004Nov.jpg",
+    "File:Pregón del jubileo (2000).jpg",
+    "File:Celador en el Museo del Prado.jpg"
+  ],
+  "book": [
+    "File:GDLE.jpg|Gramática descriptiva de la lengua española"
+  ],
+  "famous": [
+    "File:Raul Gonzalez 2012 2.jpg|Raúl (footballer)",
+    "File:Presidente de España Rodríguez Zapatero en el Senado en marzo de 2011 (cropped).jpg|José Luis Rodríguez Zapatero"
+  ],
+  "notes": "No canvas, no free book / weak: canvas = public sculpture/metro mural; book only GDLE (1999)"
+}

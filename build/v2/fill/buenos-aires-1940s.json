@@ -1,0 +1,10 @@
+{
+  "people": ["File:Boca de acceso al Subte A.jpg", "File:Alpargatas trabajadoras esperando colectivo.jpg", "File:Feria libro argentino 1943 02.jpg"],
+  "street": ["File:José María Moreno y Rivadavia, Buenos Aires 1940.jpg", "File:Rivadavia y Jose Maria Moreno (AGN, 1947).jpg", "File:Barrio de Almagro.jpg"],
+  "building": ["File:Lancaster Hotel (1945).jpg", "File:Cabildo de bs as restaurado 1940.jpg", "File:Fabrica volcan cobo y hortiguera 1940s.jpg"],
+  "canvas": ["File:Feria libro argentino 1943 01.jpg"],
+  "interior": ["File:Almacen y empleados el molinito boedo.jpg", "File:Interior estacion constitucion 1940s.jpg", "File:Buenos Aires - cocina obrera en 1941.jpeg"],
+  "book": ["File:Ficciones (1944).jpg|Ficciones", "File:Primera edición de Los usurpadores de Francisco Ayala.jpg", "File:Biblioteca del Senado de la Provincia - 52 - Por una raza fuerte, laboriosa, pacifista y soberana (color).png"],
+  "famous": ["File:Evita (cropped).JPG|Eva Perón", "File:Hugo del Carril by Annemarie Heinrich - Cromocart Edition.jpg|Hugo del Carril", "File:Jorge Luis Borges 1951, by Grete Stern (full).jpg|Jorge Luis Borges"],
+  "notes": "canvas weak (only the 1943 book-fair pavilion with murals); Perón lead photo is 1973 so not used; Borges portrait 1951"
+}

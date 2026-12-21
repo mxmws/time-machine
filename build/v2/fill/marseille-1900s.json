@@ -1,0 +1,31 @@
+{
+  "people": [
+    "File:Marseille le grand marché.jpg",
+    "File:Marseille bouquetières.jpg",
+    "File:Rue Bouterie, Marseille, carte postale.jpg"
+  ],
+  "street": [
+    "File:Cours Belsunce, Marseille, carte postale.jpg",
+    "File:Rue Colbert, Marseille, carte postale.jpg",
+    "File:Boulevard des Dames, Marseille, carte postale.jpg"
+  ],
+  "building": [
+    "File:Grand Théâtre, Marseille, carte postale.jpg",
+    "File:Hôtel des Messageries Maritimes, place Sadi Carnot, Marseille, carte postale.jpg",
+    "File:Les Prêcheurs (Saint-Cannat), Marseille, carte postale.jpg"
+  ],
+  "canvas": [
+    "File:1905 Signac Notre Dame de la Garde anagoria.JPG",
+    "File:Emile Bernard Marché et lavoir à Marseille 1901.jpg",
+    "File:1901, flix-vallotton-vieille-rue-de-marseille.jpg"
+  ],
+  "interior": [],
+  "book": [
+    "File:Reglement Olympique de Marseille 1900 (cropped).jpg"
+  ],
+  "famous": [
+    "File:Charles Fabry.jpg|Charles Fabry",
+    "File:Georges Braque, 1908, photograph published in Gelett Burgess, The Wild Men of Paris, Architectural Record, May 1910.jpg|Georges Braque"
+  ],
+  "notes": "postcards undated but period; no interior; famous only 2 (others famous in Paris)"
+}

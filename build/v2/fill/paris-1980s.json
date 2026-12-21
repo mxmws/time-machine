@@ -1,0 +1,10 @@
+{
+  "people": ["File:Manifestation contre la loi Devaquet 03.JPG", "File:Tourists in the Gare de Lyon, Paris 14 August 1989.jpg", "File:Cimetière du Père-Lachaise dans les années 1980.Gardien et enfants.jpg"],
+  "street": ["File:Avenue des Champs-Élysées (Paris) 1986-153.jpg", "File:Moulin Rouge 1989 (KAT30106).jpg", "File:11 rue saint sabin.jpg"],
+  "building": ["File:Louvre Pyramid.jpg|Louvre Pyramid", "File:La Grande Arche de la Défense.jpg|Grande Arche", "File:Paris - Institut du Monde Arabe (27136624340).jpg|Arab World Institute"],
+  "canvas": ["File:Stravinsky fountain paris.jpg|Stravinsky Fountain", "File:Colonnes de Buren.jpg|Les Deux Plateaux"],
+  "interior": ["File:An IRCAM studio in 1989.jpg", "File:Châtelet-les-Halles, quais du RER, dans les années 1980.jpg", "File:IRCAM machine room in 1989.jpg"],
+  "book": ["File:Commentaires sur la société du spectacle.JPG", "File:Panégyrique Guy Debord.JPG", "File:Considérations sur l'assassinat de G. Lebovici.jpg"],
+  "famous": ["File:President François Mitterrand in 1983 (cropped).jpg|François Mitterrand", "File:Chirac 80 cropped.jpg|Jacques Chirac", "File:Itzhak Perlman with I.M. Pei, architect, looking at model of NYC Convention Center (03124v) (cropped).jpg|I. M. Pei"],
+  "notes": "only one book (L'Amant); canvas = public art installations (Stravinsky Fountain, Buren); buildings in modern photos (unchanged)"
+}

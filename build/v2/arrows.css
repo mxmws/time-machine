@@ -1,0 +1,111 @@
+  /* ---------- corner arrows: a separate pointer + a plain label, so borders never get clipped ---------- */
+  .nav { position: fixed; z-index: 60; text-decoration: none; cursor: pointer; animation: bob 4s ease-in-out infinite; animation-delay: var(--bd); transition: scale .25s; }
+  .nav:hover { scale: 1.06; }
+  @keyframes bob { 50% { translate: 0 -4px; } }
+  .nav.nw { left: 18px; top: 18px; } .nav.ne { right: 18px; top: 18px; } .nav.sw { left: 18px; bottom: 18px; } .nav.se { right: 18px; bottom: 18px; }
+  .nav .body { display: flex; align-items: center; gap: .55em; padding: .5em .85em; font-size: 17px; line-height: 1.08; white-space: nowrap;
+    color: var(--fg); background: var(--bg); font-family: var(--af); border: var(--bd2, 0); border-radius: var(--rad, 0); box-shadow: var(--sh, none);
+    transform: rotate(var(--tilt)); filter: drop-shadow(0 5px 8px rgba(0,0,0,.45)); }
+  .nav.nw { --tilt: -2deg; } .nav.ne { --tilt: 2deg; } .nav.sw { --tilt: 2deg; } .nav.se { --tilt: -2deg; }
+  .nav.ne .head, .nav.se .head { order: 2; }
+  .nav .t { display: flex; flex-direction: column; } .nav.nw .t, .nav.sw .t { align-items: flex-end; text-align: right; }
+  .nav .t .alt { font-size: .62em; opacity: .85; margin-top: .2em; }
+  .nav .t small { font-size: .55em; letter-spacing: .1em; opacity: .8; margin-top: .25em; font-family: var(--sf, inherit); }
+  /* the pointer: a block arrow by default, turned towards its corner */
+  .nav .head { flex: none; width: 1.3em; height: 1.3em; display: grid; place-items: center; color: var(--hc, currentColor); transform: rotate(var(--hr)); }
+  .nav.nw .head { --hr: -135deg; } .nav.ne .head { --hr: -45deg; } .nav.se .head { --hr: 45deg; } .nav.sw .head { --hr: 135deg; }
+  .nav .head::before { content: ""; width: 100%; height: 100%; background: currentColor; clip-path: var(--hp, polygon(0 32%, 55% 32%, 55% 6%, 100% 50%, 55% 94%, 55% 68%, 0 68%)); }
+  .hp-tri   { --hp: polygon(8% 8%, 100% 50%, 8% 92%); }
+  .hp-chev  { --hp: polygon(0 0, 30% 0, 62% 50%, 30% 100%, 0 100%, 32% 50%, 38% 0, 68% 0, 100% 50%, 68% 100%, 38% 100%, 70% 50%); }
+  .hp-thin  { --hp: polygon(0 44%, 70% 44%, 58% 14%, 100% 50%, 58% 86%, 70% 56%, 0 56%); }
+  .hp-iron  { --hp: polygon(0 40%, 50% 40%, 42% 10%, 100% 50%, 42% 90%, 50% 60%, 0 60%, 10% 50%); }
+  /* glyph pointers (pointing hands, brush marks) stay upright-ish */
+  .hg .head { width: auto; height: auto; font-size: 1.55em; line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", serif; }
+  .hg .head::before { content: var(--glyph, "☞"); width: auto; height: auto; background: none; clip-path: none; }
+  .hg.nw .head, .hg.sw .head { --glyph: var(--glyphw, "☜"); }
+  .hg.nw .head { --hr: 35deg; } .hg.ne .head { --hr: -35deg; } .hg.sw .head { --hr: -35deg; } .hg.se .head { --hr: 35deg; }
+
+  /* ---- one look per time and place ---- */
+  /* Paris 1900: Guimard's green cast-iron Métropolitain */
+  .th-paris-1900 { --bg: linear-gradient(#41644a, #2b4a35); --fg: #f3e9c6; --af: "Della Respira", "Cormorant Garamond", serif; --bd2: 2px solid #b9a66a; --rad: 1.4em 1.4em .4em .4em; --hc: #f3e9c6; --sh: inset 0 0 0 4px #2b4a35, inset 0 0 0 5px #b9a66a; }
+  /* Paris 1925: Art Deco, black lacquer and gold */
+  .th-paris-1925 { --bg: linear-gradient(#171717, #050505); --fg: #e2c36b; --af: "Poiret One", serif; --hc: #e2c36b; --sh: inset 0 0 0 2px #d4af37, inset 0 0 0 5px #0b0b0b, inset 0 0 0 6px #d4af37; }
+  .th-paris-1925 .t { text-transform: uppercase; letter-spacing: .16em; }
+  /* Paris 1966: screen-printed protest poster, red ink on cheap paper */
+  .th-paris-1966 { --bg: #f4efe4; --fg: #d62a1e; --af: "Anton", sans-serif; --hc: #d62a1e; --bd2: 3px solid #d62a1e; }
+  .th-paris-1966 .t { text-transform: uppercase; letter-spacing: .04em; }
+  /* London 1900: letterpress playbill with a printer's hand */
+  .th-london-1900 { --bg: #f1e6c9; --fg: #1f1a14; --af: "Rye", serif; --sf: "IM Fell English", serif; --hc: #1f1a14; --bd2: 1px solid #1f1a14; --sh: inset 0 0 0 3px #f1e6c9, inset 0 0 0 4px #1f1a14; }
+  /* London 1925: the Underground — bar, roundel, Johnston-ish capitals */
+  .th-london-1925 { --bg: #fff; --fg: #10195a; --af: "Jost", sans-serif; --bd2: 0; --sh: inset 0 -.35em 0 #10195a; }
+  .th-london-1925 .t { text-transform: uppercase; font-weight: 500; letter-spacing: .06em; }
+  .th-london-1925 .head { width: 1.5em; height: 1.5em; transform: none; border-radius: 50%; background: radial-gradient(circle, #fff 0 42%, #dc241f 43% 68%, transparent 69%); }
+  .th-london-1925 .head::before { width: 48%; height: 48%; background: #10195a; transform: rotate(var(--hr)); }
+  /* London 1966: mod target, Carnaby colours */
+  .th-london-1966 { --bg: #1b1033; --fg: #ff5fa2; --af: "Shrikhand", serif; --rad: 2em; --sh: inset 0 0 0 3px #fff, inset 0 0 0 6px #1b1033, inset 0 0 0 8px #00a6a6; }
+  .th-london-1966 .head { width: 1.5em; height: 1.5em; transform: none; border-radius: 50%; background: radial-gradient(circle, #e63022 0 30%, #fff 31% 55%, #1d4ed8 56%); }
+  .th-london-1966 .head::before { display: none; }
+  .th-london-1966 .body { padding: .5em 1.1em; }
+  /* New York 1900: engraved brass hotel plaque */
+  .th-new-york-1900 { --bg: linear-gradient(135deg, #8a6a2a, #e9cf86 35%, #b08a3e 60%, #f0dc9c 80%, #8a6a2a); --fg: #2a1d0a; --af: "DM Serif Display", serif; --hc: #2a1d0a; --rad: .3em; --sh: inset 0 0 0 2px #5e4515, inset 0 1px 0 3px rgba(255,255,255,.35); }
+  /* New York 1925: Broadway marquee with a ring of bulbs */
+  .th-new-york-1925 { --bg: radial-gradient(circle, #ffe9a8 0 2.5px, transparent 3.5px) 0 0 / 12px 12px, #141414; --fg: #fff6dc; --af: "Limelight", serif; --hc: #ffcf4a; --rad: .2em; }
+  .th-new-york-1925 .body { padding: .8em 1.1em; }
+  .th-new-york-1925 .t { background: #141414; padding: .25em .5em; text-shadow: 0 0 6px rgba(255, 210, 120, .8); }
+  .th-new-york-1925 .head { background: #141414; border-radius: 50%; padding: .15em; }
+  /* New York 1966: Pop Art — Ben-Day dots and a fat black outline */
+  .th-new-york-1966 { --bg: radial-gradient(circle, #e8336f 0 2px, transparent 2.6px) 0 0 / 7px 7px, #ffe14d; --fg: #111; --af: "Bangers", sans-serif; --hc: #e8336f; --bd2: 3px solid #111; --rad: .35em; }
+  .th-new-york-1966 .t { font-size: 1.15em; letter-spacing: .05em; }
+  .th-new-york-1966 .head { filter: drop-shadow(2px 0 0 #111) drop-shadow(-2px 0 0 #111) drop-shadow(0 2px 0 #111) drop-shadow(0 -2px 0 #111); }
+  /* Berlin 1900: Prussian enamel, Fraktur */
+  .th-berlin-1900 { --bg: #f4f0e4; --fg: #141414; --af: "UnifrakturMaguntia", serif; --sf: "Cormorant Garamond", serif; --hc: #141414; --bd2: 2px solid #141414; --sh: inset 0 0 0 3px #f4f0e4, inset 0 0 0 4px #141414; }
+  .th-berlin-1900 .t { font-size: 1.12em; }
+  /* Berlin 1925: Bauhaus — primary shapes, all lower case */
+  .th-berlin-1925 { --bg: #fff; --fg: #111; --af: "Jost", sans-serif; --hc: #d62718; --sh: inset .45em 0 0 #1b3d8f; }
+  .th-berlin-1925 .body { padding-left: 1.1em; }
+  .th-berlin-1925 .t { text-transform: lowercase; font-weight: 600; }
+  .th-berlin-1925 .head { background: #f2c200; border-radius: 50%; }
+  .th-berlin-1925 .head::before { width: 70%; height: 70%; }
+  /* Berlin 1966: sector-border warning sign */
+  .th-berlin-1966 { --bg: #fbfbf7; --fg: #111; --af: "Archivo Black", sans-serif; --sf: "Special Elite", monospace; --hc: #111; --bd2: 3px solid #111; }
+  .th-berlin-1966 .t { text-transform: uppercase; font-size: .9em; letter-spacing: .03em; }
+  /* Vienna 1900: Secession — black and gold chequer frame */
+  .th-vienna-1900 { --bg: #f6f0dc; --fg: #1b1710; --af: "Federo", serif; --hc: #b8902e;
+    --bd2: 6px solid transparent; --sh: none; }
+  .th-vienna-1900 .body { background: linear-gradient(#f6f0dc, #f6f0dc) padding-box, repeating-conic-gradient(#1b1710 0 25%, #c9a227 0 50%) 0 0 / 12px 12px border-box; }
+  .th-vienna-1900 .t { text-transform: uppercase; letter-spacing: .12em; }
+  /* Vienna 1925: Red Vienna — the lettering band on a council block */
+  .th-vienna-1925 { --bg: #b8291f; --fg: #fff; --af: "Josefin Sans", sans-serif; --hc: #fff; --sh: inset 0 0 0 2px #b8291f, inset 0 0 0 3px #fff; }
+  .th-vienna-1925 .t { text-transform: uppercase; font-weight: 600; letter-spacing: .14em; }
+  /* Vienna 1966: post-war modern, red-white-red */
+  .th-vienna-1966 { --bg: #fff; --fg: #222; --af: "Jost", sans-serif; --hc: #c8102e; --sh: inset 0 .3em 0 #c8102e, inset 0 .6em 0 #fff, inset 0 .9em 0 #c8102e; }
+  .th-vienna-1966 .body { padding-top: 1.25em; }
+  .th-vienna-1966 .t { font-weight: 500; }
+  /* Tokyo 1900: woodblock-print title cartouche */
+  .th-tokyo-1900 { --bg: #f4ead2; --fg: #1d1a16; --af: "Zen Antique", serif; --hc: #b0353b; --bd2: 2px solid #1d1a16; --sh: inset 0 0 0 3px #f4ead2, inset 0 0 0 4px #b0353b; }
+  /* Tokyo 1925: Taishō Roman — indigo and blossom pink */
+  .th-tokyo-1925 { --bg: #1f3a5f; --fg: #fbe4ea; --af: "Shippori Mincho", serif; --hc: #f29bb2; --rad: .25em; --sh: inset 0 0 0 2px #1f3a5f, inset 0 0 0 3px #f29bb2; }
+  /* Tokyo 1966: Olympic poster — the red sun */
+  .th-tokyo-1966 { --bg: #fff; --fg: #111; --af: "Dela Gothic One", sans-serif; --sh: inset 0 0 0 1px #ddd; }
+  .th-tokyo-1966 .head { width: 1.6em; height: 1.6em; border-radius: 50%; background: #e2231a; color: #fff; transform: none; }
+  .th-tokyo-1966 .head::before { width: 55%; height: 55%; transform: rotate(var(--hr)); }
+  /* Buenos Aires 1900: celeste-and-white enamel plaque */
+  .th-buenos-aires-1900 { --bg: #75aadb; --fg: #fff; --af: "Playfair Display", serif; --hc: #fff; --rad: .5em; --sh: inset 0 0 0 2px #75aadb, inset 0 0 0 4px #fff; }
+  /* Buenos Aires 1925: fileteado porteño — black panel, bright scrollwork frame */
+  .th-buenos-aires-1925 { --bg: #121212; --fg: #ffe066; --af: "Sancreek", serif; --hc: #e63946; --rad: .6em; --bd2: 4px solid transparent; }
+  .th-buenos-aires-1925 .body { background: linear-gradient(#121212, #121212) padding-box, linear-gradient(90deg, #e63946, #ffb703, #2a9d8f, #3a86ff, #e63946) border-box; }
+  .th-buenos-aires-1925 .t { text-shadow: 2px 2px 0 #e63946; }
+  /* Buenos Aires 1966: Instituto Di Tella op-art stripes */
+  .th-buenos-aires-1966 { --bg: repeating-linear-gradient(90deg, #111 0 3px, #fff 3px 6px); --fg: #111; --af: "Righteous", sans-serif; --hc: #ff2e88; }
+  .th-buenos-aires-1966 .t, .th-buenos-aires-1966 .head { background: #fff; padding: .2em .45em; }
+  .th-buenos-aires-1966 .head { border-radius: 50%; width: 1.6em; height: 1.6em; padding: .3em; }
+  /* Cairo 1900: Khedivial green and gold */
+  .th-cairo-1900 { --bg: #1f5a46; --fg: #f3e2b0; --af: "Amiri", serif; --hc: #d6b25e; --rad: .35em; --sh: inset 0 0 0 2px #1f5a46, inset 0 0 0 3px #d6b25e, inset 0 0 0 5px #1f5a46, inset 0 0 0 6px #d6b25e; }
+  /* Cairo 1925: Egyptian-revival lapis and gold */
+  .th-cairo-1925 { --bg: linear-gradient(#24407a, #162a54); --fg: #f2d78a; --af: "Marcellus", serif; --hc: #f2d78a; --sh: inset 0 0 0 2px #c9a227; }
+  .th-cairo-1925 .body { border-top: .3em solid; border-image: repeating-linear-gradient(90deg, #c9a227 0 8px, #b8432c 8px 12px, #1f7a6d 12px 16px) 1; }
+  /* Cairo 1966: cinema-poster red, white and black */
+  .th-cairo-1966 { --bg: #c8302a; --fg: #fff; --af: "Archivo Black", sans-serif; --hc: #111; --bd2: 3px solid #111; }
+  .th-cairo-1966 .t .alt { font-family: "Lalezar", sans-serif; font-size: .8em; }
+  .th-cairo-1900 .t .alt, .th-cairo-1925 .t .alt { font-family: "Amiri", serif; font-size: .8em; }
+  .th-tokyo-1900 .t .alt, .th-tokyo-1925 .t .alt, .th-tokyo-1966 .t .alt { font-size: .7em; }

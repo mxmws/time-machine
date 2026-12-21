@@ -1,0 +1,26 @@
+{
+  "model": "claude-opus-5-5",
+  "assets": [
+    "brass-dividers",
+    "composing-stick",
+    "thread-card",
+    "baren",
+    "glass-plate",
+    "cezve",
+    "matchbox",
+    "lacquer-inro",
+    "lunch-tin",
+    "wrapped-bento",
+    "luggage-key",
+    "railway-whistle",
+    "opera-glasses",
+    "folding-camera",
+    "bicycle-bell",
+    "film-canister",
+    "cassette-player",
+    "floppy-disk",
+    "mp3-player",
+    "flip-phone"
+  ],
+  "seconds": 347
+}

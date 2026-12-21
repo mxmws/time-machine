@@ -1,0 +1,157 @@
+/* Original Time Machine sign and map treatments, scoped to the desks. */
+
+:root[data-historic] #navs .nav.tt-egypt {--bg: #1f3f7a; --fg: #f2d78a; --af: "Marcellus", serif; --hc: #f2d78a; --sh: inset 0 0 0 2px #c9a227;}
+:root[data-historic] #navs .nav.tt-classical,
+:root[data-historic] #navs .nav.tt-byzantine {--bg: #f4f0e6; --fg: #2a2522; --af: "Cinzel", serif; --hc: #9e2a2b; --bd2: 2px solid #2a2522; --sh: inset 0 0 0 3px #f4f0e6, inset 0 0 0 4px #9e2a2b;}
+:root[data-historic] #navs .nav.tt-byzantine {--bg: #3b1a3a; --fg: #f3dc8a; --hc: #f3dc8a; --bd2: 2px solid #d4af37; --sh: none;}
+:root[data-historic] #navs .nav.tt-medieval {--bg: #f2e7cf; --fg: #1d1710; --af: "UnifrakturMaguntia", serif; --sf: "IM Fell English", serif; --hc: #b0302a; --bd2: 2px solid #1d1710;}
+:root[data-historic] #navs .nav.tt-renaissance,
+:root[data-historic] #navs .nav.tt-baroque {--bg: #efe6d2; --fg: #241c14; --af: "IM Fell English", serif; --hc: #8c2f1c; --rad: .3em; --sh: inset 0 0 0 2px #efe6d2, inset 0 0 0 3px #b8963e;}
+:root[data-historic] #navs .nav.tt-georgian {--bg: #f2ece0; --fg: #1b1a18; --af: "Della Respira", serif; --hc: #7a2e3a; --sh: inset 0 0 0 1px #1b1a18;}
+:root[data-historic] #navs .nav.tt-victorian,
+:root[data-historic] #navs .nav.tt-1900s {--bg: #f1ead8; --fg: #1e1a17; --af: "Abril Fatface", serif; --hc: #6b2737; --bd2: 2px solid #1e1a17; --sh: inset 0 0 0 3px #f1ead8, inset 0 0 0 4px #6b2737;}
+:root[data-historic] #navs .nav.tt-1910s {--bg: #2e3b45; --fg: #efe8da; --af: "Federo", serif; --hc: #d9b26a; --sh: inset 0 0 0 2px #d9b26a;}
+:root[data-historic] #navs .nav.tt-1920s {--bg: #141414; --fg: #e9cf7a; --af: "Limelight", serif; --hc: #e9cf7a; --sh: inset 0 0 0 2px #141414, inset 0 0 0 3px #c9a227;}
+:root[data-historic] #navs .nav.tt-1930s {--bg: #2f6f8f; --fg: #fff; --af: "Josefin Sans", sans-serif; --hc: #f2c14e; --rad: 2em;}
+:root[data-historic] #navs .nav.tt-1930s .t {text-transform: uppercase; letter-spacing: .12em; font-weight: 600;}
+:root[data-historic] #navs .nav.tt-1940s {--bg: #e8e2d2; --fg: #1d1d1b; --af: "Bebas Neue", sans-serif; --sf: "Special Elite", monospace; --hc: #8c2b24; --bd2: 3px solid #1d1d1b;}
+:root[data-historic] #navs .nav.tt-1950s {--bg: #2a8c8c; --fg: #fff; --af: "DM Serif Display", serif; --hc: #ffd166; --rad: .8em;}
+:root[data-historic] #navs .nav.tt-1960s {--bg: #ffe14d; --fg: #111; --af: "Shrikhand", serif; --hc: #e8336f; --bd2: 3px solid #111; --rad: .4em;}
+:root[data-historic] #navs .nav.tt-1970s {--bg: linear-gradient(#d2691e, #b5532e); --fg: #fff3d6; --af: "Righteous", sans-serif; --hc: #ffd23f; --rad: 2em;}
+:root[data-historic] #navs .nav.tt-1980s {--bg: #141018; --fg: #ff2e88; --af: "Monoton", sans-serif; --sf: "Jost", sans-serif; --hc: #1fb8d6; --sh: 0 0 0 2px #1fb8d6, 0 0 14px #ff2e88;}
+:root[data-historic] #navs .nav.tt-1980s .t {font-size: .9em;}
+:root[data-historic] #navs .nav.tt-1990s {--bg: #fff; --fg: #141414; --af: "Anton", sans-serif; --hc: #3f51b5; --bd2: 3px solid #141414; --sh: 5px 5px 0 #3f51b5;}
+:root[data-historic] #navs .nav.tt-2000s {--bg: linear-gradient(#ffffff, #dfe6ee); --fg: #16181c; --af: "Jost", sans-serif; --hc: #0a84ff; --rad: .6em; --sh: inset 0 1px 0 #fff, 0 0 0 1px #aab4c0;}
+:root[data-historic] #navs .nav.tt-2010s {--bg: #fff; --fg: #151515; --af: "Space Grotesk", sans-serif; --hc: #ff5a5f; --rad: .4em; --sh: 0 0 0 1px #e3e3e3;}
+:root[data-historic] #navs .nav.tt-2020s {--bg: #121212; --fg: #f6f6f4; --af: "Inter", sans-serif; --hc: #2bb673; --rad: 1em;}
+
+:root[data-historic] #navs .nav.th-paris-1900s {--bg: linear-gradient(#41644a, #2b4a35); --fg: #f3e9c6; --af: "Della Respira", "Cormorant Garamond", serif; --bd2: 2px solid #b9a66a; --rad: 1.4em 1.4em .4em .4em; --hc: #f3e9c6; --sh: inset 0 0 0 4px #2b4a35, inset 0 0 0 5px #b9a66a;}
+:root[data-historic] #navs .nav.th-paris-1920s {--bg: linear-gradient(#171717, #050505); --fg: #e2c36b; --af: "Poiret One", serif; --hc: #e2c36b; --sh: inset 0 0 0 2px #d4af37, inset 0 0 0 5px #0b0b0b, inset 0 0 0 6px #d4af37;}
+:root[data-historic] #navs .nav.th-paris-1920s .t {text-transform: uppercase; letter-spacing: .16em;}
+:root[data-historic] #navs .nav.th-paris-1960s {--bg: #f4efe4; --fg: #d62a1e; --af: "Anton", sans-serif; --hc: #d62a1e; --bd2: 3px solid #d62a1e;}
+:root[data-historic] #navs .nav.th-paris-1960s .t {text-transform: uppercase; letter-spacing: .04em;}
+:root[data-historic] #navs .nav.th-london-1900s {--bg: #f1e6c9; --fg: #1f1a14; --af: "Rye", serif; --sf: "IM Fell English", serif; --hc: #1f1a14; --bd2: 1px solid #1f1a14; --sh: inset 0 0 0 3px #f1e6c9, inset 0 0 0 4px #1f1a14;}
+:root[data-historic] #navs .nav.th-london-1920s {--bg: #fff; --fg: #10195a; --af: "Jost", sans-serif; --bd2: 0; --sh: inset 0 -.35em 0 #10195a;}
+:root[data-historic] #navs .nav.th-london-1920s .t {text-transform: uppercase; font-weight: 500; letter-spacing: .06em;}
+:root[data-historic] #navs .nav.th-london-1920s .head {width: 1.5em; height: 1.5em; transform: none; border-radius: 50%; background: radial-gradient(circle, #fff 0 42%, #dc241f 43% 68%, transparent 69%);}
+:root[data-historic] #navs .nav.th-london-1920s .head::before {width: 48%; height: 48%; background: #10195a; transform: rotate(var(--hr));}
+:root[data-historic] #navs .nav.th-london-1960s {--bg: #1b1033; --fg: #ff5fa2; --af: "Shrikhand", serif; --rad: 2em; --sh: inset 0 0 0 3px #fff, inset 0 0 0 6px #1b1033, inset 0 0 0 8px #00a6a6;}
+:root[data-historic] #navs .nav.th-london-1960s .head {width: 1.5em; height: 1.5em; transform: none; border-radius: 50%; background: radial-gradient(circle, #e63022 0 30%, #fff 31% 55%, #1d4ed8 56%);}
+:root[data-historic] #navs .nav.th-london-1960s .head::before {display: none;}
+:root[data-historic] #navs .nav.th-london-1960s .body {padding: .5em 1.1em;}
+:root[data-historic] #navs .nav.th-new-york-1900s {--bg: linear-gradient(135deg, #8a6a2a, #e9cf86 35%, #b08a3e 60%, #f0dc9c 80%, #8a6a2a); --fg: #2a1d0a; --af: "DM Serif Display", serif; --hc: #2a1d0a; --rad: .3em; --sh: inset 0 0 0 2px #5e4515, inset 0 1px 0 3px rgba(255,255,255,.35);}
+:root[data-historic] #navs .nav.th-new-york-1920s {--bg: radial-gradient(circle, #ffe9a8 0 2.5px, transparent 3.5px) 0 0 / 12px 12px, #141414; --fg: #fff6dc; --af: "Limelight", serif; --hc: #ffcf4a; --rad: .2em;}
+:root[data-historic] #navs .nav.th-new-york-1920s .body {padding: .8em 1.1em;}
+:root[data-historic] #navs .nav.th-new-york-1920s .t {background: #141414; padding: .25em .5em; text-shadow: 0 0 6px rgba(255, 210, 120, .8);}
+:root[data-historic] #navs .nav.th-new-york-1920s .head {background: #141414; border-radius: 50%; padding: .15em;}
+:root[data-historic] #navs .nav.th-new-york-1960s {--bg: radial-gradient(circle, #e8336f 0 2px, transparent 2.6px) 0 0 / 7px 7px, #ffe14d; --fg: #111; --af: "Bangers", sans-serif; --hc: #e8336f; --bd2: 3px solid #111; --rad: .35em;}
+:root[data-historic] #navs .nav.th-new-york-1960s .t {font-size: 1.15em; letter-spacing: .05em;}
+:root[data-historic] #navs .nav.th-new-york-1960s .head {filter: drop-shadow(2px 0 0 #111) drop-shadow(-2px 0 0 #111) drop-shadow(0 2px 0 #111) drop-shadow(0 -2px 0 #111);}
+:root[data-historic] #navs .nav.th-berlin-1900s {--bg: #f4f0e4; --fg: #141414; --af: "UnifrakturMaguntia", serif; --sf: "Cormorant Garamond", serif; --hc: #141414; --bd2: 2px solid #141414; --sh: inset 0 0 0 3px #f4f0e4, inset 0 0 0 4px #141414;}
+:root[data-historic] #navs .nav.th-berlin-1900s .t {font-size: 1.12em;}
+:root[data-historic] #navs .nav.th-berlin-1920s {--bg: #fff; --fg: #111; --af: "Jost", sans-serif; --hc: #d62718; --sh: inset .45em 0 0 #1b3d8f;}
+:root[data-historic] #navs .nav.th-berlin-1920s .body {padding-left: 1.1em;}
+:root[data-historic] #navs .nav.th-berlin-1920s .t {text-transform: lowercase; font-weight: 600;}
+:root[data-historic] #navs .nav.th-berlin-1920s .head {background: #f2c200; border-radius: 50%;}
+:root[data-historic] #navs .nav.th-berlin-1920s .head::before {width: 70%; height: 70%;}
+:root[data-historic] #navs .nav.th-berlin-1960s {--bg: #fbfbf7; --fg: #111; --af: "Archivo Black", sans-serif; --sf: "Special Elite", monospace; --hc: #111; --bd2: 3px solid #111;}
+:root[data-historic] #navs .nav.th-berlin-1960s .t {text-transform: uppercase; font-size: .9em; letter-spacing: .03em;}
+:root[data-historic] #navs .nav.th-vienna-1900s {--bg: #f6f0dc; --fg: #1b1710; --af: "Federo", serif; --hc: #b8902e;
+    --bd2: 6px solid transparent; --sh: none;}
+:root[data-historic] #navs .nav.th-vienna-1900s .body {background: linear-gradient(#f6f0dc, #f6f0dc) padding-box, repeating-conic-gradient(#1b1710 0 25%, #c9a227 0 50%) 0 0 / 12px 12px border-box;}
+:root[data-historic] #navs .nav.th-vienna-1900s .t {text-transform: uppercase; letter-spacing: .12em;}
+:root[data-historic] #navs .nav.th-vienna-1920s {--bg: #b8291f; --fg: #fff; --af: "Josefin Sans", sans-serif; --hc: #fff; --sh: inset 0 0 0 2px #b8291f, inset 0 0 0 3px #fff;}
+:root[data-historic] #navs .nav.th-vienna-1920s .t {text-transform: uppercase; font-weight: 600; letter-spacing: .14em;}
+:root[data-historic] #navs .nav.th-vienna-1960s {--bg: #fff; --fg: #222; --af: "Jost", sans-serif; --hc: #c8102e; --sh: inset 0 .3em 0 #c8102e, inset 0 .6em 0 #fff, inset 0 .9em 0 #c8102e;}
+:root[data-historic] #navs .nav.th-vienna-1960s .body {padding-top: 1.25em;}
+:root[data-historic] #navs .nav.th-vienna-1960s .t {font-weight: 500;}
+:root[data-historic] #navs .nav.th-tokyo-1900s {--bg: #f4ead2; --fg: #1d1a16; --af: "Zen Antique", serif; --hc: #b0353b; --bd2: 2px solid #1d1a16; --sh: inset 0 0 0 3px #f4ead2, inset 0 0 0 4px #b0353b;}
+:root[data-historic] #navs .nav.th-tokyo-1920s {--bg: #1f3a5f; --fg: #fbe4ea; --af: "Shippori Mincho", serif; --hc: #f29bb2; --rad: .25em; --sh: inset 0 0 0 2px #1f3a5f, inset 0 0 0 3px #f29bb2;}
+:root[data-historic] #navs .nav.th-tokyo-1960s {--bg: #fff; --fg: #111; --af: "Dela Gothic One", sans-serif; --sh: inset 0 0 0 1px #ddd;}
+:root[data-historic] #navs .nav.th-tokyo-1960s .head {width: 1.6em; height: 1.6em; border-radius: 50%; background: #e2231a; color: #fff; transform: none;}
+:root[data-historic] #navs .nav.th-tokyo-1960s .head::before {width: 55%; height: 55%; transform: rotate(var(--hr));}
+:root[data-historic] #navs .nav.th-buenos-aires-1900s {--bg: #75aadb; --fg: #fff; --af: "Playfair Display", serif; --hc: #fff; --rad: .5em; --sh: inset 0 0 0 2px #75aadb, inset 0 0 0 4px #fff;}
+:root[data-historic] #navs .nav.th-buenos-aires-1920s {--bg: #121212; --fg: #ffe066; --af: "Sancreek", serif; --hc: #e63946; --rad: .6em; --bd2: 4px solid transparent;}
+:root[data-historic] #navs .nav.th-buenos-aires-1920s .body {background: linear-gradient(#121212, #121212) padding-box, linear-gradient(90deg, #e63946, #ffb703, #2a9d8f, #3a86ff, #e63946) border-box;}
+:root[data-historic] #navs .nav.th-buenos-aires-1920s .t {text-shadow: 2px 2px 0 #e63946;}
+:root[data-historic] #navs .nav.th-buenos-aires-1960s {--bg: repeating-linear-gradient(90deg, #111 0 3px, #fff 3px 6px); --fg: #111; --af: "Righteous", sans-serif; --hc: #ff2e88;}
+:root[data-historic] #navs .nav.th-buenos-aires-1960s .t,
+:root[data-historic] #navs .nav.th-buenos-aires-1960s .head {background: #fff; padding: .2em .45em;}
+:root[data-historic] #navs .nav.th-buenos-aires-1960s .head {border-radius: 50%; width: 1.6em; height: 1.6em; padding: .3em;}
+:root[data-historic] #navs .nav.th-cairo-1900s {--bg: #1f5a46; --fg: #f3e2b0; --af: "Amiri", serif; --hc: #d6b25e; --rad: .35em; --sh: inset 0 0 0 2px #1f5a46, inset 0 0 0 3px #d6b25e, inset 0 0 0 5px #1f5a46, inset 0 0 0 6px #d6b25e;}
+:root[data-historic] #navs .nav.th-cairo-1920s {--bg: linear-gradient(#24407a, #162a54); --fg: #f2d78a; --af: "Marcellus", serif; --hc: #f2d78a; --sh: inset 0 0 0 2px #c9a227;}
+:root[data-historic] #navs .nav.th-cairo-1920s .body {border-top: .3em solid; border-image: repeating-linear-gradient(90deg, #c9a227 0 8px, #b8432c 8px 12px, #1f7a6d 12px 16px) 1;}
+:root[data-historic] #navs .nav.th-cairo-1960s {--bg: #c8302a; --fg: #fff; --af: "Archivo Black", sans-serif; --hc: #111; --bd2: 3px solid #111;}
+:root[data-historic] #navs .nav.th-cairo-1960s .t .alt {font-family: "Lalezar", sans-serif; font-size: .8em;}
+:root[data-historic] #navs .nav.th-cairo-1900s .t .alt,
+:root[data-historic] #navs .nav.th-cairo-1920s .t .alt {font-family: "Amiri", serif; font-size: .8em;}
+:root[data-historic] #navs .nav.th-tokyo-1900s .t .alt,
+:root[data-historic] #navs .nav.th-tokyo-1920s .t .alt,
+:root[data-historic] #navs .nav.th-tokyo-1960s .t .alt {font-size: .7em;}
+
+:root[data-historic] .board .map.mg-ancient {--sea: #cdb88c; --land: #ecdcb0; --coast: #6b4f2a; --cw: 1.2px; --grat: rgba(107,79,42,.16); --ink: #3b2a14; --halo: #ecdcb0; --dot: #6b4f2a; --here: #a3342a; --frame: #8a6a3a; --mfont: "Cinzel", serif; --hatch: .22;}
+:root[data-historic] .board .map.mg-old {--sea: #d9c9a0; --land: #f2e6c4; --coast: #5a3d22; --cw: 1.4px; --grat: rgba(90,61,34,.22); --ink: #3a2814; --halo: #f2e6c4; --dot: #5a3d22; --here: #b0302a; --frame: #3a2814; --mfont: "IM Fell English", serif; --hatch: .35; --rose: 1;}
+:root[data-historic] .board .map.mg-atlas {--sea: #bcd3d6; --land: #f2e8cc; --coast: #4d4436; --cw: .9px; --grat: rgba(77,68,54,.22); --ink: #2b241a; --halo: #f2e8cc; --dot: #4d4436; --here: #b5473a; --frame: #f7f1e3; --mfont: "Playfair Display", serif; --rose: .85;}
+:root[data-historic] .board .map.mg-deco {--sea: #1f3b57; --land: #e9cf7a; --coast: #e9cf7a; --cw: 0px; --grat: rgba(233,207,122,.16); --ink: #fff4d0; --halo: #1f3b57; --dot: #fff4d0; --here: #e8553c; --frame: #141414; --mfont: "Josefin Sans", sans-serif;}
+:root[data-historic] .board .map.mg-war {--sea: #9aa58a; --land: #d0c79e; --coast: #3c3a2a; --cw: 1px; --grat: rgba(30,30,20,.4); --gw: .7px; --ink: #1d1d1b; --halo: #d0c79e; --dot: #1d1d1b; --here: #8c2b24; --frame: #3c3a2a; --mfont: "Special Elite", monospace;}
+:root[data-historic] .board .map.mg-mid {--sea: #84cbc6; --land: #f7ecd2; --coast: #e05d4b; --cw: 1.4px; --grat: transparent; --ink: #1b1b1b; --halo: #f7ecd2; --dot: #1b1b1b; --here: #e05d4b; --frame: #fff; --mfont: "DM Serif Display", serif;}
+:root[data-historic] .board .map.mg-retro {--sea: #e9cfa4; --land: #d2691e; --coast: #8b3a12; --cw: 1px; --grat: rgba(139,58,18,.18); --ink: #2a1d12; --halo: #f3e0c0; --dot: #2a1d12; --here: #2a1d12; --frame: #5a3418; --mfont: "Righteous", sans-serif;}
+:root[data-historic] .board .map.mg-neon {--sea: #100c18; --land: #1d1630; --coast: #1fb8d6; --cw: 1.3px; --grat: rgba(255,46,136,.32); --ink: #ff5fa8; --halo: #100c18; --dot: #1fb8d6; --here: #ff2e88; --frame: #1fb8d6; --mfont: "Space Grotesk", sans-serif;}
+:root[data-historic] .board .map.mg-modern {--sea: #aad3ef; --land: #f2efe9; --coast: #c5bfb3; --cw: .8px; --grat: transparent; --ink: #333; --halo: #fff; --dot: #555; --here: #e8433b; --frame: #fff; --mfont: "Inter", sans-serif;}
+:root[data-historic] .board .map.mg-dark {--sea: #16181c; --land: #2b2f36; --coast: #454b55; --cw: .8px; --grat: transparent; --ink: #e8e8e8; --halo: #16181c; --dot: #9aa0a8; --here: #2bb673; --frame: #2b2f36; --mfont: "Inter", sans-serif;}
+
+.setting.sk-egypt { --old-patina:repeating-linear-gradient(90deg, rgba(201,162,39,.06) 0 2px, transparent 2px 46px) }
+.setting.sk-classical { --old-patina:linear-gradient(115deg, transparent 40%, rgba(255,255,255,.04) 41%, transparent 43%), linear-gradient(70deg, transparent 60%, rgba(255,255,255,.035) 61%, transparent 63%) }
+.setting.sk-byzantine { --old-patina:radial-gradient(circle, rgba(212,175,55,.13) 1px, transparent 1.6px) 0 0 / 9px 9px }
+.setting.sk-medieval { --old-patina:repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 3px, transparent 3px 26px) }
+.setting.sk-baroque { --old-patina:radial-gradient(ellipse 40% 25% at 50% 0%, rgba(184,150,62,.16), transparent) }
+.setting.sk-georgian { --old-patina:repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 22px) }
+.setting.sk-victorian { --old-patina:radial-gradient(circle at 50% 50%, rgba(255,255,255,.045) 0 6px, transparent 7px) 0 0 / 34px 34px }
+.setting.sk-1900s { --old-patina:radial-gradient(ellipse 40% 60% at 0% 50%, rgba(201,162,74,.09), transparent), radial-gradient(ellipse 40% 60% at 100% 50%, rgba(201,162,74,.09), transparent) }
+.setting.sk-1920s { --old-patina:repeating-conic-gradient(from 0deg at 50% 0%, rgba(201,162,39,.07) 0 2deg, transparent 2deg 9deg) }
+.setting.sk-1930s { --old-patina:repeating-linear-gradient(0deg, transparent 0 18px, rgba(255,255,255,.035) 18px 20px) }
+.setting.sk-1940s { --old-patina:repeating-linear-gradient(45deg, rgba(0,0,0,.13) 0 10px, transparent 10px 20px) }
+.setting.sk-1950s { --old-patina:radial-gradient(circle, rgba(255,209,102,.13) 1.5px, transparent 2px) 0 0 / 28px 28px }
+.setting.sk-1960s { --old-patina:repeating-radial-gradient(circle at 50% 120%, rgba(232,51,111,.09) 0 14px, transparent 14px 28px) }
+.setting.sk-1970s { --old-patina:repeating-linear-gradient(0deg, rgba(210,105,30,.12) 0 6px, rgba(212,160,23,.08) 6px 12px, transparent 12px 60px) }
+.setting.sk-1980s { --old-patina:linear-gradient(rgba(255,46,136,.17) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(90deg, rgba(31,184,214,.13) 1px, transparent 1px) 0 0 / 32px 100% }
+.setting.sk-1990s { --old-patina:radial-gradient(circle, rgba(255,210,63,.11) 2px, transparent 2.5px) 0 0 / 30px 30px, repeating-linear-gradient(60deg, transparent 0 40px, rgba(63,81,181,.09) 40px 44px) }
+.setting.sk-2000s { --old-patina:linear-gradient(180deg, rgba(255,255,255,.05), transparent 40%) }
+.setting.sk-2020s { --old-patina:radial-gradient(ellipse 50% 40% at 50% 0%, rgba(91,91,214,.2), transparent) }
+
+.setting.ct-paris { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 44c0-12 14-12 14 0 0 7-9 7-9 0M42 44c0-12 14-12 14 0 0 7-9 7-9 0M0 52h64M32 30v22'/%3E%3C/svg%3E") }
+.setting.ct-london { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='12' stroke-width='4'/%3E%3Cpath d='M14 32h36' stroke-width='6'/%3E%3C/svg%3E") }
+.setting.ct-new-york { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 16h64M0 48h64M16 0v64M48 0v64M24 22l8 8-8 8 8 8'/%3E%3C/svg%3E") }
+.setting.ct-berlin { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 16h64M0 32h64M0 48h64M16 0v16M48 0v16M0 16v16M32 16v16M16 32v16M48 32v16M0 48v16M32 48v16'/%3E%3C/svg%3E") }
+.setting.ct-vienna { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='10' height='10'/%3E%3Crect x='36' y='36' width='10' height='10'/%3E%3Crect x='22' y='22' width='4' height='4' fill='white'/%3E%3Crect x='54' y='54' width='4' height='4' fill='white'/%3E%3C/svg%3E") }
+.setting.ct-tokyo { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0a16 16 0 0 1 32 0M6 32a10 10 0 0 1 20 0M38 32a10 10 0 0 1 20 0M-16 64a16 16 0 0 1 32 0M16 64a16 16 0 0 1 32 0M48 64a16 16 0 0 1 32 0M-10 64a10 10 0 0 1 20 0M22 64a10 10 0 0 1 20 0M54 64a10 10 0 0 1 20 0'/%3E%3C/svg%3E") }
+.setting.ct-buenos-aires { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 32a14 14 0 1 1 14 14a9 9 0 1 1-9-9a5 5 0 1 1 5 5M4 60q10-8 20 0M40 4q10 8 20 0'/%3E%3C/svg%3E") }
+.setting.ct-cairo { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 12l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate%2845 32 32%29'/%3E%3C/svg%3E") }
+.setting.ct-rome { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 52h10V26h26v18H22V34h-4v18h28V18h18'/%3E%3C/svg%3E") }
+.setting.ct-luxor { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 52c-10-6-12-18-12-28 6 4 10 10 12 16 2-6 6-12 12-16 0 10-2 22-12 28zM32 52v12M8 64V46M56 64V46'/%3E%3C/svg%3E") }
+.setting.ct-alexandria { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 20q8-8 16 0t16 0 16 0 16 0M0 44q8-8 16 0t16 0 16 0 16 0'/%3E%3C/svg%3E") }
+.setting.ct-amsterdam { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 64V34h4v-6h4v-6h8v6h4v6h4v30M36 64V38l10-12 10 12v26M14 46h6v8h-6zM42 46h8v8h-8z'/%3E%3C/svg%3E") }
+.setting.ct-madrid { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='60' height='60'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 2v20M32 42v20M2 32h20M42 32h20'/%3E%3Ccircle cx='2' cy='2' r='8'/%3E%3Ccircle cx='62' cy='62' r='8'/%3E%3Ccircle cx='62' cy='2' r='8'/%3E%3Ccircle cx='2' cy='62' r='8'/%3E%3C/svg%3E") }
+.setting.ct-istanbul { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 46c-8-4-10-14-8-24 3 4 5 6 8 6s5-2 8-6c2 10 0 20-8 24zM32 46v14M24 56q8-6 8 0M40 56q-8-6-8 0'/%3E%3C/svg%3E") }
+.setting.ct-prague { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 64V36l8-20 8 20v28M40 64V44l8-24 8 24v20M16 16V8M48 20V10'/%3E%3C/svg%3E") }
+.setting.ct-moscow { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 56V38c-8-4-10-12 0-20 4-3 4-6 4-8 0 2 0 5 4 8 10 8 8 16 0 20v18M46 60V48c-5-3-6-8 0-12 2-2 2-4 2-5 0 1 0 3 2 5 6 4 5 9 0 12v12'/%3E%3C/svg%3E") }
+.setting.ct-chisinau { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 6l20 26-20 26-20-26zM32 18l10 14-10 14-10-14zM0 6l6 6-6 6M64 46l-6 6 6 6'/%3E%3C/svg%3E") }
+.setting.ct-athens { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 60V4h56v48H20V20h24v16H32'/%3E%3C/svg%3E") }
+.setting.ct-st-petersburg { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 2v26M27 28h10v34H27zM0 54h64M6 54q26-34 52 0'/%3E%3C/svg%3E") }
+.setting.ct-shanghai { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2h60v60H2zM18 2v60M46 2v60M2 32h60M18 18h28v28H18z'/%3E%3C/svg%3E") }
+.setting.ct-mumbai { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 64V32a24 24 0 0 1 48 0v32M20 64V36a12 12 0 0 1 24 0v28'/%3E%3C/svg%3E") }
+.setting.ct-mexico-city { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 48h16V32h16V16h16V0M16 64V48h16V32h16V16h16'/%3E%3C/svg%3E") }
+.setting.ct-rio-de-janeiro { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 20c16 0 16 24 32 24s16-24 32-24M0 -4c16 0 16 24 32 24s16-24 32-24M0 44c16 0 16 24 32 24s16-24 32-24'/%3E%3C/svg%3E") }
+.setting.ct-baghdad { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3Cpath d='M32 10l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3C/svg%3E") }
+.setting.ct-delhi { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 64V32Q32 6 52 32v32M32 6v-6M22 64V38q10-12 20 0v26'/%3E%3C/svg%3E") }
+.setting.ct-kolkata { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 44h64M6 44l12-26h28l12 26M18 18l14 26 14-26M2 56h60'/%3E%3C/svg%3E") }
+.setting.ct-beijing { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 26q30-14 60 0M10 26v12h44V26M18 38v18M46 38v18M4 56h56'/%3E%3C/svg%3E") }
+.setting.ct-lahore { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 40a14 14 0 0 1 28 0M32 18v8M14 40h36v20H14zM26 60V50a6 6 0 0 1 12 0v10'/%3E%3C/svg%3E") }
+.setting.ct-lisbon { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0h32v32H0zM32 32h32v32H32zM16 0a16 16 0 0 0 16 16M0 16a16 16 0 0 1 16 16M48 32a16 16 0 0 0 16 16M32 48a16 16 0 0 1 16 16'/%3E%3C/svg%3E") }
+.setting.ct-los-angeles { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 52h64M10 44h44M18 36h28M26 28h12M32 62V52'/%3E%3C/svg%3E") }
+.setting.ct-sydney { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 52q8-34 26-36M24 52q8-28 24-30M42 52q6-20 18-22M0 52h64'/%3E%3C/svg%3E") }
+.setting.ct-nairobi { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 26q26-16 52 0M32 22v40M14 62h36M20 26q12 8 24 0'/%3E%3C/svg%3E") }
+.setting.ct-jerusalem { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 46V34h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6M32 6v14M26 12h12'/%3E%3C/svg%3E") }
+.setting.ct-cape-town { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 42l14-14h36l14 14M0 54h64M8 62h48'/%3E%3C/svg%3E") }
+.setting.ct-tbilisi { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0l32 32M32 0L0 32M32 32l32 32M64 32L32 64M16 0v64M48 0v64'/%3E%3C/svg%3E") }
+.setting.ct-tashkent { --old-city-cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 6l6 18h18l-14 11 5 19-15-11-15 11 5-19-14-11h18z'/%3E%3C/svg%3E") }

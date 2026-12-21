@@ -1,0 +1,34 @@
+{
+  "people": [
+    "File:Madrid, Peña Prieta 1981 02.jpg",
+    "File:Carrera de San Jerónimo, pintor.jpg"
+  ],
+  "street": [
+    "File:Madrid street with movie billboards, Spain.jpg",
+    "File:Madrid street, Spain.jpg",
+    "File:Cars in Madrid, Spain.jpg"
+  ],
+  "building": [
+    "File:CIBELES 1980.jpg",
+    "File:Arena on Plaza de Toros in Madrid, Spain.jpg",
+    "File:Madrid Atocha.jpg"
+  ],
+  "canvas": [
+    "File:Portada nº22 La Luna de Madrid. Noviembre 1985.jpg",
+    "File:Monumento al Descubrimiento de América (Madrid) 04.jpg",
+    "File:Móvil (Eusebio Sempere) MEAL Madrid 01.jpg"
+  ],
+  "interior": [
+    "File:Estación de Atocha (Madrid) 08.jpg",
+    "File:Banco Español del Río de la Plata (Madrid) 08.jpg",
+    "File:Banco Español del Río de la Plata (Madrid) 09.jpg"
+  ],
+  "book": [
+    "File:Portada nº22 La Luna de Madrid. Noviembre 1985.jpg"
+  ],
+  "famous": [
+    "File:Adolfo Suárez 1979c (cropped).jpg|Adolfo Suárez",
+    "File:Isabel Martinez de Peron.jpg|Isabel Martínez de Perón"
+  ],
+  "notes": "No canvas, interior, book; people pile weak / weak: canvas mostly monuments/sculpture; interior generic; book = Luna de Madrid cover + Calle Mayor masthead"
+}

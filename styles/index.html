@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Machine · Compare the three designs</title>
+<link rel="icon" href="art/sunroom.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{--paper:#f0eada;--ink:#243f33;--soft:#dfd7c3;margin:0;height:100dvh;color:var(--ink);font:500 16px "Jost",sans-serif;
+  background:radial-gradient(ellipse at 50% 20%,#fffdf5,transparent 80%),var(--paper);display:flex;flex-direction:column}
+body[data-look="nocturne"]{--ink:#203854;--paper:#dce1e8;--soft:#c7cfda}
+body[data-look="pinewood"]{--ink:#592e27;--paper:#f3dcc0;--soft:#e6c6a9}
+header{margin:0 auto;width:min(100%,1800px);display:grid;align-items:center;grid-template-columns:1fr auto 1fr;padding:20px 3.2vw;gap:12px}
+h1{font:400 clamp(22px,2.1vw,36px)/1.1 "DM Serif Display",Georgia,serif;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;margin:0}
+h1 svg{width:1.04em;height:1.04em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+nav{display:flex;gap:3px;border-radius:28px;background:#fffcf4aa;border:1px solid var(--soft);box-shadow:0 2px 6px #40271a09;padding:4px}
+button,.open{color:inherit;display:flex;align-items:center;justify-content:center;gap:.45em;line-height:1;text-decoration:none;padding:.69em 1em;font:inherit;cursor:pointer;background:transparent;border:0;border-radius:23px}
+button{padding:.49em .96em}
+button:not([aria-pressed=true]):hover{background:var(--soft)}
+button[aria-pressed=true],.open{background:var(--ink);color:#fffaf0}
+button img{width:1.38em;height:1.38em}
+.open{justify-self:end;padding:.65em 1.15em;gap:.65em}
+.open:hover{filter:brightness(1.25)}
+.open svg{width:1em;height:1em;stroke:currentColor;stroke-width:1.9;fill:none}
+main{flex:1;min-height:0;display:grid;place-items:center;container-type:size;margin:0 3vw min(4vh,40px)}
+.preview{display:block;width:min(100cqw,160cqh);aspect-ratio:1.6;overflow:hidden;border-radius:12px;background:var(--soft);
+  box-shadow:0 14px 40px -10px #291b1440,0 1px 5px #34241133}
+.preview img{display:block;width:100%;height:100%}
+[hidden]{display:none}
+:focus-visible{outline:3px solid #e4823e;outline-offset:3px}
+@media(min-width:1900px){main{margin-bottom:5vh}.preview{max-width:1800px}}
+@media(max-width:950px){
+  header{grid-template-columns:1fr auto;padding:12px 4vw}nav{grid-area:2/1/3/3;justify-self:center}
+  .open,button{font-size:14px}h1{font-size:23px}button{padding:.55em .8em}
+}
+@media(max-aspect-ratio:4/5){
+  .preview{width:min(100cqw,46.21cqh);aspect-ratio:390/844}main{margin:0 2vw 12px}
+}
+@media(max-width:410px){h1{font-size:21px;gap:5px}.open,button{font-size:13px}.open{padding:.65em .8em}button{padding:.5em .6em;gap:.3em}nav{gap:0}}
+@media(max-width:355px){button{padding:.5em .42em}.open{padding:.56em .7em}h1{font-size:19px}}
+@media(max-height:520px) and (orientation:landscape){
+  header{display:flex;padding:5px 2vw;justify-content:space-between}
+  h1{font-size:18px}.open,button{font-size:12px}.open{padding:.6em}button{padding:.42em .6em}
+}
+@media(max-width:680px) and (orientation:landscape){h1{display:none}}
+@media(prefers-reduced-motion:no-preference){button,.open{transition:background .22s,color .22s}body{transition:background-color .27s,color .27s}}
+</style>
+</head>
+<body data-look="sunroom">
+<header>
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="12"/><circle cx="16" cy="18" r="9.3"/><path d="M12 2h8m-6 1v3m4-3v3M5 6l3 3m16 0 3-3M16 12v6l4 2"/></svg>Time Machine</h1>
+  <nav aria-label="Compare designs">
+    <button data-name="sunroom" aria-pressed="true"><img src="art/sunroom.svg" alt="">Sunroom</button>
+    <button data-name="nocturne" aria-pressed="false"><img src="art/nocturne.svg" alt="">Nocturne</button>
+    <button data-name="pinewood" aria-pressed="false"><img src="art/pinewood.svg" alt="">Pinewood</button>
+  </nav>
+  <a class="open" href="sunroom.html"><span>Open Sunroom</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15 15 3H4m11 0v11"/></svg></a>
+</header>
+<main>
+  <a class="preview" href="sunroom.html" aria-label="Open Sunroom">
+    <picture data-name="sunroom"><source media="(max-aspect-ratio:4/5)" srcset="previews/sunroom-berlin-1920s-390x844.jpg"><img src="previews/sunroom.jpg" alt="1920s Berlin in a sunlit scrapbook beside a cup of tea"></picture>
+    <picture data-name="nocturne" hidden><source media="(max-aspect-ratio:4/5)" srcset="previews/nocturne-berlin-1920s-390x844.jpg"><img src="previews/nocturne.jpg" alt="1920s Berlin framed by a blue night sky and an observatory"></picture>
+    <picture data-name="pinewood" hidden><source media="(max-aspect-ratio:4/5)" srcset="previews/pinewood-berlin-1920s-390x844.jpg"><img src="previews/pinewood.jpg" alt="1920s Berlin in a wooden frame by a pixel art mountain lake"></picture>
+  </a>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('button')], openLink=document.querySelector('.open'), preview=document.querySelector('.preview');
+function choose(button) {
+  const name=button.dataset.name, label='Open '+button.textContent;
+  document.body.dataset.look=name;
+  for (const b of buttons) b.setAttribute('aria-pressed',String(b===button));
+  for (const p of document.querySelectorAll('picture')) p.hidden=p.dataset.name!==name;
+  preview.href=openLink.href=name+'.html';
+  openLink.querySelector('span').textContent=label;
+  preview.setAttribute('aria-label',label);
+}
+for (const b of buttons) b.onclick=()=>choose(b);
+document.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey)return;
+  const i=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  const next=buttons[(i+(e.key==='ArrowRight'?1:2))%3];
+  choose(next); next.focus();
+});
+</script>
+</body>
+</html>

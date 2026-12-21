@@ -1,0 +1,20 @@
+{
+  "street": [
+    "File:Zurich Switzerland 03.tif",
+    "File:Zurich Switzerland 02.tif"
+  ],
+  "building": [
+    "File:GrossmunsterZurich.tif"
+  ],
+  "canvas": [
+    "File:Augusto Giacometti XVIIme Exposition Nationale des Beaux-Arts Zurich 1928.jpg"
+  ],
+  "book": [
+    "File:Emil Blum, Leo Tolstoi 1922.jpg"
+  ],
+  "famous": [
+    "File:ETH-BIB-Jung, Carl Gustav (1875-1961)-Portrait-Portr 14163 (cropped).tif|Carl Jung",
+    "File:Hermann Staudinger.jpg|Hermann Staudinger"
+  ],
+  "notes": "street/building tifs undated (from 1920s search); private Bauschaenzli group photo skipped"
+}
